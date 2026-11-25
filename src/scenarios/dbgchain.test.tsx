@@ -13,6 +13,7 @@ describe('5.3 chain links follow marks()', () => {
       const html = renderToStaticMarkup(<DbgChain mk={mk} />)
       expect(html.match(/data-look="broken"/g)).toHaveLength(1)
       expect(html).toContain(`data-fault="${f}" data-look="broken"`)
+      for (const name of ['LiDAR', 'node', 'base', '/scan', '/cmd_vel']) expect(html).toContain(`>${name}<`)
     }
   })
 })

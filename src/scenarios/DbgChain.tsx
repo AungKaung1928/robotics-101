@@ -20,7 +20,7 @@ export default function DbgChain({ mk }: { mk: Record<Fault, Mark> }) {
       <circle className="dbg-port" cx="90" cy="30" r="8" />
       <rect className="dbg-box" x="140" y="20" width="60" height="20" rx="6" /><text x="170" y="34" textAnchor="middle">node</text>
       <path className="dbg-link clear" d="M200 30h46" /><text x="223" y="22" textAnchor="middle">/cmd_vel</text>
-      <rect className="dbg-box" x="248" y="20" width="48" height="20" rx="6" />
+      <rect className="dbg-box" x="248" y="20" width="48" height="20" rx="6" /><text x="272" y="34" textAnchor="middle">base</text>
       {LINKS.map((l) => <g key={l.f} data-fault={l.f} data-look={linkLook(mk[l.f])}>
         <path className={`dbg-link ${linkLook(mk[l.f])}`} d={l.d} />
         <text x={l.lx} y={l.ly} textAnchor="middle">{l.label}</text>
