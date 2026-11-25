@@ -32,3 +32,8 @@ export const arrivedBy = (fs: Fate[], t: number) => fs.filter((f, k) => flight(k
 export const sentBy = (t: number) => Math.max(0, Math.min(N, Math.floor(t / GAP) + 1))
 /** Player steps: start, the first loss on the wire (scan 3), the end. */
 export const EVENTS = [0, 3 * GAP + DROP * TRAVEL, END]
+
+/** Where a scan was lost stays marked: from the moment the wire drops it (lost, or resent's first copy) a small x
+ *  stays at the drop point, so the end frame still says the loss happened on the wire, not at the gate. */
+export const WIRE_Y = DROP
+export const lostOnWire = (k: number, fate: Fate, t: number) => (fate === 'lost' || fate === 'resent') && t + 1e-9 >= k * GAP + DROP * TRAVEL

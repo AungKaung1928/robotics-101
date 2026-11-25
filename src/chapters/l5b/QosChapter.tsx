@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Player from '../../anim/Player'
 import Mascot from '../../anim/Mascot'
 import { qosReaction } from '../../scenarios/qosmood'
-import { END, EVENTS, GAP, arrivedBy, flight, sentBy } from '../../scenarios/qosflight'
+import { END, EVENTS, GAP, WIRE_Y, arrivedBy, flight, lostOnWire, sentBy } from '../../scenarios/qosflight'
 import Slider from '../../components/Slider'
 import { stringsFor, type Strings } from '../../i18n'
 import { DEFAULT_DEPTH, DEFAULT_QOS, MAPS, N, challengeOk, connected, fates, lateJoinerGets, received, type Dur, type Qos, type Rel } from './qos'
@@ -62,6 +62,7 @@ export default function QosChapter({ t }: { t: Strings }) {
                 {done && f === 'ok' && <circle className="dot" cx={x} cy={110} r={7} />}
                 {done && f === 'resent' && <circle className="dot cmd" cx={x} cy={110} r={7} />}
                 {gone && <circle cx={x} cy={110} r={7} fill="none" stroke="var(--rule)" strokeWidth={2} />}
+                {lostOnWire(k, f, now) && <path className="qos-x" d={`M${x - 4} ${45 + WIRE_Y * 65 - 4}l8 8m0 -8l-8 8`} />}
                 {done && f === 'resent' && <circle cx={x} cy={110} r={10} fill="none" stroke="var(--robot)" strokeWidth={2} />}
                 {!done && fl.o > 0 && fl.phase !== 'queued' && (
                   <circle className={fl.phase === 'resend' ? 'dot cmd' : 'dot'} cx={x} cy={45 + fl.y * 65} r={fl.phase === 'drop' || fl.phase === 'blocked' ? 7 + 5 * (1 - fl.o) : 5} opacity={fl.o} />
