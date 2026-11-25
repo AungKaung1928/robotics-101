@@ -1,0 +1,30 @@
+import type { Fault } from '../chapters/l5/debug'
+import type { Mark } from './dbgsuspects'
+
+/** 5.3: the robot's sense -> think -> act chain, one link per suspect fault (sensor = the LiDAR's /scan output,
+ *  remap = /scan into the node, tf = odom -> base_link into the node). Each link's look comes from marks():
+ *  still in = dashed (suspect), ruled out = solid (healthy), found = red with a gap (the break). */
+export type LinkLook = 'suspect' | 'clear' | 'broken'
+export const linkLook = (m: Mark): LinkLook => (m === 'found' ? 'broken' : m === 'in' ? 'suspect' : 'clear')
+
+const LINKS: { f: Fault; d: string; label: string; lx: number; ly: number }[] = [
+  { f: 'sensor', d: 'M44 30h38', label: 'LiDAR', lx: 22, ly: 34 },
+  { f: 'remap', d: 'M98 30h40', label: '/scan', lx: 118, ly: 22 },
+  { f: 'tf', d: 'M170 66v-22', label: 'odom→base_link', lx: 170, ly: 78 },
+]
+
+export default function DbgChain({ mk }: { mk: Record<Fault, Mark> }) {
+  return (
+    <svg className="dbg-chain" viewBox="0 0 300 84" aria-hidden="true">
+      <rect className="dbg-box" x="4" y="20" width="40" height="20" rx="6" />
+      <circle className="dbg-port" cx="90" cy="30" r="8" />
+      <rect className="dbg-box" x="140" y="20" width="60" height="20" rx="6" /><text x="170" y="34" textAnchor="middle">node</text>
+      <path className="dbg-link clear" d="M200 30h46" /><text x="223" y="22" textAnchor="middle">/cmd_vel</text>
+      <rect className="dbg-box" x="248" y="20" width="48" height="20" rx="6" />
+      {LINKS.map((l) => <g key={l.f} data-fault={l.f} data-look={linkLook(mk[l.f])}>
+        <path className={`dbg-link ${linkLook(mk[l.f])}`} d={l.d} />
+        <text x={l.lx} y={l.ly} textAnchor="middle">{l.label}</text>
+      </g>)}
+    </svg>
+  )
+}

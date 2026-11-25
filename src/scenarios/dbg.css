@@ -4,3 +4,13 @@
 @keyframes dbg-strike { from { opacity: 1; transform: translateX(0); } 40% { transform: translateX(8px); } }
 @keyframes dbg-found { 50% { transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .dbg-mark[data-mark='struck'] { animation: none; } .dbg-mark[data-mark='found'] { animation: none; } }
+/* chain: suspect links dashed, cleared links solid, the found break red with a gap; the break snaps open (springy) */
+.dbg-chain { width: 100%; max-width: 420px; display: block; margin: 0.5rem 0; }
+.dbg-chain text { font: 9px var(--mono); fill: var(--ink); }
+.dbg-box, .dbg-port { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
+.dbg-link { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.dbg-link.suspect { stroke-dasharray: 4 4; }
+.dbg-link.clear { stroke: var(--free); }
+.dbg-link.broken { stroke: var(--axis-x); stroke-dasharray: 14 10; animation: dbg-break 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes dbg-break { from { stroke-dasharray: 24 0; } }
+@media (prefers-reduced-motion: reduce) { .dbg-link.broken { animation: none; } }
