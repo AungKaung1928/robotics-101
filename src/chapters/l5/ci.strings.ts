@@ -26,8 +26,9 @@ export const CI_STRINGS = {
     local: 'Same steps on your laptop: in a ROS 2 Humble shell, first source /opt/ros/humble/setup.bash (this loads the ROS 2 commands into the terminal), then from the workspace root (the folder that holds src/):',
     glossary: [
       ['CI', 'continuous integration: a server builds and tests every push automatically'],
-      ['container', 'a packaged set of files and programs (Ubuntu + ROS) that runs the same on any machine; it shares the host\'s kernel'],
-      ['ros:humble', 'the official Docker image with ROS 2 Humble on Ubuntu 22.04'],
+      ['container', 'a packaged set of files and programs (Ubuntu + ROS) that runs the same on any machine; it shares the host\'s kernel (the core of the operating system)'],
+      ['ros:humble', 'the official Docker image (a ready-made container template) with ROS 2 Humble on Ubuntu 22.04'],
+      ['checkout', 'the CI step that copies the repo\'s code at your push into the container'],
       ['rosdep', 'installs the system packages listed in package.xml'],
       ['colcon test-result', 'prints the test results and fails if any test failed'],
     ] as [string, string][],
@@ -59,8 +60,9 @@ export const CI_STRINGS = {
     local: '手元で同じステップ：ROS 2 Humble のシェルで、まず /opt/ros/humble/setup.bash を source し（ROS 2 のコマンドをこのターミナルに読み込む）、ワークスペースのルート（src/ を含むフォルダ）で：',
     glossary: [
       ['CI', '継続的インテグレーション：サーバーがプッシュごとに自動でビルドとテストをする'],
-      ['container', 'ファイルとプログラム (Ubuntu + ROS) をまとめた包み。どのマシンでも同じに動く。カーネルはホストのものを共有'],
-      ['ros:humble', 'Ubuntu 22.04 上の ROS 2 Humble が入った公式 Docker イメージ'],
+      ['container', 'ファイルとプログラム (Ubuntu + ROS) をまとめた包み。どのマシンでも同じに動く。カーネル (OS の中心部分) はホストのものを共有'],
+      ['ros:humble', 'Ubuntu 22.04 上の ROS 2 Humble が入った公式 Docker イメージ (コンテナのひな形)'],
+      ['checkout', 'push した時点のリポジトリのコードをコンテナにコピーする CI の手順'],
       ['rosdep', 'package.xml に書かれたシステムパッケージを入れる'],
       ['colcon test-result', 'テスト結果を表示し、1 つでも失敗していれば失敗する'],
     ] as [string, string][],
