@@ -19,7 +19,7 @@ export const LIFECYCLE_STRINGS = {
     timingNote: 'Each 100 ms tick does 10 ms of work; the save takes 350 ms. These are made-up timings to show the effect.',
     challenge: 'Challenge: keep every control tick on time while the map saves.',
     solved: 'Solved:', notYet: 'Not yet:',
-    real: 'In a real project: Autoware-Simulation-Demo spins three nodes in one MultiThreadedExecutor (src/main.cpp:16). Each node has its own default group, so callbacks of different nodes can run in parallel; two callbacks inside one node still cannot.',
+    real: 'In a real project: Autoware-Simulation-Demo runs three nodes in one MultiThreadedExecutor (rclcpp calls this spinning) (src/main.cpp:16). Each node has its own default group, so callbacks of different nodes can run in parallel; two callbacks inside one node still cannot.',
     words: 'Words',
     glossary: [
       ['lifecycle node', 'a node with states (unconfigured, inactive, active, finalized) driven from outside'],
