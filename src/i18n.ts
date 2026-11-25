@@ -138,7 +138,7 @@ const en = {
   },
   grid: {
     lines: [
-      'This page keeps the textbook grid: each cell holds the log-odds that it is occupied; grey is unknown. slam_toolbox instead redraws its map from stored scan poses, so a loop closure can move walls.',
+      'Each cell keeps a score for how sure the map is that something is there (the textbook grid: the score is the log-odds, one number that goes up with each hit and down with each miss); grey is unknown. slam_toolbox, the map-building node in his setup, works differently: it keeps the scans and where they were taken, and redraws the map when it recognises a place it has seen before (a loop closure), so walls can move.',
       'Each scan makes the cells along a beam a little more free and the hit cell more occupied.',
       'Press Add scan: the robot scans from each waypoint in turn and the map fills in.',
     ],
@@ -323,7 +323,7 @@ const ja: typeof en = {
   },
   grid: {
     lines: [
-      'このページは教科書どおりの格子: 各セルが占有の対数オッズを持ち、灰色は未知セル。一方 slam_toolbox は、保存したスキャン姿勢から地図を描き直すので、ループクロージャで壁が動くことがある。',
+      '各セルは「そこに物がある」とどれだけ確かかの点数を持つ（教科書どおりの格子: 点数は対数オッズ。当たるたびに上がり、通り抜けるたびに下がる 1 つの数）。灰色は未知セル。彼の構成で地図を作るノード slam_toolbox は違う方法をとる: スキャンと撮った位置を保存し、前に見た場所だと気づくと（ループクロージャ）地図を描き直すので、壁が動くことがある。',
       'スキャンのたびに、ビームが通ったセルは少し空きに、当たったセルは占有に近づく。',
       '「スキャン追加」を押すと、ロボットが各ウェイポイントから順にスキャンし、地図が埋まる。',
     ],
