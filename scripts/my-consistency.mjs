@@ -21,6 +21,12 @@ const TERMS = [
   { en: 'path', my: 'လမ်းကြောင်း', except: {} },
   { en: 'chassis', my: 'ကိုယ်ထည်', except: {} },
   {
+    en: 'map', my: 'မြေပုံ', except: Object.fromEntries([
+      'core:tf.drift', 'core:tf.driftYaw', 'core:tf.driveNote', 'core:tf.lines.0', 'core:tf.mapOdom', 'core:tf.scene',
+      'l3/tflab:choice.resend', 'l3/tflab:setup',
+    ].map((id) => [id, 'the frame name map, kept in Latin (glossary tierA_rule)'])),
+  },
+  {
     en: 'distance', my: 'အကွာအဝေး', except: {
       'l1/decide:glossary.1.1': 'the variable name distance, kept in Latin',
       'l1/decide:lines.0': 'the variable name distance, kept in Latin',
