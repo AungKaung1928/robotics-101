@@ -18,3 +18,9 @@ export function tokenAt(s: State): { x: number; y: number } {
 /** What the reader sees after asking for a change: the token moves (next state) or the box wobbles (rejected). */
 export const reaction = (from: State, next: State | null): { at: State; wobble: boolean } =>
   next ? { at: next, wobble: false } : { at: from, wobble: true }
+
+/** Which drawn error edge the last accepted transition took (LifecycleChapter's 3 lines): into ErrorProcessing (only
+ *  from active, lifecycle.raiseError), back to unconfigured (onError ok) or to finalized (onError failed); null otherwise. */
+export type ErrEdge = 'in' | 'reset' | 'final'
+export const errEdge = (from: State | null, to: State): ErrEdge | null =>
+  from === 'active' && to === 'errorprocessing' ? 'in' : from === 'errorprocessing' ? (to === 'unconfigured' ? 'reset' : to === 'finalized' ? 'final' : null) : null

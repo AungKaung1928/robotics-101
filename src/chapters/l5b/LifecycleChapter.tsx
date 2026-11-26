@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Mascot from '../../anim/Mascot'
 import { exReaction, lcReaction } from '../../scenarios/lcmood'
-import { EP, tokenAt } from '../../scenarios/lctoken'
+import { EP, errEdge, tokenAt } from '../../scenarios/lctoken'
 import '../../scenarios/lifecycle.css'
 import { stringsFor, type Strings } from '../../i18n'
 import { HORIZON, SLOW_AT, SLOW_MS, TRANSITIONS, late, onError, processes, raiseError, starts, step, ticks, worstDelay, type Exec, type State } from './lifecycle'
@@ -26,14 +26,16 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
   const [cheer, setCheer] = useState(0), [oops, setOops] = useState(0)
   const [wob, setWob] = useState(0) // rejected transitions so far: a new key replays the wobble
   const [hops, setHops] = useState(0) // accepted transitions so far: a new key replays the hop
+  const [from, setFrom] = useState<State | null>(null) // state before the last accepted transition: which error edge it took
   const apply = (n: State | null, label: string) => {
     const r = lcReaction(st, n)
     if (r === 'cheer') setCheer((c) => c + 1)
     if (r === 'oops' && n) setOops((c) => c + 1) // rejected (n null) already counts in wob
-    if (n) { setSt(n); setMsg(''); setHops((h) => h + 1) } else { setMsg(s.rejected(label, s.states[st])); setWob((w) => w + 1) }
+    if (n) { setFrom(st); setSt(n); setMsg(''); setHops((h) => h + 1) } else { setMsg(s.rejected(label, s.states[st])); setWob((w) => w + 1) }
   }
   const go = (tr: (typeof TRANSITIONS)[number]) => apply(step(st, tr), tr)
   const ss = starts(ex), nLate = late(ex), ok = nLate === 0
+  const edge = errEdge(from, st)
   const setEx = (k: Exec) => {
     const r = exReaction(nLate, late(k))
     if (r === 'cheer') setCheer((c) => c + 1); else if (r === 'oops') setOops((c) => c + 1)
@@ -43,9 +45,9 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
     <>
       <div className="figure">
         <svg className="side graph" viewBox={`0 0 ${W} 170`} role="img" aria-label={s.stateH}>
-          <line className="floor" x1={X0 + 2 * 155 + 70} y1={64} x2={EP.x + EP.w - 40} y2={EP.y} />
-          <line className="floor" x1={EP.x + 10} y1={EP.y} x2={X0 + 70} y2={64} />
-          <line className="floor" x1={EP.x + EP.w} y1={EP.y + 22} x2={X0 + 3 * 155 + 70} y2={64} />
+          <line key={edge === 'in' ? `in-${hops}` : 'in'} className={edge === 'in' ? 'lc-edge' : 'floor'} pathLength={edge === 'in' ? 1 : undefined} x1={X0 + 2 * 155 + 70} y1={64} x2={EP.x + EP.w - 40} y2={EP.y} />
+          <line key={edge === 'reset' ? `reset-${hops}` : 'reset'} className={edge === 'reset' ? 'lc-edge' : 'floor'} pathLength={edge === 'reset' ? 1 : undefined} x1={EP.x + 10} y1={EP.y} x2={X0 + 70} y2={64} />
+          <line key={edge === 'final' ? `final-${hops}` : 'final'} className={edge === 'final' ? 'lc-edge' : 'floor'} pathLength={edge === 'final' ? 1 : undefined} x1={EP.x + EP.w} y1={EP.y + 22} x2={X0 + 3 * 155 + 70} y2={64} />
           <g key={st === 'errorprocessing' ? wob : 'ep'} className={`nd still ${st === 'errorprocessing' ? 'ok' : 'off'}${st === 'errorprocessing' && wob ? ' lc-wobble' : ''}`} data-state="errorprocessing">
             <rect x={EP.x} y={EP.y} width={EP.w} height={44} strokeDasharray="6 4" />
             <text x={EP.x + EP.w / 2} y={EP.y + 28} textAnchor="middle">{s.states.errorprocessing}</text>
@@ -83,7 +85,7 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
           <button type="button" data-tr="error" onClick={() => apply(raiseError(st), s.anim.errBtn)}>{s.anim.errBtn}</button>
           <button type="button" data-tr="onerror-ok" onClick={() => apply(onError(st, true), s.errTr.ok)}>{s.errTr.ok}</button>
           <button type="button" data-tr="onerror-fail" onClick={() => apply(onError(st, false), s.errTr.fail)}>{s.errTr.fail}</button>
-          <button type="button" onClick={() => { setSt('unconfigured'); setMsg('') }}>{s.reset}</button>
+          <button type="button" onClick={() => { setSt('unconfigured'); setFrom(null); setMsg('') }}>{s.reset}</button>
         </div>
         <dl className="readout">
           <div><dt>{s.state}</dt><dd data-k="state">{s.states[st]}</dd></div>
