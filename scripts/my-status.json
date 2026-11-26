@@ -7695,8 +7695,8 @@
  "l4/patrol:sleep": {
   "status": "pass-alt",
   "en": "retry sleeps",
-  "my": "retry စောင့်ချိန်",
-  "back": "retry wait time"
+  "my": "retry စောင့်တဲ့ အကြိမ်",
+  "back": "Number of retry waits"
  },
  "l4/patrol:state": {
   "status": "pass-alt",
