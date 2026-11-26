@@ -10,3 +10,13 @@
 .ray-tick { stroke: var(--ink-2); stroke-width: 1.5; transform-box: view-box; transform-origin: 120px 120px; transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .ray-tick.zero { stroke: var(--ray); stroke-width: 3; stroke-linecap: round; }
 @media (prefers-reduced-motion: reduce) { .ray-tick { transition: none; } }
+/* 5.1 the prediction is checked: right rises in, wrong shakes once (the predict -> see moment) */
+.port-guess.ok { animation: port-rise 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.port-guess.no { animation: port-shake 0.36s ease-in-out; }
+@keyframes port-rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes port-shake { 25% { transform: translateX(-4px); } 60% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .port-guess.ok { animation: none; } .port-guess.no { animation: none; } }
+/* challenge solved: the line remounts (key) and rises in once; unsolved is the load state, so it never moves */
+.port-solved.ok { animation: port-solved-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes port-solved-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .port-solved.ok { animation: none; } }

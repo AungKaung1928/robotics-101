@@ -70,7 +70,7 @@ export default function CiChapter({ t }: { t: Strings }) {
         <Mascot cheer={cheer} oops={oops} size={56} label={s.anim.mascot} />
         <p><button type="button" data-act="run" onClick={go}>{s.runBtn}</button></p>
         {done && <>
-          <p className={`verdict ${guess === firstRed ? 'ok' : 'no'}`} data-k="predict">{guess === firstRed ? '✓ ' + s.right : s.wrong}</p>
+          <p className={`verdict ci-guess ${guess === firstRed ? 'ok' : 'no'}`} data-k="predict">{guess === firstRed ? '✓ ' + s.right : s.wrong}</p>
           <p data-k="seconds">{s.verdictIn} {secondsToVerdict(push)} {s.sec}</p>
           <p data-k="real">{real ? <a href={`${REPO}/actions/runs/${real.id}`}>{s.real}: {real.sha}</a> : s.noReal}</p>
         </>}
@@ -79,7 +79,7 @@ export default function CiChapter({ t }: { t: Strings }) {
         <h2>{s.breakTitle}</h2>
         <p className="note">{s.breakNote}</p>
         <p>{s.challenge}</p>
-        <p className={`verdict ${zeroTests ? 'ok' : 'no'}`} data-k="challenge">{zeroTests ? '✓ ' + s.solved : s.notYet}</p>
+        <p key={zeroTests ? 'ok' : 'no'} className={`verdict ci-solved ${zeroTests ? 'ok' : 'no'}`} data-k="challenge">{zeroTests ? '✓ ' + s.solved : s.notYet}</p>
         <p>{s.local}</p>
         <pre className="code port-code"><code>{LOCAL}</code></pre>
         <Gloss items={s.glossary} />

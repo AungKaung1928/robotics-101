@@ -4,7 +4,7 @@ import type { Mark } from './dbgsuspects'
 
 /** 5.3: the robot's sense -> think -> act chain, one link per suspect fault (sensor = the LiDAR's /scan output,
  *  remap = /scan into the node, tf = odom -> base_link into the node). Each link's look comes from marks():
- *  still in = dashed (suspect), ruled out = solid (healthy), found = red with a gap (the break). */
+ *  still in = dashed (suspect), ruled out = solid (healthy; the link the newest clue cleared draws in), found = red with a gap (the break). */
 export type LinkLook = 'suspect' | 'clear' | 'broken'
 export const linkLook = (m: Mark): LinkLook => (m === 'found' ? 'broken' : m === 'in' ? 'suspect' : 'clear')
 
@@ -31,7 +31,7 @@ export default function DbgChain({ mk }: { mk: Record<Fault, Mark> }) {
       <path className="dbg-link clear" d="M200 30h46" /><text x="223" y="22" textAnchor="middle">/cmd_vel</text>
       <rect className="dbg-box" x="248" y="20" width="48" height="20" rx="6" /><text x="272" y="34" textAnchor="middle">base</text>
       {LINKS.map((l) => <g key={l.f} data-fault={l.f} data-look={linkLook(mk[l.f])}>
-        <path className={`dbg-link ${linkLook(mk[l.f])}`} d={l.d} />
+        <path className={`dbg-link ${linkLook(mk[l.f])}${mk[l.f] === 'struck' ? ' heal' : ''}`} d={l.d} />
         <text x={l.lx} y={l.ly} textAnchor="middle">{l.label}</text>
       </g>)}
       {flowStop(mk) !== null && <circle className="dbg-flow" cx="44" cy="30" r="3.5" style={{ '--stop': `${flowStop(mk)! - 44}px` } as CSSProperties} />}

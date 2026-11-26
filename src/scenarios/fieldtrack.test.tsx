@@ -41,3 +41,14 @@ describe('5.6 field-failure track', () => {
     expect(readFileSync(new URL('./fieldtrack.css', import.meta.url), 'utf8')).toMatch(/prefers-reduced-motion: reduce\) { \.ff-marker { transition: none; } \.ff-pop { animation: none; } }/)
   })
 })
+
+describe('5.6 verdict answers every pick', () => {
+  it('the verdict line is keyed by the pick count (replays, even on the same wrong pick) and shakes when wrong, rises when right; reduced motion: still', () => {
+    const tsx = readFileSync(new URL('../chapters/l5b/FieldfailChapter.tsx', import.meta.url), 'utf8')
+    expect(tsx).toMatch(/<p key=\{cheer \+ oops\} className=\{`verdict ff-verdict/)
+    const css = readFileSync(new URL('./fieldtrack.css', import.meta.url), 'utf8')
+    expect(css).toMatch(/\.ff-verdict\.no { animation: ff-shake /)
+    expect(css).toMatch(/\.ff-verdict\.no { animation: none; }/)
+    expect(css).toMatch(/\.ff-verdict\.ok { animation: none; }/)
+  })
+})

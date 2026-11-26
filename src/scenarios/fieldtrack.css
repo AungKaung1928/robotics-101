@@ -18,3 +18,12 @@
 /* 5.6 case number in each tile: the row reads as cases 1-6 before any answer; light on an answered (filled) tile */
 .ff-num { font-size: 15px; font-weight: 600; fill: var(--ink-2); pointer-events: none; }
 .ff-num.on { fill: var(--paper); }
+/* every pick answers, even the same wrong one twice (keyed by the pick count): wrong shakes, right rises in */
+.ff-verdict.no { animation: ff-shake 0.36s ease-in-out; }
+.ff-verdict.ok { animation: ff-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes ff-shake { 25% { transform: translateX(-4px); } 60% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .ff-verdict.no { animation: none; } .ff-verdict.ok { animation: none; } }
+/* challenge solved: the line remounts (key) and rises in once; unsolved is the load state, so it never moves */
+.ff-solved.ok { animation: ff-solved-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes ff-solved-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .ff-solved.ok { animation: none; } }

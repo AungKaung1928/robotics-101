@@ -1,0 +1,23 @@
+/// <reference types="node" />
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+
+// Every Level-5 challenge line rises in once when it flips to solved (keyed remount) and never moves while unsolved
+// (the load state), like 5.4's qos-done. Reduced motion: still.
+const CASES = [
+  ['../chapters/l5/CiChapter.tsx', './cirun.css', 'ci'],
+  ['../chapters/l5/PortChapter.tsx', './portspoke.css', 'port'],
+  ['../chapters/l5b/FieldfailChapter.tsx', './fieldtrack.css', 'ff'],
+  ['../chapters/l5/DebugChapter.tsx', './dbg.css', 'dbg'],
+] as const
+const rd = (u: string) => readFileSync(new URL(u, import.meta.url), 'utf8')
+
+describe('Level 5 challenge solved line', () => {
+  it.each(CASES)('%s: keyed by solved, rises on solved only, still under reduced motion', (tsx, css, p) => {
+    expect(rd(tsx)).toMatch(new RegExp(`<p key=\\{[^}]+ \\? 'ok' : 'no'\\} className=\\{\`verdict ${p}-solved `))
+    const c = rd(css)
+    expect(c).toContain(`.${p}-solved.ok { animation: ${p}-solved-in `)
+    expect(c).not.toContain(`.${p}-solved.no`)
+    expect(c).toContain(`.${p}-solved.ok { animation: none; }`)
+  })
+})

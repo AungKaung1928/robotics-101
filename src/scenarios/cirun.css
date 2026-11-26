@@ -1,9 +1,13 @@
-/* 5.2: the running step fills left to right (width from cirun.ts), its list row pulses its border once per stage */
+/* 5.2: the running step fills left to right (width from cirun.ts), its list row lights while it runs and answers once
+   when it ends: a passed step pops its result word, the failing one shakes its row */
 .ci-run.running { stroke: var(--robot); }
 .ci-fill { fill: var(--robot); stroke: none; opacity: 0.35; }
 .ci-live.running { border-color: var(--robot); }
 .ci-live.failure { animation: ci-stop 0.4s ease-out; }
 @keyframes ci-stop { 25% { transform: translateX(-4px); } 60% { transform: translateX(3px); } }
+.ci-live.success b { display: inline-block; animation: ci-ok 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes ci-ok { from { transform: scale(0.9); opacity: 0.4; } 50% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .ci-live.success b { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .ci-live.failure { animation: none; } }
 /* the pushed commit rides the running step's front; it stops on the red step's edge (ci.run()) */
 .ci-token { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
@@ -21,3 +25,13 @@
 .ci-token.success { animation: ci-done 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); transform-box: fill-box; transform-origin: center; }
 @keyframes ci-done { 40% { transform: scale(1.45); stroke-width: 3; } }
 @media (prefers-reduced-motion: reduce) { .ci-token.success { animation: none; } }
+/* the prediction is checked when the run ends: right rises in, wrong shakes once (same predict -> see moment as 5.1) */
+.ci-guess.ok { animation: ci-rise 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.ci-guess.no { animation: ci-shake 0.36s ease-in-out; }
+@keyframes ci-rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes ci-shake { 25% { transform: translateX(-4px); } 60% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .ci-guess.ok { animation: none; } .ci-guess.no { animation: none; } }
+/* challenge solved: the line remounts (key) and rises in once; unsolved is the load state, so it never moves */
+.ci-solved.ok { animation: ci-solved-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes ci-solved-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .ci-solved.ok { animation: none; } }

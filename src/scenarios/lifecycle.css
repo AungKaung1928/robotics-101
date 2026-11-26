@@ -12,3 +12,7 @@
 .lc-late { stroke: var(--ray); stroke-width: 2; stroke-dasharray: 1; animation: lc-late 0.5s ease-out both; }
 @keyframes lc-late { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .lc-late { animation: none; } }
+/* 5.5 the error edge the node just took (scenarios/lctoken errEdge) draws in from where it left, in the token's time */
+.lc-edge { stroke: var(--ray); stroke-width: 2.5; stroke-dasharray: 1; animation: lc-edge 0.5s ease-out both; }
+@keyframes lc-edge { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .lc-edge { animation: none; } }

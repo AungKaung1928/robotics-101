@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { TRANSITIONS, onError, raiseError, step, type State } from '../chapters/l5b/lifecycle'
-import { EP, reaction, tokenAt } from './lctoken'
+import { EP, errEdge, reaction, tokenAt } from './lctoken'
 
 const ALL: State[] = ['unconfigured', 'inactive', 'active', 'finalized', 'errorprocessing']
 describe('lifecycle token', () => {
@@ -18,5 +18,15 @@ describe('lifecycle token', () => {
   })
   it('five distinct positions', () => {
     expect(new Set(ALL.map((s) => JSON.stringify(tokenAt(s)))).size).toBe(5)
+  })
+})
+
+describe('5.5 error edge lights the path the node just took', () => {
+  it('follows raiseError / onError, and no other transition lights an error edge', () => {
+    expect(errEdge('active', raiseError('active')!)).toBe('in')
+    expect(errEdge('errorprocessing', onError('errorprocessing', true)!)).toBe('reset')
+    expect(errEdge('errorprocessing', onError('errorprocessing', false)!)).toBe('final')
+    for (const s of ALL) for (const tr of TRANSITIONS) { const n = step(s, tr); if (n) expect(errEdge(s, n)).toBeNull() }
+    expect(errEdge(null, 'unconfigured')).toBeNull()
   })
 })
