@@ -57,8 +57,8 @@
   ]
  ],
  "anim": {
-  "mascot": "Lifecycle အဖော် စက်ရုပ်- node က active ရောက်ရင် ပျော်ပါတယ်၊ ခွင့်မပြုတဲ့ transition မှာ ယိမ်းယိုင်ပါတယ်",
   "errBtn": "transition callback တစ်ခု မအောင်မြင်ပါဘူး",
-  "more": "နောက်ထပ်"
+  "more": "နောက်ထပ်",
+  "mascot": "Lifecycle အဖော် စက်ရုပ်- node က active ရောက်ရင် ပျော်ပါတယ်၊ ခွင့်မပြုတဲ့ transition မှာ ယိမ်းယိုင်ပါတယ်"
  }
 }

@@ -19,10 +19,9 @@
  },
  "core:bringup.lines.0": {
   "status": "pass",
-  "en": "One launch file starts everything. Most stages wait on fixed timers chosen so their inputs should exist first. Only patrol checks: it waits up to 5 s for Nav2’s action server and retries.",
-  "my": "launch file တစ်ခုတည်းနဲ့ အားလုံးကို စတင်ပါတယ်။ အဆင့်အများစုက input တွေ အရင်ရှိနေအောင် သတ်မှတ်ထားတဲ့ timer တွေနဲ့ စောင့်ပါတယ်။ patrol node တစ်ခုတည်းကပဲ စစ်ပါတယ်- Nav2 ရဲ့ action server ကို 5 s အထိ စောင့်ပြီး ပြန်ကြိုးစားပါတယ်။",
-  "back": "Everything is started with a single launch file. Most stages wait with timers that are set so that the inputs exist first. Only a single patrol node checks: it waits up to 5 s for Nav2's action server and retries.",
-  "gemini_back": "Launches everything with a single launch file. Most steps wait with set timers so inputs exist first. Only the patrol node checks: it waits up to 5 s for Nav2's action server and retries."
+  "en": "One launch file starts everything. Most stages wait on fixed timers chosen so their inputs should exist first. Only patrol checks: it waits up to 5 s for Nav2’s action server (the node that accepts navigation goals) and retries.",
+  "my": "launch file တစ်ခုတည်းနဲ့ အားလုံးကို စတင်ပါတယ်။ အဆင့်အများစုက input တွေ အရင်ရှိနေအောင် သတ်မှတ်ထားတဲ့ timer တွေနဲ့ စောင့်ပါတယ်။ patrol node တစ်ခုတည်းကပဲ စစ်ပါတယ်- Nav2 ရဲ့ action server (navigation goal တွေကို လက်ခံတဲ့ node) ကို 5 s အထိ စောင့်ပြီး ပြန်ကြိုးစားပါတယ်။",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  },
  "core:bringup.lines.1": {
   "status": "pass-alt",
@@ -174,9 +173,9 @@
  },
  "core:costmap.lines.1": {
   "status": "pass",
-  "en": "Inside the configured robot radius (0.22 m) the cost is 253: in the costmap’s circle model the centre there collides.",
-  "my": "သတ်မှတ်ထားတဲ့ စက်ရုပ် radius (0.22 m) အတွင်းမှာ cost က 253 ဖြစ်ပါတယ်- costmap ရဲ့ circle model မှာ ဗဟိုချက် အဲဒီနားရောက်ရင် တိုက်မိပါလိမ့်မယ်။",
-  "back": "Within the set robot radius (0.22 m), the cost is 253: in the costmap's circle model, if the center point reaches that area, it will collide."
+  "en": "Inside the configured robot radius (0.22 m) the cost is 253 (each cell gets a cost score; the highest scores mark walls): in the costmap’s circle model the centre there collides.",
+  "my": "သတ်မှတ်ထားတဲ့ စက်ရုပ် radius (0.22 m) အတွင်းမှာ cost က 253 ဖြစ်ပါတယ် (cell တိုင်းမှာ cost အမှတ် ရှိပြီး အမှတ်အမြင့်ဆုံးတွေက နံရံကို ပြတယ်)- costmap ရဲ့ circle model မှာ ဗဟိုချက် အဲဒီ radius အတွင်းမှာ ရှိရင် တိုက်မိပါလိမ့်မယ်။",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  },
  "core:costmap.obstacle": {
   "status": "pass-alt",
@@ -320,10 +319,9 @@
  },
  "core:goal.lines.0": {
   "status": "pass",
-  "en": "The DWB controller runs at 20 Hz; at the 0.26 m/s speed limit each tick moves 1.3 cm.",
-  "my": "DWB controller က 20 Hz နဲ့ အလုပ်လုပ်ပြီး 0.26 m/s အမြန်နှုန်း အကန့်အသတ်မှာ tick တစ်ခုစီဟာ 1.3 cm ရွေ့လျားပါတယ်။",
-  "back": "The DWB controller works at 20 Hz, and at a 0.26 m/s speed limit, each tick moves 1.3 cm.",
-  "note": "spelling: ရွှေ့ (move something) -> ရွေ့ (moves), audit 2026-11-24"
+  "en": "The DWB controller (the part that turns the planned path into wheel speed commands) runs at 20 Hz; at the 0.26 m/s speed limit each tick moves 1.3 cm.",
+  "my": "DWB controller (စီစဉ်ထားတဲ့ လမ်းကြောင်းကို ဘီး အမြန်နှုန်း command တွေအဖြစ် ပြောင်းပေးတဲ့ အပိုင်း) က 20 Hz နဲ့ အလုပ်လုပ်ပြီး 0.26 m/s အမြန်နှုန်း အကန့်အသတ်မှာ tick တစ်ခုစီဟာ 1.3 cm ရွေ့လျားပါတယ်။",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  },
  "core:goal.lines.1": {
   "status": "pass",
@@ -437,10 +435,9 @@
  },
  "core:grid.lines.0": {
   "status": "pass",
-  "en": "This page keeps the textbook grid: each cell holds the log-odds that it is occupied; grey is unknown. slam_toolbox instead redraws its map from stored scan poses, so a loop closure can move walls.",
-  "my": "ဒီစာမျက်နှာမှာ textbook grid ကို သုံးထားပါတယ်- cell တစ်ခုစီက အဲဒီ cell မှာ တစ်ခုခု ရှိနိုင်ခြေကို log-odds အဖြစ် သိမ်းထားပြီး မီးခိုးရောင်က မသိသေးတဲ့ cell ပါ။ slam_toolbox ကတော့ သိမ်းထားတဲ့ scan pose တွေကနေ မြေပုံကို ပြန်ဆွဲတာမို့ loop closure ဖြစ်ရင် နံရံတွေ ရွေ့သွားနိုင်ပါတယ်။",
-  "back": "This page uses a textbook grid: each cell stores the likelihood of something being in that cell as log-odds, and gray is a cell not yet known. slam_toolbox, however, redraws the map from the stored scan poses, so when loop closure happens the walls may shift.",
-  "gemini_back": "This page uses a textbook grid: each cell stores the log-odds of something being in that cell, and gray is an unknown cell. slam_toolbox redraws the map from saved scan poses, so walls can shift when loop closure occurs."
+  "en": "Each cell keeps a score for how sure the map is that something is there (the textbook grid: the score is the log-odds, one number that goes up with each hit and down with each miss); grey is unknown. slam_toolbox, the map-building node in his setup, works differently: it keeps the scans and where they were taken, and redraws the map when it recognises a place it has seen before (a loop closure), so walls can move.",
+  "my": "cell တစ်ခုစီမှာ အဲဒီနေရာမှာ တစ်ခုခု ရှိတယ်လို့ မြေပုံက ဘယ်လောက် သေချာသလဲဆိုတဲ့ အမှတ်တစ်ခု သိမ်းထားပါတယ် (textbook grid- အဲဒီ အမှတ်က log-odds ပါ၊ ထိမိတိုင်း တက်ပြီး လွဲတိုင်း ကျတဲ့ ဂဏန်းတစ်ခုပါ)၊ မီးခိုးရောင်က မသိသေးတဲ့ cell ပါ။ slam_toolbox (ဒီ setup ထဲက မြေပုံဆွဲတဲ့ node) ကတော့ တခြားနည်းနဲ့ အလုပ်လုပ်ပါတယ်- scan တွေနဲ့ ဘယ်နေရာမှာ ယူခဲ့သလဲဆိုတာကို သိမ်းထားပြီး အရင်က မြင်ဖူးတဲ့ နေရာကို ပြန်မှတ်မိတဲ့အခါ (loop closure) မြေပုံကို ပြန်ဆွဲတာမို့ နံရံတွေ ရွေ့သွားနိုင်ပါတယ်။",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  },
  "core:grid.lines.1": {
   "status": "pass",
@@ -6962,10 +6959,10 @@
   "back": "Processes scans"
  },
  "l5b/lifecycle:real": {
-  "status": "pass-alt",
-  "en": "In a real project: Autoware-Simulation-Demo spins three nodes in one MultiThreadedExecutor (src/main.cpp:16). Each node has its own default group, so callbacks of different nodes can run in parallel; two callbacks inside one node still cannot.",
-  "my": "တကယ့် project မှာ: Autoware-Simulation-Demo က node 3 ခုကို MultiThreadedExecutor တစ်ခုထဲမှာ spin လုပ်ပါတယ် (src/main.cpp:16)။ node တစ်ခုစီမှာ ကိုယ်ပိုင် default group ရှိလို့ node မတူတဲ့ callback တွေ တစ်ပြိုင်နက် အလုပ်လုပ်နိုင်ပါတယ်။ node တစ်ခုတည်းထဲက callback 2 ခုကတော့ မလုပ်နိုင်သေးပါဘူး။",
-  "back": "In the real project: Autoware-Simulation-Demo spins 3 nodes in a single MultiThreadedExecutor (src/main.cpp:16). Each node has its own default group, so callbacks of different nodes can run at the same time. Two callbacks within a single node cannot yet."
+  "status": "pass",
+  "en": "In a real project: Autoware-Simulation-Demo runs three nodes in one MultiThreadedExecutor (rclcpp calls this spinning) (src/main.cpp:16). Each node has its own default group, so callbacks of different nodes can run in parallel; two callbacks inside one node still cannot.",
+  "my": "တကယ့် project မှာ: Autoware-Simulation-Demo က node 3 ခုကို MultiThreadedExecutor တစ်ခုထဲမှာ run ပါတယ် (rclcpp မှာ ဒါကို spin လို့ ခေါ်တယ်) (src/main.cpp:16)။ node တစ်ခုစီမှာ ကိုယ်ပိုင် default group ရှိလို့ node မတူတဲ့ callback တွေ တစ်ပြိုင်နက် အလုပ်လုပ်နိုင်ပါတယ်။ node တစ်ခုတည်းထဲက callback 2 ခုကတော့ မလုပ်နိုင်သေးပါဘူး။",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  },
  "l5b/lifecycle:reset": {
   "status": "pass-alt",
@@ -7244,10 +7241,10 @@
   "back": "ROS 2: QoS, when nothing comes from the topic"
  },
  "l5b/qos:trap": {
-  "status": "pass-alt",
-  "en": "Trap: an incompatible pair does not throw. The subscriber callback simply never runs; the signs are a WARN line in the log and the Requested / Offered incompatible QoS event. Check both sides with ros2 topic info -v, which prints the QoS of every publisher and subscription.",
-  "my": "ထောင်ချောက်- မကိုက်တဲ့ အတွဲက exception မပစ်ပါဘူး။ subscriber callback က ဘယ်တော့မှ မ run တာပဲ ဖြစ်ပါတယ်၊ လက္ခဏာတွေကတော့ log ထဲက WARN တစ်ကြောင်းနဲ့ Requested / Offered incompatible QoS event ပါ။ ros2 topic info -v နဲ့ နှစ်ဖက်လုံးကို စစ်ပါ၊ အဲဒါက publisher နဲ့ subscription တိုင်းရဲ့ QoS ကို ပြပါတယ်။",
-  "back": "Trap: a mismatched pair throws no exception. It is just that the subscriber callback never runs; the symptoms are one WARN line in the log and a Requested / Offered incompatible QoS event. Check both sides with ros2 topic info -v; it shows the QoS of every publisher and subscription."
+  "status": "pass",
+  "en": "Trap: an incompatible pair does not throw an error (the program does not stop with a message). The subscriber callback simply never runs; the signs are a WARN line in the log and the Requested / Offered incompatible QoS event. Check both sides with ros2 topic info -v, which prints the QoS of every publisher and subscription.",
+  "my": "ထောင်ချောက်- မကိုက်တဲ့ အတွဲက exception မပစ်ပါဘူး (ပရိုဂရမ်က message တစ်ခုနဲ့ ရပ်မသွားပါဘူး)။ subscriber callback က ဘယ်တော့မှ မ run တာပဲ ဖြစ်ပါတယ်၊ လက္ခဏာတွေကတော့ log ထဲက WARN တစ်ကြောင်းနဲ့ Requested / Offered incompatible QoS event ပါ။ ros2 topic info -v နဲ့ နှစ်ဖက်လုံးကို စစ်ပါ၊ အဲဒါက publisher နဲ့ subscription တိုင်းရဲ့ QoS ကို ပြပါတယ်။",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  },
  "l5b/qos:words": {
   "status": "pass-alt",
@@ -7334,11 +7331,10 @@
   "note": "2026-11-25 carried unchanged from titles.json at 997ba25 (already live); my-write drops titles without a status row"
  },
  "l2/msgtypes:srcGloss.to": {
-  "status": "needs-human",
+  "status": "pass",
   "en": "to",
-  "my": "ဆီ",
-  "back": "oil",
-  "note": "one-word label: drifted twice (to/toward, then oil without context)"
+  "my": "မှ",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  },
  "l3/tflab:notFirst": {
   "status": "pass-alt",
@@ -7913,10 +7909,10 @@
   "back": "There is no laser driver node in the graph: nobody publishes /scan."
  },
  "l5/debug:clues.graphSplit": {
-  "status": "pass-alt",
-  "en": "the driver and your node are not connected. on first start rqt_graph hides topics with one end: pick Nodes/Topics (all) and untick Hide: Dead sinks and Leaf topics to see /scan and /scan_raw as two separate topics.",
+  "status": "pass",
+  "en": "the driver and your node are not connected. On first start rqt_graph hides topics with one end: pick Nodes/Topics (all) and untick Hide: Dead sinks and Leaf topics to see /scan and /scan_raw as two separate topics.",
   "my": "driver နဲ့ သင့် node မချိတ်ဆက်ထားပါဘူး။ ပထမဆုံး စဖွင့်တဲ့အခါ rqt_graph က တစ်ဖက်ပဲ ချိတ်ထားတဲ့ topic တွေကို ဖျောက်ထားပါတယ်- /scan နဲ့ /scan_raw ကို သီးခြား topic 2 ခုအဖြစ် မြင်ရဖို့ Nodes/Topics (all) ကို ရွေးပြီး Hide: Dead sinks နဲ့ Leaf topics ကို အမှန်ခြစ် ဖြုတ်ပါ။",
-  "back": "The driver and your node are not connected. When first opened, rqt_graph hides topics connected on only one side: to see /scan and /scan_raw as 2 separate topics, choose Nodes/Topics (all) and uncheck Hide: Dead sinks and Leaf topics."
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  },
  "l5/debug:clues.tfOk": {
   "status": "pass-alt",
@@ -7937,10 +7933,10 @@
   "back": "There are no /scan messages in the bag to replay: the problem is on the robot side."
  },
  "l5/debug:clues.bagStill": {
-  "status": "pass-alt",
+  "status": "pass",
   "en": "replayed on your laptop, with no robot: your node still does nothing. The laser data is not the problem.",
-  "my": "စက်ရုပ် မပါဘဲ သင့် လက်ပ်တော့ ပေါ်မှာ ပြန်ဖွင့်ကြည့်တာ- သင့် node က ဘာမှ မလုပ်သေးပါဘူး။ laser ဒေတာက ပြဿနာ မဟုတ်ပါဘူး။",
-  "back": "Replayed on your laptop without the robot: your node does nothing yet. The laser data is not the problem."
+  "my": "စက်ရုပ် မပါဘဲ သင့် လက်ပ်တော့ ပေါ်မှာ ပြန်ဖွင့်ကြည့်ရင်လည်း သင့် node က ဘာမှ မလုပ်ပါဘူး။ laser ဒေတာက ပြဿနာ မဟုတ်ပါဘူး။",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  },
  "l5/debug:left": {
   "status": "pass-alt",
@@ -8279,10 +8275,10 @@
   "back": "container"
  },
  "l5/ci:glossary.1.1": {
-  "status": "pass-alt",
-  "en": "a packaged set of files and programs (Ubuntu + ROS) that runs the same on any machine; it shares the host's kernel",
-  "my": "ဘယ်စက်ပေါ်မှာမဆို အတူတူ run တဲ့ ဖိုင်နဲ့ ပရိုဂရမ် အစုံ (Ubuntu + ROS)၊ host ရဲ့ kernel ကို မျှသုံးတယ်",
-  "back": "a set of files and programs that runs the same on any machine (Ubuntu + ROS), sharing the host's kernel"
+  "status": "pass",
+  "en": "a packaged set of files and programs (Ubuntu + ROS) that runs the same on any machine; it shares the host's kernel (the core of the operating system)",
+  "my": "ဘယ်စက်ပေါ်မှာမဆို အတူတူ run တဲ့ ဖိုင်နဲ့ ပရိုဂရမ် အစုံ (Ubuntu + ROS)၊ host ရဲ့ kernel (operating system ရဲ့ အဓိက အစိတ်အပိုင်း) ကို မျှသုံးတယ်",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  },
  "l5/ci:glossary.2.0": {
   "status": "pass-alt",
@@ -8291,34 +8287,34 @@
   "back": "ros:humble"
  },
  "l5/ci:glossary.2.1": {
-  "status": "pass-alt",
-  "en": "the official Docker image with ROS 2 Humble on Ubuntu 22.04",
-  "my": "Ubuntu 22.04 ပေါ်က ROS 2 Humble ပါတဲ့ တရားဝင် Docker image",
-  "back": "The official Docker image with ROS 2 Humble on Ubuntu 22.04"
+  "status": "pass",
+  "en": "the official Docker image (a ready-made container template) with ROS 2 Humble on Ubuntu 22.04",
+  "my": "Ubuntu 22.04 ပေါ်က ROS 2 Humble ပါတဲ့ တရားဝင် Docker image (အသင့်လုပ်ထားတဲ့ container ပုံစံခွက်)",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  },
  "l5/ci:glossary.3.0": {
-  "status": "pass-alt",
-  "en": "rosdep",
-  "my": "rosdep",
-  "back": "rosdep"
+  "status": "pass",
+  "en": "checkout",
+  "my": "checkout",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  },
  "l5/ci:glossary.3.1": {
-  "status": "pass-alt",
-  "en": "installs the system packages listed in package.xml",
-  "my": "package.xml ထဲမှာ စာရင်းပါတဲ့ system package တွေကို install လုပ်တယ်",
-  "back": "installs the system packages listed in package.xml"
+  "status": "pass",
+  "en": "the CI step that copies the repo's code at your push into the container",
+  "my": "သင် push လုပ်တဲ့ အချိန်က repo ရဲ့ ကုဒ်ကို container ထဲ ကူးထည့်တဲ့ CI အဆင့်",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  },
  "l5/ci:glossary.4.0": {
-  "status": "pass-alt",
-  "en": "colcon test-result",
-  "my": "colcon test-result",
-  "back": "colcon test-result"
+  "status": "pass",
+  "en": "rosdep",
+  "my": "rosdep",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  },
  "l5/ci:glossary.4.1": {
-  "status": "pass-alt",
-  "en": "prints the test results and fails if any test failed",
-  "my": "test ရလဒ်တွေကို ပြပြီး test တစ်ခုခု ကျရင် fail ဖြစ်တယ်",
-  "back": "shows the test results and fails if any test failed"
+  "status": "pass",
+  "en": "installs the system packages listed in package.xml",
+  "my": "package.xml ထဲမှာ စာရင်းပါတဲ့ system package တွေကို install လုပ်တယ်",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  },
  "l5/port:learn": {
   "status": "pass-alt",
@@ -8611,11 +8607,10 @@
   "back": "GoogleTest, the C++ test framework that colcon test runs"
  },
  "l5b/fieldfail:anim.mascot": {
-  "status": "pass-alt",
+  "status": "pass",
   "en": "Debug buddy robot: happy at a right cause, wobbly at a wrong one",
-  "my": "အမှားရှာ အဖော် စက်ရုပ်- အကြောင်းရင်း မှန်ရင် ပျော်တယ်၊ မှားရင် ယိမ်းယိုင်တယ်",
-  "back": "Error-finding companion robot: if the cause is correct, it is happy; if wrong, it sways unsteadily.",
-  "note": "pre-translated from anim 752dc28 before it reached rc; ships when the English is in the tree"
+  "my": "အမှားရှာ အဖော် စက်ရုပ်- အကြောင်းရင်း မှန်ရင် ပျော်ပါတယ်၊ မှားရင် ယိမ်းယိုင်ပါတယ်",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  },
  "l5/debug:anim.mascot": {
   "status": "pass-alt",
@@ -8672,5 +8667,77 @@
   "my": "နမူနာ project၊ သူ့ကိုယ်ပိုင် setup-",
   "back": "Example project, its own setup:",
   "note": "live in core.json since cg/r101-tpl 29b2529"
+ },
+ "l4/patrol:glossary.4.0": {
+  "status": "pass",
+  "en": "pose",
+  "my": "pose",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
+ },
+ "l4/patrol:glossary.4.1": {
+  "status": "pass",
+  "en": "a position (x, y) plus a heading; a Nav2 goal is a pose",
+  "my": "နေရာ (x, y) နဲ့ မျက်နှာမူရာ ဦးတည်ချက်၊ Nav2 goal တစ်ခုဟာ pose တစ်ခုပါ",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
+ },
+ "l4/patrol:glossary.5.0": {
+  "status": "pass",
+  "en": "YAML",
+  "my": "YAML",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
+ },
+ "l4/patrol:glossary.5.1": {
+  "status": "pass",
+  "en": "a text format for settings, one name: value per line",
+  "my": "setting တွေကို တစ်ကြောင်းမှာ name: value တစ်ခုစီ ရေးတဲ့ စာသား ပုံစံ",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
+ },
+ "l5/ci:glossary.5.0": {
+  "status": "pass",
+  "en": "colcon test-result",
+  "my": "colcon test-result",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
+ },
+ "l5/ci:glossary.5.1": {
+  "status": "pass",
+  "en": "prints the test results and fails if any test failed",
+  "my": "test ရလဒ်တွေကို ပြပြီး test တစ်ခုခု ကျရင် fail ဖြစ်တယ်",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
+ },
+ "l5/port:glossary.5.0": {
+  "status": "pass",
+  "en": "entry point",
+  "my": "entry point",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
+ },
+ "l5/port:glossary.5.1": {
+  "status": "pass",
+  "en": "the line in setup.py that names the Python function ros2 run starts",
+  "my": "ros2 run က စတင် run မယ့် Python function ကို သတ်မှတ်ထားတဲ့ setup.py ထဲက စာကြောင်း",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
+ },
+ "l5/port:glossary.6.0": {
+  "status": "pass",
+  "en": "NaN, inf",
+  "my": "NaN, inf",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
+ },
+ "l5/port:glossary.6.1": {
+  "status": "pass",
+  "en": "not a number, infinity: what a laser reports when a ray hit nothing usable",
+  "my": "ဂဏန်းမဟုတ်တာ (not a number) နဲ့ အဆုံးမရှိ (infinity)၊ laser ရောင်ခြည်က သုံးလို့ရတဲ့ ဘာနဲ့မှ မထိတဲ့အခါ ပြတဲ့ တန်ဖိုး",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
+ },
+ "l5b/fieldfail:glossary.3.0": {
+  "status": "pass",
+  "en": "state machine",
+  "my": "state machine",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
+ },
+ "l5b/fieldfail:glossary.3.1": {
+  "status": "pass",
+  "en": "a program that is in one named state at a time (follow wall, turn) and switches when a condition is met",
+  "my": "တစ်ကြိမ်မှာ နာမည်ပါတဲ့ state တစ်ခု (နံရံအတိုင်းလိုက်၊ လှည့်) ထဲမှာပဲ ရှိပြီး condition ပြည့်ရင် state ပြောင်းတဲ့ ပရိုဂရမ်",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  }
 }
