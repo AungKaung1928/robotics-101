@@ -19,6 +19,12 @@ describe('5.4 QoS chapter scene', () => {
     expect(html).toContain('送信 20/20 · 受信 20')
     expect(phases(html).filter((p) => p === 'arrived')).toHaveLength(20)
   })
+  it('every arrived scan lands (squash class), one per arrival; reduced motion turns the landing off', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce'), media: q, addEventListener() {}, removeEventListener() {} }))
+    expect(renderToStaticMarkup(<QosChapter t={STRINGS.en} />).match(/qos-land/g)).toHaveLength(20)
+    const css = (await import('node:fs')).readFileSync(new URL('./qoslate.css', import.meta.url), 'utf8')
+    expect(css).toMatch(/prefers-reduced-motion: reduce\) { \.qos-land { animation: none; } }/)
+  })
   it('verdict shows the depth that decides the challenge', () => {
     expect(renderToStaticMarkup(<QosChapter t={STRINGS.en} />)).toMatch(/data-k="challenge">[^<]*· history depth \(keep last\) 10<\/p>/)
   })

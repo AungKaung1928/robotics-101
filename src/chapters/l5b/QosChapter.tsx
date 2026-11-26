@@ -59,8 +59,8 @@ export default function QosChapter({ t }: { t: Strings }) {
             return (
               <g key={k} data-phase={fl.phase}>
                 <circle className="dot" cx={x} cy={45} r={7} opacity={sent ? 1 : 0.25} />
-                {done && f === 'ok' && <circle className="dot" cx={x} cy={110} r={7} />}
-                {done && f === 'resent' && <circle className="dot cmd" cx={x} cy={110} r={7} />}
+                {done && f === 'ok' && <circle className="dot qos-land" cx={x} cy={110} r={7} />}
+                {done && f === 'resent' && <circle className="dot cmd qos-land" cx={x} cy={110} r={7} />}
                 {gone && <circle cx={x} cy={110} r={7} fill="none" stroke="var(--rule)" strokeWidth={2} />}
                 {lostOnWire(k, f, now) && <path className="qos-x" d={`M${x - 4} ${45 + WIRE_Y * 65 - 4}l8 8m0 -8l-8 8`} />}
                 {done && f === 'resent' && <circle cx={x} cy={110} r={10} fill="none" stroke="var(--robot)" strokeWidth={2} />}
