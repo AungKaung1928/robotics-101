@@ -15,3 +15,8 @@
 .meet-add { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .meet-add .add { font: var(--t-small) var(--font); padding: var(--s1) var(--s3); border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: var(--radius); cursor: pointer; }
 .meet-add .add[aria-pressed="true"] { border-color: var(--free); outline: 2px solid var(--free); }
+.findit-fig { max-width: 320px; }
+.findit-part { cursor: pointer; fill: transparent; stroke: currentColor; stroke-width: 3; }
+.findit-part.is-right { fill: color-mix(in srgb, var(--ok, #2e7d32) 30%, transparent); }
+.findit-part.is-wrong { fill: color-mix(in srgb, var(--no, #c62828) 25%, transparent); }
+.findit-list { display: flex; flex-wrap: wrap; gap: .5rem; }

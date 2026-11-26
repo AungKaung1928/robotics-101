@@ -2,7 +2,8 @@ import { useState } from 'react'
 import Mascot from '../../anim/Mascot'
 import { SOURCE_REPO } from '../../content/world'
 import { stringsFor, type Strings } from '../../i18n'
-import { FIG, PARTS, isRobot, rcCar, type PartId } from './meet'
+import FindIt from './FindIt'
+import { FIG, FRAME, PARTS, isRobot, rcCar, type PartId } from './meet'
 import { MEET_STRINGS } from './meet.strings'
 import './l0.css'
 import './meet.css'
@@ -27,7 +28,7 @@ export default function MeetChapter({ t }: { t: Strings }) {
     <>
       <div className="figure">
         <svg className="meet" viewBox={`0 0 ${FIG.w} ${FIG.h}`} role="group" aria-label={`${s.title}: ${s.tapHint}`}>
-          <rect className="meet-frame" x="64" y="130" width="172" height="96" rx="8" />
+          <rect className="meet-frame" x={FRAME[0]} y={FRAME[1]} width={FRAME[2]} height={FRAME[3]} rx="8" />
           <line className="meet-post" x1="150" x2="150" y1="126" y2="130" />
           {PARTS.map((p) => (
             <g key={p.id} className={`meet-part is-${p.id}${part === p.id ? ' is-on' : ''}`} role="button" tabIndex={0} aria-label={s.parts[p.id]} aria-pressed={part === p.id}
@@ -64,6 +65,7 @@ export default function MeetChapter({ t }: { t: Strings }) {
             {picked && <p className={`verdict ${picked === 'notRobot' ? 'ok' : 'no'}`} data-k="check">{picked === 'notRobot' ? '✓ ' + s.right : s.wrong}</p>}
           </div>
         </div>
+        <FindIt t={t} />
         <p className="group-h">{s.words}</p>
         <dl className="gloss">{s.glossary.map(([k, v]) => <div key={k} style={{ display: 'contents' }}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <p className="src">{t.source}: <a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/features/">ROBOTIS e-Manual, TurtleBot3 Features</a> ({s.srcGloss.size}), <a href={`${SOURCE_REPO}/blob/main/description/turtlebot3_burger.urdf.xacro#L16`}>turtlebot3_burger.urdf.xacro:16</a> + <a href={`${SOURCE_REPO}/blob/main/description/turtlebot3_burger.urdf.xacro#L118`}>:118</a> ({s.srcGloss.height}).</p>
