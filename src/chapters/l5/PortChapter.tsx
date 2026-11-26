@@ -76,7 +76,7 @@ export default function PortChapter({ t }: { t: Strings }) {
           : <p className="verdict" data-k="same">{s.predictAsk}{' '}
             <button type="button" data-act="say-agree" onClick={() => predict(true)}>{s.agreeFound}</button>{' '}
             <button type="button" data-act="say-differ" onClick={() => predict(false)}>{s.disagreeFound}</button></p>}
-        {broken && said?.at === at && <p className={`verdict ${said.agree === same ? 'ok' : 'no'}`} data-k="guess">{said.agree === same ? '✓ ' + s.guessRight : s.guessWrong}</p>}
+        {broken && said?.at === at && <p className={`verdict port-guess ${said.agree === same ? 'ok' : 'no'}`} data-k="guess">{said.agree === same ? '✓ ' + s.guessRight : s.guessWrong}</p>}
         <p className="note">{s.valid}</p>
         <h2>{s.diffTitle}</h2>
         <ul className="port-diff">
