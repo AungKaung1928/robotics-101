@@ -49,5 +49,6 @@ describe('5.6 verdict answers every pick', () => {
     const css = readFileSync(new URL('./fieldtrack.css', import.meta.url), 'utf8')
     expect(css).toMatch(/\.ff-verdict\.no { animation: ff-shake /)
     expect(css).toMatch(/\.ff-verdict\.no { animation: none; }/)
+    expect(css).toMatch(/\.ff-verdict\.ok { animation: none; }/)
   })
 })
