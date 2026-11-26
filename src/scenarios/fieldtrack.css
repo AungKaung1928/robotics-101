@@ -4,3 +4,14 @@
 @keyframes ff-pop { 0% { transform: scale(0.92); } }
 .ff-row { display: flex; align-items: flex-start; gap: var(--s2); }
 @media (prefers-reduced-motion: reduce) { .ff-marker { transition: none; } .ff-pop { animation: none; } }
+/* solved: the answer reads in its own order, cause -> fix -> the repo line it comes from */
+.ff-card [data-k="cause"], .ff-card [data-k="fix"], .ff-card .src { animation: ff-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.ff-card [data-k="fix"] { animation-delay: 0.15s; }
+.ff-card .src { animation-delay: 0.3s; }
+@keyframes ff-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .ff-card [data-k="cause"], .ff-card [data-k="fix"], .ff-card .src { animation: none; } }
+/* the card opens to fit the answer instead of jumping: a grid row grows 0fr -> 1fr while the lines rise in */
+.ff-more { display: grid; animation: ff-grow 0.3s ease-out both; }
+.ff-more > div { overflow: hidden; min-height: 0; }
+@keyframes ff-grow { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ff-more { animation: none; } }

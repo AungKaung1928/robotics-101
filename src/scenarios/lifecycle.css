@@ -3,3 +3,8 @@
 .lc-wobble { animation: lc-wobble 0.36s ease-in-out; transform-box: fill-box; transform-origin: center; }
 @keyframes lc-wobble { 20% { transform: translateX(-5px); } 45% { transform: translateX(4px); } 70% { transform: translateX(-2px); } }
 @media (prefers-reduced-motion: reduce) { .lc-token { transition: none; } .lc-wobble { animation: none; } }
+/* a transition is a jump between states, not a slide through the boxes between them: the x spring above carries the
+   token across while this hop lifts it on an arc, stretched on take-off and squashed on landing */
+.lc-hop { animation: lc-hop 0.5s ease-out; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes lc-hop { 0% { transform: scale(1.15, 0.85); } 15% { transform: translateY(-8px) scale(0.9, 1.1); } 45% { transform: translateY(-26px); } 80% { transform: translateY(0) scale(1.2, 0.8); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lc-hop { animation: none; } }

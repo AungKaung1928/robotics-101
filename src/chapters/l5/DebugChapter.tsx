@@ -8,6 +8,7 @@ import Gloss from '../l1/Gloss'
 import { CMD, DOC, DOCS, FAULTS, TOOLS, look, remaining, type Fault, type Tool } from './debug'
 import { DEBUG_STRINGS } from './debug.strings'
 import './l5.css'
+import DbgChain from '../../scenarios/DbgChain'
 
 /** 5.3: pick a hidden fault, run tools, each clue narrows the faults still possible. */
 export default function DebugChapter({ t }: { t: Strings }) {
@@ -33,6 +34,7 @@ export default function DebugChapter({ t }: { t: Strings }) {
         <ul className="dbg-left" aria-live="polite" data-k="left">
           {FAULTS.map((f) => <li key={`${f}-${used.length}`} className={`${left.includes(f) ? 'in' : 'out'} dbg-mark`} data-mark={mk[f]}>{s.faults[f]}</li>)}
         </ul>
+        <DbgChain mk={mk} />
         <p className="note">{s.setup}</p>
       </div>
       <div className="panel">
