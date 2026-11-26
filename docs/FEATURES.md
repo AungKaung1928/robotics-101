@@ -2,7 +2,7 @@
 
 | Route | What the page must show (EN and JA) |
 |---|---|
-| `#/` | h1, the arena plan, links to all 7 waypoints |
+| `#/` | h1 "Robotics 101", the level map, links into Levels 0-4 and Engineering Practice, the bring-up peek "1 / 7 · Nav2 @ 10 s" |
 | `#/bringup` | h1, launch timeline, readouts: patrol start (25 s), early starts "none" at his delays |
 | `#/bringup/3` | step 3 of 7: time cursor at SLAM, the 4 later stages dimmed |
 | `#/tf` | h1, arena with map/odom/base_link axes, the box1 hit in map and base_scan, detector verdict "healthy" at the start values |
@@ -19,5 +19,8 @@
 | `#/grid?res=0.1` | 10,000 cells at 0.1 m |
 | `#/grid/7` | 7 scans added (one per waypoint): known share above the 1-scan page |
 | `#/costmap` | h1, cost chart, readouts: cost at the probe, cost at the inflation edge |
+| `#/0/meet` | chapter 0.1 and the find-it parts list |
+| `#/0/move` `#/0/sense` `#/0/act` `#/0/simwhat` `#/0/simpick` | chapter numbers 0.2, 0.3, 0.5, 0.7, 0.8 |
+| other Level 0-5 and EP routes | the per-route checks in `scripts/verify.mjs` (the full list lives there: 58 routes, each in EN and JA) |
 
 Every page: `<html lang>` matches the language, no sideways scroll in a 390 px frame.
