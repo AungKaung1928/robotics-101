@@ -21,3 +21,9 @@ describe('Level 5 challenge solved line', () => {
     expect(c).toContain(`.${p}-solved.ok { animation: none; }`)
   })
 })
+
+describe('5.3 found line', () => {
+  it('rises once when the clues leave one fault (keyed), still while several remain; reduced motion: still', () => {
+    expect(rd('../chapters/l5/DebugChapter.tsx')).toMatch(/<p key=\{left\.length === 1 \? 'found' : 'searching'\} className=\{`verdict dbg-solved /)
+  })
+})
