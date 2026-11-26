@@ -13,6 +13,7 @@ import Gloss from '../l1/Gloss'
 export default function FieldfailChapter({ t }: { t: Strings }) {
   const s = stringsFor(FIELDFAIL_STRINGS, t, 'l5b.fieldfail.FIELDFAIL_STRINGS')
   const [i, setI] = useState(0)
+  const [laps, setLaps] = useState(0) // Next from the last case back to the first: a new marker, no slide back over every tile
   const [pick, setPick] = useState<FailId | null>(null)
   const [first, setFirst] = useState<Record<string, boolean>>({})
   const f = FAILS[i], txt = s.fails[f.id], solved = pick !== null && correct(i, pick)
@@ -30,7 +31,7 @@ export default function FieldfailChapter({ t }: { t: Strings }) {
           {FAILS.map((x, k) => (
             <rect key={`${x.id}-${x.id in first}`} className={`${tileLook(first, x.id)}${x.id in first ? ' ff-pop' : ''}`} x={markerX(k)} y={10} width={TILE_W} height={40} rx={4} data-case={k} />
           ))}
-          <rect className="ff-marker" x={0} y={10} width={TILE_W} height={40} rx={4} style={{ transform: `translateX(${markerX(i)}px)` }} aria-hidden="true" />
+          <rect key={laps} className="ff-marker" x={0} y={10} width={TILE_W} height={40} rx={4} style={{ transform: `translateX(${markerX(i)}px)` }} aria-hidden="true" />
         </svg>
         <div className="ff-row">
         <Mascot cheer={cheer} oops={oops} size={56} label={s.anim.mascot} />
@@ -54,7 +55,7 @@ export default function FieldfailChapter({ t }: { t: Strings }) {
           ))}
         </div>
         {pick && <p className={`verdict ${solved ? 'ok' : 'no'}`} data-k="verdict">{solved ? '✓ ' + s.right : s.wrong}</p>}
-        <p><button type="button" data-k="next" onClick={() => { setI((i + 1) % FAILS.length); setPick(null) }}>{s.next} →</button>{' '}<button type="button" data-k="reset" disabled={Object.keys(first).length === 0} onClick={() => { setI(0); setPick(null); setFirst({}) }}>{s.reset}</button></p>
+        <p><button type="button" data-k="next" onClick={() => { if (i === FAILS.length - 1) setLaps((n) => n + 1); setI((i + 1) % FAILS.length); setPick(null) }}>{s.next} →</button>{' '}<button type="button" data-k="reset" disabled={Object.keys(first).length === 0} onClick={() => { setI(0); setPick(null); setFirst({}) }}>{s.reset}</button></p>
         <dl className="readout">
           <div><dt>{s.score}</dt><dd data-k="score">{nRight}/{FAILS.length}</dd></div>
         </dl>
