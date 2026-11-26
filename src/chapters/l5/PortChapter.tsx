@@ -1,5 +1,5 @@
 import { useRef, useState, type CSSProperties } from 'react'
-import { nearestTurn, spokeDeg } from '../../scenarios/portspoke'
+import { gapArc, nearestTurn, spokeDeg } from '../../scenarios/portspoke'
 import { portReaction } from '../../scenarios/portmood'
 import Mascot from '../../anim/Mascot'
 import '../../scenarios/portspoke.css'
@@ -52,6 +52,7 @@ export default function PortChapter({ t }: { t: Strings }) {
           <line className="py" x1="120" y1="120" x2={px} y2={py2} />
           {shown && <line className={`cpp cpp-rot ${same ? '' : 'bad'}`} x1="120" y1="120" x2="120" y2="40"
             style={{ '--from': `${nearestTurn(cppDeg, spokeDeg(scan, py))}deg`, transform: `rotate(${cppDeg}deg)` } as CSSProperties} />}
+          {shown && !same && <path className="port-gap" d={gapArc(scan, py, c.idx, 60)} />}
         </svg>
         <p className="note">{s.setup}</p>
       </div>
