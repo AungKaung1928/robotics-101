@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { Fault } from '../chapters/l5/debug'
 import type { Mark } from './dbgsuspects'
 
@@ -6,6 +7,14 @@ import type { Mark } from './dbgsuspects'
  *  still in = dashed (suspect), ruled out = solid (healthy), found = red with a gap (the break). */
 export type LinkLook = 'suspect' | 'clear' | 'broken'
 export const linkLook = (m: Mark): LinkLook => (m === 'found' ? 'broken' : m === 'in' ? 'suspect' : 'clear')
+
+/** Where a scan stops on its way LiDAR -> node -> base once the break is found: the middle of a broken link, or the
+ *  node itself for tf (the scan arrives but cannot be put in base_link). null while no break is found. */
+const STOP: Record<Fault, number> = { sensor: 63, remap: 118, tf: 170 }
+export const flowStop = (mk: Record<Fault, Mark>): number | null => {
+  const f = (Object.keys(STOP) as Fault[]).find((k) => mk[k] === 'found')
+  return f ? STOP[f] : null
+}
 
 const LINKS: { f: Fault; d: string; label: string; lx: number; ly: number }[] = [
   { f: 'sensor', d: 'M44 30h38', label: 'LiDAR', lx: 22, ly: 34 },
@@ -25,6 +34,7 @@ export default function DbgChain({ mk }: { mk: Record<Fault, Mark> }) {
         <path className={`dbg-link ${linkLook(mk[l.f])}`} d={l.d} />
         <text x={l.lx} y={l.ly} textAnchor="middle">{l.label}</text>
       </g>)}
+      {flowStop(mk) !== null && <circle className="dbg-flow" cx="44" cy="30" r="3.5" style={{ '--stop': `${flowStop(mk)! - 44}px` } as CSSProperties} />}
     </svg>
   )
 }
