@@ -46,7 +46,7 @@ export default function FindIt({ t }: { t: Strings }) {
       <div aria-live="polite">
         {ev.some((e) => e.kind === 'hint') && !done && <p className="note">{s.hints[q.id as keyof typeof s.hints]}</p>}
         {last?.kind === 'pick' && !done && <p className="verdict no" data-k="findit">{s.tryAgain}</p>}
-        {done && <p className="verdict ok" data-k="findit">✓ {s.right} {fill(s.why[q.id as keyof typeof s.why], { topic: ans.topic, frame: ans.frame })}</p>}
+        {done && <p className="verdict ok" data-k="findit">✓ {s.right} <span className="findit-later">{s.later}</span> {fill(s.why[q.id as keyof typeof s.why], { topic: ans.topic, frame: ans.frame })}</p>}
       </div>
       <p>
         {!done && <button type="button" className="pick" onClick={() => add({ kind: 'hint' })}>{s.hint}</button>}
