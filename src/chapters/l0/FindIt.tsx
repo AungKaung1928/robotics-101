@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import '../../anim/findit-motion.css'
 import { findChapter } from '../../content/path'
 import { stringsFor, titleOf, type Strings } from '../../i18n'
 import { PARTS, QUESTIONS, part, score, solved, type Event, type PartId } from './findit'
@@ -28,7 +29,7 @@ export default function FindIt({ t }: { t: Strings }) {
   const ch = findChapter(q.chapter)
   const order: PartId[] = ['chassis', 'wheels', 'lidar'] // chassis drawn first so the sensor and wheels stay clickable on top
   return (
-    <section className="findit" aria-labelledby="findit-h">
+    <section className="findit fi-motion" aria-labelledby="findit-h">
       <p className="group-h" id="findit-h">{s.head} ({i + 1}/{QUESTIONS.length})</p>
       <p><strong>{s.q[q.id as keyof typeof s.q]}</strong></p>
       <svg className="meet findit-fig" viewBox={`0 0 ${FIG.w} ${FIG.h}`} aria-hidden="true">
