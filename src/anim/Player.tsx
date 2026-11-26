@@ -20,6 +20,9 @@ const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(pre
  * Reduced motion: Play is disabled (and the rate button hidden), Step jumps, the chapter opens on its end frame.
  * Pausing holds autoplay off for the rest of the session; pressing Play again releases it.
  */
+// scrubber in whole steps: a float end (9.700000000000001) as max is not a decimal multiple of end/200, so browsers stopped one step short of the end
+const SCRUB_STEPS = 200
+
 export default function Player({ t, setT, end, events, speed, autoplay = false, pauseAtSteps = false, caption, labels, speedLabel, s }: {
   t: number; setT: (t: number) => void; end: number; events: number[]; speed: number; autoplay?: boolean; caption: ReactNode
   labels?: string[]; s: Strings
@@ -112,7 +115,7 @@ export default function Player({ t, setT, end, events, speed, autoplay = false, 
         {s.next}{nextLabel && <span className="wide">: {nextLabel}</span>} →
       </button>
       <span className="scrub-wrap">
-        <input className="scrub squish-range" type="range" min={0} max={end} step={end / 200} value={t} aria-label={s.player.scrub}
+        <input className="scrub squish-range" type="range" min={0} max={SCRUB_STEPS} step={1} value={end ? (t / end) * SCRUB_STEPS : 0} aria-label={s.player.scrub}
           aria-valuetext={labels?.[atT] && `${atT + 1}/${labels.length} ${labels[atT]}`}
           style={{ backgroundImage: scrubTrack(events, t, end) }}
           onPointerMove={labels && ((e) => {
@@ -120,7 +123,7 @@ export default function Player({ t, setT, end, events, speed, autoplay = false, 
             setTip({ i: stepAt(f * end), x: e.currentTarget.offsetLeft + SCRUB_THUMB_PX / 2 + (r.width - SCRUB_THUMB_PX) * f, f })
           })}
           onPointerLeave={() => setTip(null)}
-          onChange={(e) => { setPlaying(false); setTarget(null); setT(Number(e.target.value)) }} />
+          onChange={(e) => { setPlaying(false); setTarget(null); setT((Number(e.target.value) / SCRUB_STEPS) * end) }} />
         {tip && labels?.[tip.i] && <span className="scrub-tip" aria-hidden="true" style={{ left: tip.x, '--f': tip.f } as CSSProperties} key={tip.i}>{labels[tip.i]}</span>}
       </span>
       <span className="caption" data-k="step" aria-live="polite">{caption}</span>
