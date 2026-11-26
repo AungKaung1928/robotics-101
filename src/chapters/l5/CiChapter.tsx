@@ -36,6 +36,7 @@ export default function CiChapter({ t }: { t: Strings }) {
     return () => cancelAnimationFrame(id)
   }, [tA < 0, done, end]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (done && res.build === 'failure' && res.test === 'skipped') setZeroTests(true) }, [done, res.build, res.test])
+  const firstSkip = STEPS.findIndex((st) => look(st) === 'skipped') // the red stops the line: later steps go grey left to right
   const go = () => setTA(still() ? end : 0)
   const real = REAL[push]
   return (
@@ -43,7 +44,7 @@ export default function CiChapter({ t }: { t: Strings }) {
       <div className="figure">
         <svg className="ci-bar" viewBox={`0 0 ${STEPS.length * 70} 24`} role="img" aria-label={STEPS.map((st) => `${s.step[st]}: ${look(st) === 'wait' || look(st) === 'running' ? '·' : s.result[res[st]]}`).join(', ')}>
           {STEPS.map((st, i) => <g key={st}>
-            <rect x={i * 70 + 2} y="2" width="64" height="20" rx="3" className={`ci-run ${look(st)}`} />
+            <rect x={i * 70 + 2} y="2" width="64" height="20" rx="3" className={`ci-run ${look(st)}`} style={look(st) === 'skipped' ? { animationDelay: `${(i - firstSkip) * 0.08}s` } : undefined} />
             {look(st) === 'running' && <rect className="ci-fill" x={i * 70 + 2} y="2" width={64 * at[st].frac} height="20" rx="3" />}
           </g>)}
           {tA >= 0 && (() => { const k = ciToken(push, tA); return <circle className={`ci-token ${k.look}`} cx={tokenX(k)} cy="12" r="4.5" /> })()}
