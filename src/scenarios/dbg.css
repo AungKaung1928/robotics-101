@@ -25,3 +25,7 @@
 .dbg-solved.ok { animation: dbg-solved-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 @keyframes dbg-solved-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .dbg-solved.ok { animation: none; } }
+/* 5.3 a tool run again adds no clue: its existing line flashes once, so the click visibly answers "you have this one" */
+.dbg-again { animation: dbg-again 0.6s ease-out; }
+@keyframes dbg-again { from { background: color-mix(in srgb, var(--robot) 30%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .dbg-again { animation: none; } }

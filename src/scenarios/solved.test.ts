@@ -45,3 +45,14 @@ describe('5.4 link readout', () => {
     expect(c).toContain('.qos-off { animation: none; }')
   })
 })
+
+describe('5.3 re-running a tool', () => {
+  it('flashes that tool\'s existing clue line (keyed by a repeat counter) instead of doing nothing; reduced motion: still', () => {
+    const tsx = rd('../chapters/l5/DebugChapter.tsx')
+    expect(tsx).toMatch(/if \(used\.includes\(tool\)\) setAgain\(\(a\) => \(\{ tool, n: \(a\?\.n \?\? 0\) \+ 1 \}\)\)/)
+    expect(tsx).toMatch(/className=\{again\?\.tool === tool \? 'dbg-again' : undefined\}/)
+    const c = rd('./dbg.css')
+    expect(c).toContain('.dbg-again { animation: dbg-again ')
+    expect(c).toContain('.dbg-again { animation: none; }')
+  })
+})
