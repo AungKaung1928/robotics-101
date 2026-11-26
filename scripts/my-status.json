@@ -5000,8 +5000,8 @@
  "l2/actions:brokenNote": {
   "status": "pass-alt",
   "en": "Nav2 accepts the goal, cannot plan, and aborts. patrol_controller waits 2 s, retries up to max_retries = 3, then skips the waypoint.",
-  "my": "Nav2 က ပန်းတိုင်ကို လက်ခံပါတယ်၊ ဒါပေမဲ့ လမ်းကြောင်း မဆွဲနိုင်လို့ ရပ်ဆိုင်းလိုက်ပါတယ်။ patrol_controller က 2 s စောင့်ပြီး max_retries = 3 ကြိမ်အထိ ထပ်ကြိုးစားပါတယ်၊ ပြီးရင် အဲဒီ waypoint ကို ကျော်သွားပါတယ်။",
-  "back": "Nav2 accepts the goal, but it cannot plan a path so it aborts. patrol_controller waits 2 s and retries up to max_retries = 3 times, then skips that waypoint."
+  "my": "Nav2 က ပန်းတိုင်ကို လက်ခံပါတယ်၊ ဒါပေမဲ့ လမ်းကြောင်း မဆွဲနိုင်လို့ ရပ်ဆိုင်းလိုက်ပါတယ် (abort)။ patrol_controller က 2 s စောင့်ပြီး max_retries = 3 ကြိမ်အထိ ထပ်ကြိုးစားပါတယ်၊ ပြီးရင် အဲဒီ waypoint ကို ကျော်သွားပါတယ်။",
+  "back": "Nav2 accepts the goal, but it cannot plan a path so it stops (abort). patrol_controller waits 2 s and retries up to max_retries = 3 times, then skips that waypoint."
  },
  "l2/actions:cancel": {
   "status": "pass-alt",
