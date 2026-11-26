@@ -9,7 +9,7 @@
 .graph .nd.ok rect { stroke: var(--free); }
 .graph .nd.ok text { fill: var(--ink); }
 .graph .nd.starved rect { stroke: var(--ray); stroke-dasharray: 4 3; }
-.graph .nd.off { opacity: 0.35; }
+.graph .nd.off rect { opacity: 0.35; stroke-dasharray: 2 4; }
 .graph .nd:focus-visible rect { stroke: var(--robot); stroke-width: 3; }
 .graph .legend { font: 16px var(--mono); fill: var(--ink-2); }
 .graph .edge.on { stroke: var(--ink-2); }
