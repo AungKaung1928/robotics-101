@@ -175,7 +175,7 @@ const en = {
   costmap: {
     lines: [
       'Nav2 inflates every obstacle: cost falls off with distance, so the planner prefers paths clear of walls.',
-      'Inside the configured robot radius (0.22 m) the cost is 253: in the costmap’s circle model the centre there collides.',
+      'Inside the configured robot radius (0.22 m) the cost is 253 (each cell gets a cost score; the highest scores mark walls): in the costmap’s circle model the centre there collides.',
     ],
     k: 'cost_scaling_factor k',
     d: 'Robot centre to obstacle (m)',
@@ -360,7 +360,7 @@ const ja: typeof en = {
   costmap: {
     lines: [
       'Nav2 は障害物を膨張させる。距離とともにコストが下がり、プランナは壁から離れた経路を好む。',
-      '設定上のロボット半径 (0.22 m) 以内はコスト 253。コストマップの円モデルでは中心がそこに入ると衝突。',
+      '設定上のロボット半径 (0.22 m) 以内はコスト 253 (各セルにコストの点数があり、最も高い点数が壁)。コストマップの円モデルでは中心がそこに入ると衝突。',
     ],
     k: 'cost_scaling_factor k',
     d: 'ロボット中心から障害物までの距離 (m)',
