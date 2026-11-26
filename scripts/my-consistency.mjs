@@ -13,6 +13,18 @@ const ALLOW = new Map([
 // One Burmese word per teaching term: where the English has the term, the Burmese has this word.
 const TERMS = [
   { en: 'rule', my: 'စည်းကမ်းချက်', except: { 'l1/decide:realSensor': 'a ROS standard (REP 117), not the robot\'s decision rule' } },
+  { en: 'occupied', my: 'ပိတ်', except: {} },
+  { en: 'obstacle', my: 'အတားအဆီး', except: {} },
+  { en: 'wheel', my: 'ဘီး', except: {} },
+  { en: 'robot', my: 'စက်ရုပ်', except: {} },
+  {
+    en: 'wall', my: 'နံရံ', except: {
+      'l1/cpp:note.int': 'the g++ flag -Wall',
+      'l3/wall:avoidNote': 'the node name wall follower, kept in Latin',
+      'l5/port:learn': 'the node name wall-follower, kept in Latin',
+      'l5/port:setup': 'the node name wall follower, kept in Latin',
+    },
+  },
 ]
 
 /** @param {Record<string, {status: string, en: string, my: string}>} status @returns {string[]} one line per conflict */

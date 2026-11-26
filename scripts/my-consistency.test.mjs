@@ -12,6 +12,10 @@ describe('Burmese consistency', () => {
     expect(conflicts({ a: ok('Give it a rule', 'စည်းမျဉ်း ပေးပါ') })).toHaveLength(1)
     expect(conflicts({ a: ok('Give it a rule', 'စည်းကမ်းချက် ပေးပါ'), b: ok('rules_file', 'rules_file') })).toEqual([])
   })
+  it('flags an occupied cell not written with the course word', () => {
+    expect(conflicts({ a: ok('the hit cell is occupied', 'ထိတဲ့ cell မှာ အတားအဆီး ရှိတယ်') })).toHaveLength(1)
+    expect(conflicts({ a: ok('the hit cell is occupied', 'ထိတဲ့ cell က ပိတ်နေတယ်') })).toEqual([])
+  })
   it('ignores strings that do not ship', () => {
     expect(conflicts({ a: ok('Next', 'ရှေ့သို့'), b: { status: 'needs-human', en: 'Next', my: 'နောက်' } })).toEqual([])
   })
