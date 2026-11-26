@@ -36,3 +36,12 @@ describe('5.5 rejected message', () => {
     expect(c).toContain('.lc-rej { animation: none; }')
   })
 })
+
+describe('5.4 link readout', () => {
+  it('shakes when settings disconnect the pair (keyed by connected); connected is the load state, so it never moves; reduced motion: still', () => {
+    expect(rd('../chapters/l5b/QosChapter.tsx')).toMatch(/<dd key=\{connected\(pub, sub\) \? 'on' : 'off'\} className=\{connected\(pub, sub\) \? undefined : 'qos-off'\} data-k="link">/)
+    const c = rd('./qoslate.css')
+    expect(c).toContain('.qos-off { animation: qos-off-shake ')
+    expect(c).toContain('.qos-off { animation: none; }')
+  })
+})

@@ -92,7 +92,7 @@ export default function QosChapter({ t }: { t: Strings }) {
         <Slider hint={t.drag} label={s.depth} value={depth} min={1} max={10} step={1} mark={DEFAULT_DEPTH} fmt={(x) => String(x)} onChange={setDepth} />
         <p><button type="button" className="break" onClick={() => { setPub({ ...pub, rel: 'best_effort' }); setSub({ ...sub, rel: 'reliable' }) }}>{s.breakIt}</button></p>
         <dl className="readout">
-          <div><dt>{s.link}</dt><dd data-k="link">{connected(pub, sub) ? s.yes : s.no}</dd></div>
+          <div><dt>{s.link}</dt><dd key={connected(pub, sub) ? 'on' : 'off'} className={connected(pub, sub) ? undefined : 'qos-off'} data-k="link">{connected(pub, sub) ? s.yes : s.no}</dd></div>
           <div><dt>{s.got}</dt><dd data-k="got">{got}/{N}</dd></div>
           <div><dt>{s.late}</dt><dd data-k="late">{lateJoinerGets(pub, sub, depth)}/{MAPS}</dd></div>
         </dl>
