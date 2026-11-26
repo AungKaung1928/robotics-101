@@ -333,8 +333,8 @@
  "core:goal.lines.2": {
   "status": "pass",
   "en": "Minimum time first ignores acceleration. Nav2’s 2.5 m/s² limit reaches full speed in 0.1 s, the simulated drive’s 1.0 m/s² in 0.26 s: either way it barely matters here.",
-  "my": "အနည်းဆုံး အချိန်ကို တွက်တဲ့အခါ အရှိန်တင်ချိန်ကို အရင် ထည့်မတွက်ပါဘူး။ Nav2 ရဲ့ 2.5 m/s² ကန့်သတ်ချက်နဲ့ဆို 0.1 s မှာ အမြန်ဆုံး ရောက်ပြီး ဆင်မျူလေတာ မောင်းစနစ်ရဲ့ 1.0 m/s² နဲ့ဆို 0.26 s မှာ ရောက်ပါတယ်- ဘယ်လိုပဲဖြစ်ဖြစ် ဒီမှာ သိပ်မထူးပါဘူး။",
-  "back": "When calculating the minimum time, the acceleration ramp-up time is not counted first. With Nav2's 2.5 m/s² limit it arrives fastest at 0.1 s, and with the simulator drive system's 1.0 m/s² it arrives at 0.26 s; either way, it makes little difference here.",
+  "my": "အနည်းဆုံး အချိန်ကို တွက်တဲ့အခါ အရှိန်တင်ချိန်ကို အရင် ထည့်မတွက်ပါဘူး။ Nav2 ရဲ့ 2.5 m/s² ကန့်သတ်ချက်နဲ့ဆို 0.1 s မှာ အမြန်နှုန်း အပြည့် ရောက်ပြီး ဆင်မျူလေတာ မောင်းစနစ်ရဲ့ 1.0 m/s² နဲ့ဆို 0.26 s မှာ ရောက်ပါတယ်- ဘယ်လိုပဲဖြစ်ဖြစ် ဒီမှာ သိပ်မထူးပါဘူး။",
+  "back": "When calculating the minimum time, the acceleration time is not counted in first. With Nav2s 2.5 m/s² limit it reaches full speed at 0.1 s, and with the simulator drive systems 1.0 m/s² it reaches it at 0.26 s: either way it makes little difference here.",
   "gemini_back": "When calculating minimum time, acceleration time is not considered first. With Nav2's 2.5 m/s² limit it reaches max speed in 0.1 s and with the simulator drive system's 1.0 m/s² it reaches in 0.26 s—either way it doesn't make much difference here."
  },
  "core:goal.lines.3": {
@@ -442,8 +442,8 @@
  "core:grid.lines.1": {
   "status": "pass",
   "en": "Each scan makes the cells along a beam a little more free and the hit cell more occupied.",
-  "my": "scan တစ်ခုစီက beam တစ်လျှောက်က cell တွေကို နည်းနည်း ပိုလွတ်စေပြီး ထိသွားတဲ့ cell ကိုတော့ ပိုပြီး နေရာယူထားစေပါတယ်။",
-  "back": "Each scan clears cells along the beam a bit more and makes the hit cell take up more space."
+  "my": "scan တစ်ခုစီက beam တစ်လျှောက်က cell တွေကို နည်းနည်း ပိုလွတ်စေပြီး ထိသွားတဲ့ cell ကိုတော့ ပိုပြီး occupied (အတားအဆီး ရှိတယ်လို့) မှတ်စေပါတယ်။",
+  "back": "Each scan makes the cells along the beam slightly more free, and marks the cell that was hit more as occupied (meaning there is an obstacle)."
  },
  "core:grid.lines.2": {
   "status": "pass",
@@ -928,8 +928,8 @@
  "core:tf.mapOdom": {
   "status": "pass",
   "en": "SLAM publishes map → odom every",
-  "my": "SLAM က map → odom ကို publish လုပ်တဲ့ အချိန်တိုင်း",
-  "back": "each time SLAM publishes map → odom"
+  "my": "SLAM က map → odom ကို publish လုပ်တဲ့ ကြားကာလ",
+  "back": "Interval at which SLAM publishes map → odom"
  },
  "core:tf.odom": {
   "status": "pass",
