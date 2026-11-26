@@ -335,7 +335,7 @@
   "status": "pass",
   "en": "Minimum time first ignores acceleration. Nav2’s 2.5 m/s² limit reaches full speed in 0.1 s, the simulated drive’s 1.0 m/s² in 0.26 s: either way it barely matters here.",
   "my": "အနည်းဆုံး အချိန်ကို တွက်တဲ့အခါ အရှိန်တင်ချိန်ကို အရင် ထည့်မတွက်ပါဘူး။ Nav2 ရဲ့ 2.5 m/s² ကန့်သတ်ချက်နဲ့ဆို 0.1 s မှာ အမြန်နှုန်း အပြည့် ရောက်ပြီး ဆင်မျူလေတာ မောင်းစနစ်ရဲ့ 1.0 m/s² နဲ့ဆို 0.26 s မှာ ရောက်ပါတယ်- ဘယ်လိုပဲဖြစ်ဖြစ် ဒီမှာ သိပ်မထူးပါဘူး။",
-  "back": "When calculating the minimum time, the acceleration time is not counted in first. With Nav2s 2.5 m/s² limit it reaches full speed at 0.1 s, and with the simulator drive systems 1.0 m/s² it reaches it at 0.26 s: either way it makes little difference here.",
+  "back": "When calculating the minimum time, the acceleration time is not counted in first. With Nav2's 2.5 m/s² limit it reaches full speed at 0.1 s, and with the simulator drive system's 1.0 m/s² it reaches it at 0.26 s: either way it makes little difference here.",
   "gemini_back": "When calculating minimum time, acceleration time is not considered first. With Nav2's 2.5 m/s² limit it reaches max speed in 0.1 s and with the simulator drive system's 1.0 m/s² it reaches in 0.26 s—either way it doesn't make much difference here."
  },
  "core:goal.lines.3": {
