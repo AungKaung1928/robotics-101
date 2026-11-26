@@ -8871,5 +8871,11 @@
   "en": "Later, in ROS 2:",
   "my": "နောက်ပိုင်း ROS 2 မှာ-",
   "back": "Later, in ROS 2:"
+ },
+ "l0/findit:more": {
+  "status": "pass-alt",
+  "en": "More in",
+  "my": "ပိုသိချင်ရင်-",
+  "back": "If you want to know more:"
  }
 }
