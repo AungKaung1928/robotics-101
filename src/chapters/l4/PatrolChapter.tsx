@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 import Player from '../../anim/Player'
+import Mascot from '../../anim/Mascot'
+import { patrolMood } from '../../scenarios/patrolmood'
 import { stringsFor, type Strings } from '../../i18n'
 import { CONFIG, POINTS, RETRY_SLEEP_S, goalsPast, run, type Ev } from './patrol'
 import { PATROL_STRINGS } from './patrol.strings'
@@ -63,6 +65,7 @@ export default function PatrolChapter({ t }: { t: Strings }) {
           caption={s.caption(k, end, text(cur))} />
       </div>
       <div className="panel">
+        <Mascot {...patrolMood(ev, k)} size={56} label={s.anim.mascot} />
         <p className="learn">{s.learn}</p>
         {s.lines.map((l) => <p key={l}>{l}</p>)}
         <p className="note" data-k="everyday">{s.everyday}</p>

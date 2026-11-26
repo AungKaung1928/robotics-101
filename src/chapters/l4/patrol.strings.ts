@@ -29,6 +29,7 @@ export const PATROL_STRINGS = {
     ] as [string, string][],
     ev: { send: 'goal ->', reached: 'reached', failed: 'failed, retry', skip: 'skip', stopEnd: 'patrol complete', stopNoRetry: 'failed, retry off: patrol stops' },
     caption: (k: number, n: number, text: string) => `step ${k}/${n} · ${text}`,
+    anim: { mascot: 'Patrol buddy robot: happy at each goal reached, wobbly when a goal fails or the patrol stops early' },
   },
   ja: {
     title: 'ウェイポイントと巡回',
@@ -59,5 +60,6 @@ export const PATROL_STRINGS = {
     ] as [string, string][],
     ev: { send: 'ゴール ->', reached: '到達', failed: '失敗、再試行', skip: '飛ばす', stopEnd: '巡回完了', stopNoRetry: '失敗、retry オフ：巡回停止' },
     caption: (k: number, n: number, text: string) => `ステップ ${k}/${n} · ${text}`,
+    anim: { mascot: '巡回の相棒ロボット：ゴールに着くたびに喜び、ゴール失敗や巡回の途中停止でふらつく' },
   },
 }
