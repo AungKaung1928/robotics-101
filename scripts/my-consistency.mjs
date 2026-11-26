@@ -21,6 +21,7 @@ const TERMS = [
   { en: 'path', my: 'လမ်းကြောင်း', except: {} },
   { en: 'chassis', my: 'ကိုယ်ထည်', except: {} },
   { en: 'goal', my: 'ပန်းတိုင်', except: {} },
+  { en: 'stop', my: 'ရပ်', except: {} },
   {
     en: 'map', my: 'မြေပုံ', except: Object.fromEntries([
       'core:tf.drift', 'core:tf.driftYaw', 'core:tf.driveNote', 'core:tf.lines.0', 'core:tf.mapOdom', 'core:tf.scene',
