@@ -424,8 +424,8 @@
  "core:grid.kept": {
   "status": "pass",
   "en": "one scan joins the map per 0.5 m (or 0.5 rad); at full speed every",
-  "my": "0.5 m (ဒါမှမဟုတ် 0.5 rad) တိုင်း scan တစ်ခုကို map ထဲ ပေါင်းပါတယ်၊ အမြန်ဆုံး အမြန်နှုန်းနဲ့",
-  "back": "Every 0.5 m (or 0.5 rad), one scan is added to the map, at maximum speed"
+  "my": "0.5 m (ဒါမှမဟုတ် 0.5 rad) တိုင်း scan တစ်ခုကို မြေပုံထဲ ပေါင်းပါတယ်၊ အမြန်ဆုံး အမြန်နှုန်းနဲ့",
+  "back": "Merge one scan into the map for every 0.5 m (or 0.5 rad), at maximum speed"
  },
  "core:grid.known": {
   "status": "pass",
@@ -774,8 +774,8 @@
  "core:scan.lines.2": {
   "status": "pass",
   "en": "Drag the robot on the map to move the scan.",
-  "my": "scan ကို ရွှေ့ဖို့ map ပေါ်က စက်ရုပ်ကို ဆွဲပါ။",
-  "back": "Drag the robot on the map to move the scan."
+  "my": "scan ကို ရွှေ့ဖို့ မြေပုံပေါ်က စက်ရုပ်ကို ဆွဲပါ။",
+  "back": "Drag the robot on the map in order to move the scan."
  },
  "core:scan.measured": {
   "status": "pass",
