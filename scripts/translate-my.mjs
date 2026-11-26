@@ -49,7 +49,9 @@ async function ask(text, tries = 6) {
   for (let i = 1; ; i++) {
     try { return await askOnce(text) } catch (e) {
       if (!/HTTP (429|503)$/.test(e.message) || i >= tries) throw e
-      await sleep((e.retryAfter ?? 20 * i) * 1000)
+      const wait = e.retryAfter ?? 20 * i
+      console.error(`${e.message}: retry ${i}/${tries - 1} in ${wait} s`)
+      await sleep(wait * 1000)
     }
   }
 }
