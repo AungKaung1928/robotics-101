@@ -7055,10 +7055,10 @@
   "back": "re-translated round 6 (blind check of r6 strings: logs/my-r6-blind.txt in nightshift)"
  },
  "l5b/qos:depth": {
-  "status": "pass-alt",
+  "status": "pass",
   "en": "history depth (keep last)",
-  "my": "history depth (keep last)",
-  "back": "history depth (keep last)"
+  "my": "history depth (keep last- နောက်ဆုံး message တွေကိုပဲ သိမ်းထားတာ)",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  },
  "l5b/qos:depthLink": {
   "status": "pass-alt",
@@ -8738,6 +8738,12 @@
   "status": "pass",
   "en": "a program that is in one named state at a time (follow wall, turn) and switches when a condition is met",
   "my": "တစ်ကြိမ်မှာ နာမည်ပါတဲ့ state တစ်ခု (နံရံအတိုင်းလိုက်၊ လှည့်) ထဲမှာပဲ ရှိပြီး condition ပြည့်ရင် state ပြောင်းတဲ့ ပရိုဂရမ်",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
+ },
+ "l4/patrol:anim.mascot": {
+  "status": "pass",
+  "en": "Patrol buddy robot: happy at each goal reached, wobbly when a goal fails or the patrol stops early",
+  "my": "Patrol အဖော် စက်ရုပ်- goal တစ်ခု ရောက်တိုင်း ပျော်ပြီး goal မအောင်မြင်ရင် ဒါမှမဟုတ် patrol စောစော ရပ်သွားရင် ယိမ်းယိုင်",
   "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  }
 }
