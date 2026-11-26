@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { stringsFor, type Strings } from '../../i18n'
+import { findChapter } from '../../content/path'
+import { stringsFor, titleOf, type Strings } from '../../i18n'
 import { PARTS, QUESTIONS, part, score, solved, type Event, type PartId } from './findit'
 import { FINDIT_STRINGS } from './findit.strings'
 import { FIG } from './meet'
@@ -24,6 +25,7 @@ export default function FindIt({ t }: { t: Strings }) {
   const add = (e: Event) => { if (!done) setLog({ ...log, [q.id]: [...ev, e] }) }
   const pick = (id: PartId) => add({ kind: 'pick', part: id })
   const ans = part(q.answer)
+  const ch = findChapter(q.chapter)
   const order: PartId[] = ['chassis', 'wheels', 'lidar'] // chassis drawn first so the sensor and wheels stay clickable on top
   return (
     <section className="findit" aria-labelledby="findit-h">
@@ -47,6 +49,7 @@ export default function FindIt({ t }: { t: Strings }) {
         {ev.some((e) => e.kind === 'hint') && !done && <p className="note">{s.hints[q.id as keyof typeof s.hints]}</p>}
         {last?.kind === 'pick' && !done && <p className="verdict no" data-k="findit">{s.tryAgain}</p>}
         {done && <p className="verdict ok" data-k="findit">✓ {s.right} <span className="findit-later">{s.later}</span> {fill(s.why[q.id as keyof typeof s.why], { topic: ans.topic, frame: ans.frame })}</p>}
+        {done && ch && <p data-k="findit-more">{s.more} <a href={ch.href}>{ch.num} {titleOf(ch.meta, t)}</a></p>}
       </div>
       <p>
         {!done && <button type="button" className="pick" onClick={() => add({ kind: 'hint' })}>{s.hint}</button>}

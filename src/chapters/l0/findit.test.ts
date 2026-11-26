@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { findChapter } from '../../content/path'
 import { BASE_TO_SCAN } from '../../content/world'
 import { PARTS, QUESTIONS, credit, part, score, solved, type Event, type PartId } from './findit'
 
@@ -15,6 +16,10 @@ describe('findit model', () => {
     expect(part('lidar')).toMatchObject({ topic: '/scan', frame: 'base_scan' })
     expect(BASE_TO_SCAN.x).toBeCloseTo(-0.032)
   })
+})
+
+it('every question links to an existing chapter', () => {
+  for (const q of QUESTIONS) expect(findChapter(q.chapter), q.chapter).not.toBeNull()
 })
 
 describe('findit scoring', () => {
