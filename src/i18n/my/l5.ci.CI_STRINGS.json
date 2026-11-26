@@ -52,16 +52,16 @@
    "Ubuntu 22.04 ပေါ်က ROS 2 Humble ပါတဲ့ တရားဝင် Docker image (အသင့်လုပ်ထားတဲ့ container ပုံစံခွက်)"
   ],
   [
+   "checkout",
+   "သင် push လုပ်တဲ့ အချိန်က repo ရဲ့ ကုဒ်ကို container ထဲ ကူးထည့်တဲ့ CI အဆင့်"
+  ],
+  [
    "rosdep",
    "package.xml ထဲမှာ စာရင်းပါတဲ့ system package တွေကို install လုပ်တယ်"
   ],
   [
    "colcon test-result",
    "test ရလဒ်တွေကို ပြပြီး test တစ်ခုခု ကျရင် fail ဖြစ်တယ်"
-  ],
-  [
-   "checkout",
-   "သင် push လုပ်တဲ့ အချိန်က repo ရဲ့ code ကို container ထဲ ကူးထည့်တဲ့ CI အဆင့်"
   ]
  ],
  "anim": {
