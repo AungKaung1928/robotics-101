@@ -64,6 +64,7 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
           {ticks().map((due, k) => (
             <g key={due}>
               <line className="floor" x1={X0 + due * PX} x2={X0 + due * PX} y1={14} y2={60} />
+              {ss[k] > due && <line className="lc-late" pathLength={1} x1={X0 + due * PX} x2={X0 + ss[k] * PX - 5} y1={29 + (k % 3) * 10} y2={29 + (k % 3) * 10} />}
               <rect className={ss[k] > due ? 'qfull' : 'body'} x={X0 + ss[k] * PX - 5} y={24 + (ss[k] > due ? (k % 3) * 10 : 0)} width={10} height={10} rx={2} />
             </g>
           ))}
