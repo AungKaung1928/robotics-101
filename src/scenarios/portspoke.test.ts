@@ -53,7 +53,7 @@ describe('5.1 rayTicks: the ring marks are real ray indexes', () => {
 
 describe('5.1 the prediction check answers with motion', () => {
   it('guess verdict rises in when right, shakes when wrong; reduced motion: still', () => {
-    expect(readFileSync(new URL('../chapters/l5/PortChapter.tsx', import.meta.url), 'utf8')).toMatch(/className=\{`verdict port-guess \$\{said\.agree === same/)
+    expect(readFileSync(new URL('../chapters/l5/PortChapter.tsx', import.meta.url), 'utf8')).toMatch(/className=\{`verdict\$\{said\.fresh \? ' port-guess' : ''\} \$\{said\.agree === same/)
     const css = readFileSync(new URL('./portspoke.css', import.meta.url), 'utf8')
     expect(css).toMatch(/\.port-guess\.no { animation: port-shake /)
     expect(css).toMatch(/\.port-guess\.ok { animation: port-rise /)

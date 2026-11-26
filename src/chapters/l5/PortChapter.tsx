@@ -25,13 +25,14 @@ export default function PortChapter({ t }: { t: Strings }) {
   const [broken, setBroken] = useState(false)
   const [seen, setSeen] = useState({ agree: false, disagree: false })
   const [cheer, setCheer] = useState(0), [oops, setOops] = useState(0)
-  const [said, setSaid] = useState<{ at: string; agree: boolean } | null>(null)
+  const [said, setSaid] = useState<{ at: string; agree: boolean; fresh: boolean } | null>(null) // fresh: not yet left; only a fresh check animates
   const scan = half ? HALF : LDS
   const py = pyIndex(scan, deg), c = cppIndex(scan, deg, !broken), same = py === c.idx
   // Broken: the C++ answer stays hidden until the learner predicts it for this bearing + layout (predict first, then look).
+  const left = () => { if (said?.fresh) setSaid({ ...said, fresh: false }) } // coming back to this bearing re-shows the answer, still
   const at = `${deg}|${half}`, shown = !broken || said?.at === at
   const predict = (agree: boolean) => {
-    setSaid({ at, agree })
+    setSaid({ at, agree, fresh: true })
     if (portReaction(agree, same) === 'cheer') setCheer((n) => n + 1); else setOops((n) => n + 1)
     // A wrong prediction clears progress, so trying both buttons on one bearing never solves it.
     setSeen((x) => (agree === same ? { ...x, [same ? 'agree' : 'disagree']: true } : { agree: false, disagree: false }))
@@ -59,10 +60,10 @@ export default function PortChapter({ t }: { t: Strings }) {
       </div>
       <div className="panel">
         <p className="learn">{s.learn}</p>
-        <Slider label={s.bearing} value={deg} min={-180} max={180} step={1} mark={-90} onChange={setDeg} fmt={(v) => `${v}°`} />
+        <Slider label={s.bearing} value={deg} min={-180} max={180} step={1} mark={-90} onChange={(v) => { setDeg(v); left() }} fmt={(v) => `${v}°`} />
         <p className="choices">
           {(['lds', 'half'] as const).map((k) => (
-            <label key={k} className="pick"><input type="radio" name="port-layout" checked={half === (k === 'half')} onChange={() => setHalf(k === 'half')} /> {s.layoutName[k]}</label>
+            <label key={k} className="pick"><input type="radio" name="port-layout" checked={half === (k === 'half')} onChange={() => { setHalf(k === 'half'); left() }} /> {s.layoutName[k]}</label>
           ))}
         </p>
         <dl className="readout">
@@ -76,7 +77,7 @@ export default function PortChapter({ t }: { t: Strings }) {
           : <p className="verdict" data-k="same">{s.predictAsk}{' '}
             <button type="button" data-act="say-agree" onClick={() => predict(true)}>{s.agreeFound}</button>{' '}
             <button type="button" data-act="say-differ" onClick={() => predict(false)}>{s.disagreeFound}</button></p>}
-        {broken && said?.at === at && <p className={`verdict port-guess ${said.agree === same ? 'ok' : 'no'}`} data-k="guess">{said.agree === same ? '✓ ' + s.guessRight : s.guessWrong}</p>}
+        {broken && said?.at === at && <p className={`verdict${said.fresh ? ' port-guess' : ''} ${said.agree === same ? 'ok' : 'no'}`} data-k="guess">{said.agree === same ? '✓ ' + s.guessRight : s.guessWrong}</p>}
         <p className="note">{s.valid}</p>
         <h2>{s.diffTitle}</h2>
         <ul className="port-diff">
