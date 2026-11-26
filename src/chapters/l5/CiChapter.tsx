@@ -79,7 +79,7 @@ export default function CiChapter({ t }: { t: Strings }) {
         <h2>{s.breakTitle}</h2>
         <p className="note">{s.breakNote}</p>
         <p>{s.challenge}</p>
-        <p className={`verdict ${zeroTests ? 'ok' : 'no'}`} data-k="challenge">{zeroTests ? '✓ ' + s.solved : s.notYet}</p>
+        <p key={zeroTests ? 'ok' : 'no'} className={`verdict ci-solved ${zeroTests ? 'ok' : 'no'}`} data-k="challenge">{zeroTests ? '✓ ' + s.solved : s.notYet}</p>
         <p>{s.local}</p>
         <pre className="code port-code"><code>{LOCAL}</code></pre>
         <Gloss items={s.glossary} />

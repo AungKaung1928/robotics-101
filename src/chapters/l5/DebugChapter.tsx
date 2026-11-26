@@ -54,7 +54,7 @@ export default function DebugChapter({ t }: { t: Strings }) {
         <h2>{s.breakTitle}</h2>
         <p className="note">{s.breakNote}</p>
         <p>{s.challenge}</p>
-        <p className={`verdict ${allNamedBy.length ? 'ok' : 'no'}`} data-k="challenge">{allNamedBy.length ? '✓ ' + s.solved : s.notYet}</p>
+        <p key={allNamedBy.length ? 'ok' : 'no'} className={`verdict dbg-solved ${allNamedBy.length ? 'ok' : 'no'}`} data-k="challenge">{allNamedBy.length ? '✓ ' + s.solved : s.notYet}</p>
         <ul className="port-diff">{TOOLS.map((tool) => <li key={tool}><a href={`${DOCS}/${DOC[tool]}`}>{s.docs}</a>: <code>{CMD[tool]}</code></li>)}</ul>
         <Gloss items={s.glossary} />
       </div>

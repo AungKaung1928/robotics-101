@@ -93,7 +93,7 @@ export default function PortChapter({ t }: { t: Strings }) {
 <span className="ln">{'const auto idx = static_cast<std::size_t>(std::lround(offset / scan.angle_increment));'}</span></pre>
         {broken && <p className="note">{s.breakNote}</p>}
         <p>{s.challenge}</p>
-        <p className={`verdict ${seen.agree && seen.disagree ? 'ok' : 'no'}`} data-k="challenge">
+        <p key={seen.agree && seen.disagree ? 'ok' : 'no'} className={`verdict port-solved ${seen.agree && seen.disagree ? 'ok' : 'no'}`} data-k="challenge">
           {seen.agree && seen.disagree ? '✓ ' + s.solved : `${s.notYet} (${s.agreeFound} ${seen.agree ? '✓' : '—'}, ${s.disagreeFound} ${seen.disagree ? '✓' : '—'})`}
         </p>
         <Gloss items={s.glossary} />

@@ -64,7 +64,7 @@ export default function FieldfailChapter({ t }: { t: Strings }) {
         </dl>
         <p className="runs">{s.measured}</p>
         <p><strong>{s.challenge}</strong></p>
-        <p className={`verdict ${ok ? 'ok' : 'no'}`} data-k="challenge">{ok ? '✓ ' + s.solved : s.notYet} {nRight}/{FAILS.length}</p>
+        <p key={ok ? 'ok' : 'no'} className={`verdict ff-solved ${ok ? 'ok' : 'no'}`} data-k="challenge">{ok ? '✓ ' + s.solved : s.notYet} {nRight}/{FAILS.length}</p>
         <p className="group-h">{s.words}</p>
         <Gloss items={s.glossary} />
         <p className="src">{t.source}: {FAILS.map((x, k) => <span key={x.id}>{k ? ' · ' : ''}<a href={url(x)}>{x.repo} {x.path}:{x.line}</a></span>)}</p>

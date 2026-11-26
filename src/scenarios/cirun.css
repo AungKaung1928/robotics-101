@@ -31,3 +31,7 @@
 @keyframes ci-rise { from { opacity: 0; transform: translateY(6px); } }
 @keyframes ci-shake { 25% { transform: translateX(-4px); } 60% { transform: translateX(3px); } }
 @media (prefers-reduced-motion: reduce) { .ci-guess.ok { animation: none; } .ci-guess.no { animation: none; } }
+/* challenge solved: the line remounts (key) and rises in once; unsolved is the load state, so it never moves */
+.ci-solved.ok { animation: ci-solved-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes ci-solved-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .ci-solved.ok { animation: none; } }
