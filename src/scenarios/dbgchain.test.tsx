@@ -28,6 +28,14 @@ describe('5.3 chain links follow marks()', () => {
       expect(renderToStaticMarkup(<DbgChain mk={mk} />)).toContain(`--stop:${want[f] - 44}px`)
     }
   })
+  it('only the link the newest clue cleared (struck) heals with motion; one cleared earlier (out) is already solid', () => {
+    const mk = { sensor: 'struck', remap: 'out', tf: 'in' } as const
+    const html = renderToStaticMarkup(<DbgChain mk={mk} />)
+    expect(html).toContain('class="dbg-link clear heal"')
+    expect(html.match(/ heal"/g)).toHaveLength(1)
+    const css = readFileSync(new URL('./dbg.css', import.meta.url), 'utf8')
+    expect(css).toMatch(/\.dbg-link\.heal { animation: none; }/)
+  })
   it('reduced motion: the dot rests at the stop, no run', () => {
     const css = readFileSync(new URL('./dbg.css', import.meta.url), 'utf8')
     expect(css).toMatch(/\.dbg-flow { [^}]*transform: translateX\(var\(--stop\)\)/)
