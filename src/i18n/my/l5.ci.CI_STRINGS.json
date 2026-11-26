@@ -58,6 +58,10 @@
   [
    "colcon test-result",
    "test ရလဒ်တွေကို ပြပြီး test တစ်ခုခု ကျရင် fail ဖြစ်တယ်"
+  ],
+  [
+   "checkout",
+   "သင် push လုပ်တဲ့ အချိန်က repo ရဲ့ code ကို container ထဲ ကူးထည့်တဲ့ CI အဆင့်"
   ]
  ],
  "anim": {

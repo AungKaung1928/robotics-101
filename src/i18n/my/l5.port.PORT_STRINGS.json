@@ -74,6 +74,14 @@
   [
    "gtest",
    "GoogleTest၊ colcon test က run တဲ့ C++ test framework"
+  ],
+  [
+   "entry point",
+   "ros2 run က စတင် run မယ့် Python function ကို သတ်မှတ်ထားတဲ့ setup.py ထဲက စာကြောင်း"
+  ],
+  [
+   "NaN, inf",
+   "ဂဏန်းမဟုတ်တာ (not a number) နဲ့ အဆုံးမရှိ (infinity)၊ laser ရောင်ခြည်က သုံးလို့ရတဲ့ ဘာနဲ့မှ မထိတဲ့အခါ ပြတဲ့ တန်ဖိုး"
   ]
  ],
  "anim": {
