@@ -40,7 +40,7 @@ export default function FindIt({ t }: { t: Strings }) {
       </svg>
       <p className="findit-list" role="group" aria-label={s.list}>
         {PARTS.map((p) => (
-          <button type="button" key={p.id} className="pick" disabled={done} aria-pressed={last?.kind === 'pick' && last.part === p.id} onClick={() => pick(p.id)}>{s.parts[p.id]}</button>
+          <button type="button" key={p.id} className="pick" aria-disabled={done} aria-pressed={last?.kind === 'pick' && last.part === p.id} onClick={() => pick(p.id)}>{s.parts[p.id]}</button>
         ))}
       </p>
       <div aria-live="polite">
@@ -50,8 +50,8 @@ export default function FindIt({ t }: { t: Strings }) {
       </div>
       <p>
         {!done && <button type="button" className="pick" onClick={() => add({ kind: 'hint' })}>{s.hint}</button>}
-        {!done && <button type="button" className="pick" onClick={() => { add({ kind: 'skip' }); setI((i + 1) % QUESTIONS.length) }}>{s.skip}</button>}
-        {done && <button type="button" className="pick" onClick={() => setI((i + 1) % QUESTIONS.length)}>{s.next}</button>}
+        {/* one element for skip and next, so keyboard focus survives the switch */}
+        <button type="button" className="pick" onClick={() => { if (!done) add({ kind: 'skip' }); setI((i + 1) % QUESTIONS.length) }}>{done ? s.next : s.skip}</button>
       </p>
       <p className="note" data-k="findit-score">{fill(s.score, { n: score(log), max: QUESTIONS.length })}</p>
     </section>
