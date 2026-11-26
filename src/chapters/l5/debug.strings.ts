@@ -13,7 +13,7 @@ export const DEBUG_STRINGS = {
       echoNone: 'nothing printed: your node sends no /cmd_vel. This is the symptom, not the cause.',
       graphOk: 'driver → /scan → your node → /cmd_vel: every topic connected.',
       graphNoDriver: 'no laser driver node in the graph: nobody publishes /scan.',
-      graphSplit: 'the driver and your node are not connected. on first start rqt_graph hides topics with one end: pick Nodes/Topics (all) and untick Hide: Dead sinks and Leaf topics to see /scan and /scan_raw as two separate topics.',
+      graphSplit: 'the driver and your node are not connected. On first start rqt_graph hides topics with one end: pick Nodes/Topics (all) and untick Hide: Dead sinks and Leaf topics to see /scan and /scan_raw as two separate topics.',
       tfOk: 'prints the transform: odom → base_link is there.',
       tfMissing: 'waits and reports that frame odom does not exist: the transform is missing.',
       bagEmpty: 'the bag has no /scan messages to play: the problem is on the robot side.',

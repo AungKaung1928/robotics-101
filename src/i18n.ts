@@ -102,7 +102,7 @@ const en = {
   },
   goal: {
     lines: [
-      'The DWB controller runs at 20 Hz; at the 0.26 m/s speed limit each tick moves 1.3 cm.',
+      'The DWB controller (the part that turns the planned path into wheel speed commands) runs at 20 Hz; at the 0.26 m/s speed limit each tick moves 1.3 cm.',
       'The goal counts as reached once the robot is within 0.25 m and its heading within 0.25 rad: patrol can stop up to 25 cm short.',
       'Minimum time first ignores acceleration. Nav2’s 2.5 m/s² limit reaches full speed in 0.1 s, the simulated drive’s 1.0 m/s² in 0.26 s: either way it barely matters here.',
       'Measured in the source repo: 12 patrol goals reached in two 50 s windows, 0 aborts.',
@@ -124,7 +124,7 @@ const en = {
   },
   bringup: {
     lines: [
-      'One launch file starts everything. Most stages wait on fixed timers chosen so their inputs should exist first. Only patrol checks: it waits up to 5 s for Nav2’s action server and retries.',
+      'One launch file starts everything. Most stages wait on fixed timers chosen so their inputs should exist first. Only patrol checks: it waits up to 5 s for Nav2’s action server (the node that accepts navigation goals) and retries.',
       'Drag SLAM or Nav2 earlier: a stage that starts no later than its input waits on a frame or topic that is not there yet.',
     ],
     slam: 'SLAM starts at (s)',
@@ -138,7 +138,7 @@ const en = {
   },
   grid: {
     lines: [
-      'This page keeps the textbook grid: each cell holds the log-odds that it is occupied; grey is unknown. slam_toolbox instead redraws its map from stored scan poses, so a loop closure can move walls.',
+      'Each cell keeps a score for how sure the map is that something is there (the textbook grid: the score is the log-odds, one number that goes up with each hit and down with each miss); grey is unknown. slam_toolbox, the map-building node in his setup, works differently: it keeps the scans and where they were taken, and redraws the map when it recognises a place it has seen before (a loop closure), so walls can move.',
       'Each scan makes the cells along a beam a little more free and the hit cell more occupied.',
       'Press Add scan: the robot scans from each waypoint in turn and the map fills in.',
     ],
@@ -175,7 +175,7 @@ const en = {
   costmap: {
     lines: [
       'Nav2 inflates every obstacle: cost falls off with distance, so the planner prefers paths clear of walls.',
-      'Inside the configured robot radius (0.22 m) the cost is 253: in the costmap’s circle model the centre there collides.',
+      'Inside the configured robot radius (0.22 m) the cost is 253 (each cell gets a cost score; the highest scores mark walls): in the costmap’s circle model the centre there collides.',
     ],
     k: 'cost_scaling_factor k',
     d: 'Robot centre to obstacle (m)',
@@ -287,7 +287,7 @@ const ja: typeof en = {
   },
   goal: {
     lines: [
-      'DWB コントローラは 20 Hz。速度上限 0.26 m/s で 1 周期に 1.3 cm 進む。',
+      'DWB コントローラ (計画した経路を車輪の速度指令に変える部品) は 20 Hz。速度上限 0.26 m/s で 1 周期に 1.3 cm 進む。',
       '位置が 0.25 m 以内、向きが 0.25 rad 以内で到着扱い。巡回は最大 25 cm 手前で止まりうる。',
       '最短時間はまず加速度を無視。Nav2 の 2.5 m/s² なら 0.1 秒、シミュレーションの駆動 1.0 m/s² なら 0.26 秒で最高速。どちらでもほぼ影響しない。',
       '元リポジトリでの実測: 50 秒の区間 2 回で巡回ゴール 12 個に到着、アボート 0。',
@@ -309,7 +309,7 @@ const ja: typeof en = {
   },
   bringup: {
     lines: [
-      '1 つの launch ファイルが全部を起動する。多くの段は固定タイマーで待ち、入力が先に揃っているはずの時刻に起動する。確認するのは巡回だけで、Nav2 のアクションサーバーを最大 5 秒待ち、なければ再試行する。',
+      '1 つの launch ファイルが全部を起動する。多くの段は固定タイマーで待ち、入力が先に揃っているはずの時刻に起動する。確認するのは巡回だけで、Nav2 のアクションサーバー (ナビゲーションのゴールを受け付けるノード) を最大 5 秒待ち、なければ再試行する。',
       'SLAM や Nav2 を早めると、入力元と同時か、それより前に始まる段は、まだ存在しないフレームやトピックを待つことになる。',
     ],
     slam: 'SLAM の開始 (秒)',
@@ -323,7 +323,7 @@ const ja: typeof en = {
   },
   grid: {
     lines: [
-      'このページは教科書どおりの格子: 各セルが占有の対数オッズを持ち、灰色は未知セル。一方 slam_toolbox は、保存したスキャン姿勢から地図を描き直すので、ループクロージャで壁が動くことがある。',
+      '各セルは「そこに物がある」とどれだけ確かかの点数を持つ（教科書どおりの格子: 点数は対数オッズ。当たるたびに上がり、通り抜けるたびに下がる 1 つの数）。灰色は未知セル。彼の構成で地図を作るノード slam_toolbox は違う方法をとる: スキャンと撮った位置を保存し、前に見た場所だと気づくと（ループクロージャ）地図を描き直すので、壁が動くことがある。',
       'スキャンのたびに、ビームが通ったセルは少し空きに、当たったセルは占有に近づく。',
       '「スキャン追加」を押すと、ロボットが各ウェイポイントから順にスキャンし、地図が埋まる。',
     ],
@@ -360,7 +360,7 @@ const ja: typeof en = {
   costmap: {
     lines: [
       'Nav2 は障害物を膨張させる。距離とともにコストが下がり、プランナは壁から離れた経路を好む。',
-      '設定上のロボット半径 (0.22 m) 以内はコスト 253。コストマップの円モデルでは中心がそこに入ると衝突。',
+      '設定上のロボット半径 (0.22 m) 以内はコスト 253 (各セルにコストの点数があり、最も高い点数が壁)。コストマップの円モデルでは中心がそこに入ると衝突。',
     ],
     k: 'cost_scaling_factor k',
     d: 'ロボット中心から障害物までの距離 (m)',
