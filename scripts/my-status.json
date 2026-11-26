@@ -2299,8 +2299,8 @@
  "l0/move:glossary.0.1": {
   "status": "pass",
   "en": "how fast a wheel moves the robot along the floor, in metres per second (m/s)",
-  "my": "စက်ရုပ် ကြမ်းပြင်ပေါ်မှာ ရွေ့ဖို့ ဘီး ဘယ်လောက် မြန်မြန် လည်ရမလဲဆိုတဲ့ တစ်စက္ကန့်အတွင်း မီတာနှုန်း (m/s)",
-  "back": "Meters per second (m/s) speed of how fast a wheel must rotate for the robot to move on the floor"
+  "my": "ဘီးက စက်ရုပ်ကို ကြမ်းပြင်ပေါ်မှာ ဘယ်လောက် မြန်မြန် ရွေ့စေလဲဆိုတာ၊ တစ်စက္ကန့်အတွင်း မီတာနှုန်း (m/s)",
+  "back": "How fast the wheel makes the robot move on the floor, in meters per second (m/s)"
  },
  "l0/move:glossary.1.0": {
   "status": "pass",
@@ -2761,8 +2761,8 @@
  "l0/ros:install.1": {
   "status": "pass-alt",
   "en": "Lyrical (Ubuntu 26.04) is the newest. Pick it once the packages you need exist for it (search index.ros.org).",
-  "my": "Lyrical (Ubuntu 26.04) က အသစ်ဆုံး ဖြစ်ပါတယ်။ သင် လိုအပ်တဲ့ package တွေ ရှိလာမှ ရွေးချယ်ပါ (index.ros.org မှာ ရှာပါ)။",
-  "back": "Lyrical (Ubuntu 26.04) is the newest. Choose it only once the packages you need are available (search on index.ros.org)."
+  "my": "Lyrical (Ubuntu 26.04) က အသစ်ဆုံး ဖြစ်ပါတယ်။ သင် လိုအပ်တဲ့ package တွေ Lyrical အတွက် ထွက်ပြီးမှ ရွေးချယ်ပါ (index.ros.org မှာ ရှာပါ)။",
+  "back": "Lyrical (Ubuntu 26.04) is the newest. Choose it only after the packages you need have been released for Lyrical (look them up at index.ros.org)."
  },
  "l0/ros:install.2": {
   "status": "pass-alt",
@@ -2851,8 +2851,8 @@
  "l0/ros:th.eol": {
   "status": "pass-alt",
   "en": "fixes until",
-  "my": "ပြင်ဆင်ချက် သက်တမ်း",
-  "back": "Fix lifetime"
+  "my": "ပြင်ဆင်ချက် ရမယ့် နောက်ဆုံးရက်",
+  "back": "Last date for receiving fixes"
  },
  "l0/ros:th.gazebo": {
   "status": "pass-alt",
@@ -5000,8 +5000,8 @@
  "l2/actions:brokenNote": {
   "status": "pass-alt",
   "en": "Nav2 accepts the goal, cannot plan, and aborts. patrol_controller waits 2 s, retries up to max_retries = 3, then skips the waypoint.",
-  "my": "Nav2 က ပန်းတိုင်ကို လက်ခံပါတယ်၊ ဒါပေမဲ့ လမ်းကြောင်း မဆွဲနိုင်လို့ ရပ်ဆိုင်းလိုက်ပါတယ်။ patrol_controller က 2 s စောင့်ပြီး max_retries = 3 ကြိမ်အထိ ထပ်ကြိုးစားပါတယ်၊ ပြီးရင် အဲဒီ waypoint ကို ကျော်သွားပါတယ်။",
-  "back": "Nav2 accepts the goal, but it cannot plan a path so it aborts. patrol_controller waits 2 s and retries up to max_retries = 3 times, then skips that waypoint."
+  "my": "Nav2 က ပန်းတိုင်ကို လက်ခံပါတယ်၊ ဒါပေမဲ့ လမ်းကြောင်း မဆွဲနိုင်လို့ ရပ်ဆိုင်းလိုက်ပါတယ် (abort)။ patrol_controller က 2 s စောင့်ပြီး max_retries = 3 ကြိမ်အထိ ထပ်ကြိုးစားပါတယ်၊ ပြီးရင် အဲဒီ waypoint ကို ကျော်သွားပါတယ်။",
+  "back": "Nav2 accepts the goal, but it cannot plan a path so it stops (abort). patrol_controller waits 2 s and retries up to max_retries = 3 times, then skips that waypoint."
  },
  "l2/actions:cancel": {
   "status": "pass-alt",
@@ -8871,5 +8871,11 @@
   "en": "Later, in ROS 2:",
   "my": "နောက်ပိုင်း ROS 2 မှာ-",
   "back": "Later, in ROS 2:"
+ },
+ "l0/findit:more": {
+  "status": "pass-alt",
+  "en": "More in",
+  "my": "ပိုသိချင်ရင်-",
+  "back": "If you want to know more:"
  }
 }
