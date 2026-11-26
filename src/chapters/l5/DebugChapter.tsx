@@ -15,12 +15,14 @@ export default function DebugChapter({ t }: { t: Strings }) {
   const s = stringsFor(DEBUG_STRINGS, t, 'l5.debug.DEBUG_STRINGS')
   const [fault, setFault] = useState<Fault>('remap')
   const [used, setUsed] = useState<Tool[]>([])
+  const [again, setAgain] = useState<{ tool: Tool; n: number } | null>(null) // a tool run again: its clue line flashes
   const [solo, setSolo] = useState<Record<Fault, Tool[]>>({ sensor: [], remap: [], tf: [] }) // tools that named a fault alone
   const [cheer, setCheer] = useState(0), [oops, setOops] = useState(0)
   const seen = used.map((tool) => ({ tool, clue: look(fault, tool) }))
   const left = remaining(seen), mk = marks(seen)
   const runTool = (tool: Tool) => {
     setUsed((u) => (u.includes(tool) ? u : [...u, tool])) // functional: two quick clicks must both count
+    if (used.includes(tool)) setAgain((a) => ({ tool, n: (a?.n ?? 0) + 1 })); else setAgain(null)
     if (!used.includes(tool)) {
       const r = dbgReaction(left.length, remaining([...seen, { tool, clue: look(fault, tool) }]).length)
       if (r === 'cheer') setCheer((n) => n + 1); else if (r === 'oops') setOops((n) => n + 1)
@@ -46,10 +48,10 @@ export default function DebugChapter({ t }: { t: Strings }) {
         <h2>{s.tools}</h2>
         <p className="choices">{TOOLS.map((tool) => <button key={tool} type="button" data-act={`tool-${tool}`} onClick={() => runTool(tool)}><code>{CMD[tool].split('  ')[0]}</code></button>)}</p>
         <p className="note">{s.simplified}</p>
-        <pre role="log" className="code port-code" data-k="clues">{seen.map(({ tool, clue }) => `$ ${CMD[tool]}\n  ${clue.ok ? '✓' : '✗'} ${s.clues[clue.key as keyof typeof s.clues]}`).join('\n')}</pre>
+        <pre role="log" className="code port-code" data-k="clues">{seen.map(({ tool, clue }, k) => <span key={again?.tool === tool ? `${tool}-${again.n}` : tool} className={again?.tool === tool ? 'dbg-again' : undefined}>{`${k ? '\n' : ''}$ ${CMD[tool]}\n  ${clue.ok ? '✓' : '✗'} ${s.clues[clue.key as keyof typeof s.clues]}`}</span>)}</pre>
         <p data-k="used">{s.used}: {used.length}</p>
         <Mascot cheer={cheer} oops={oops} thinking={used.length > 0 && left.length > 1} size={56} label={s.anim.mascot} />
-        <p className={`verdict ${left.length === 1 ? 'ok' : 'no'}`} data-k="named">{left.length === 1 ? '✓ ' + s.named : `${s.left}: ${left.length}`}</p>
+        <p key={left.length === 1 ? 'found' : 'searching'} className={`verdict dbg-solved ${left.length === 1 ? 'ok' : 'no'}`} data-k="named">{left.length === 1 ? '✓ ' + s.named : `${s.left}: ${left.length}`}</p>
         <p><button type="button" data-act="reset" onClick={() => setUsed([])}>{s.reset}</button></p>
         <h2>{s.breakTitle}</h2>
         <p className="note">{s.breakNote}</p>

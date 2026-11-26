@@ -19,3 +19,7 @@
 .qos-done.ok { animation: qos-rise 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 @keyframes qos-rise { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .qos-done.ok { animation: none; } }
+/* 5.4 the pair disconnects (incompatible QoS): the link readout shakes once; connected is the load state, never moves */
+.qos-off { animation: qos-off-shake 0.36s ease-in-out; }
+@keyframes qos-off-shake { 25% { transform: translateX(-4px); } 60% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .qos-off { animation: none; } }

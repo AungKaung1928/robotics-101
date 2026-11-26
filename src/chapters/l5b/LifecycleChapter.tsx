@@ -91,7 +91,7 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
           <div><dt>{s.state}</dt><dd data-k="state">{s.states[st]}</dd></div>
           <div><dt>{s.processing}</dt><dd data-k="processing">{processes(st) ? s.yes : s.no}</dd></div>
         </dl>
-        {msg && <p className="verdict no" data-k="rejected">{msg}</p>}
+        {msg && <p key={wob} className="verdict no lc-rej" data-k="rejected">{msg}</p>}
         <p>{s.lcNote}</p>
         <details className="note"><summary>{s.anim.more}</summary><p>{s.errNote}</p></details>
         <p className="group-h">{s.execH}</p>

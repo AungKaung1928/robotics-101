@@ -68,7 +68,7 @@ export default function PortChapter({ t }: { t: Strings }) {
         </p>
         <dl className="readout">
           <div><dt>{s.py}</dt><dd data-k="py">{py}</dd></div>
-          <div><dt>{s.cpp}</dt><dd data-k="cpp">{shown ? c.idx : '?'}</dd></div>
+          <div><dt>{s.cpp}</dt><dd key={shown ? 'shown' : 'hidden'} className={broken && shown ? 'port-reveal' : undefined} data-k="cpp">{shown ? c.idx : '?'}</dd></div>
           <div><dt>{s.readout.offset}</dt><dd data-k="offset">{shown ? c.offset.toFixed(3) : '?'}</dd></div>
           <div><dt>{s.readout.raw}</dt><dd data-k="raw" className="port-raw">{shown ? c.raw.toString() : '?'}</dd></div>
         </dl>
