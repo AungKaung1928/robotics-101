@@ -56,3 +56,12 @@ describe('5.3 re-running a tool', () => {
     expect(c).toContain('.dbg-again { animation: none; }')
   })
 })
+
+describe('5.1 C++ ray reveal', () => {
+  it('the hidden C++ ray pops in when the prediction reveals it (broken only: the unbroken load state shows it still); reduced motion: still', () => {
+    expect(rd('../chapters/l5/PortChapter.tsx')).toMatch(/<dd key=\{shown \? 'shown' : 'hidden'\} className=\{broken && shown \? 'port-reveal' : undefined\} data-k="cpp">/)
+    const c = rd('./portspoke.css')
+    expect(c).toContain('.port-reveal { display: inline-block; animation: port-reveal ')
+    expect(c).toContain('.port-reveal { animation: none; }')
+  })
+})

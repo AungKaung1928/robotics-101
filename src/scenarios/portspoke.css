@@ -20,3 +20,7 @@
 .port-solved.ok { animation: port-solved-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 @keyframes port-solved-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .port-solved.ok { animation: none; } }
+/* 5.1 broken: the C++ ray hides behind '?' until the reader predicts; the revealed number pops in (the "see" after predict) */
+.port-reveal { display: inline-block; animation: port-reveal 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes port-reveal { from { transform: scale(0.9); opacity: 0; } 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .port-reveal { animation: none; } }
