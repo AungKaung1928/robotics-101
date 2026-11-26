@@ -6,3 +6,7 @@
 .port-gap { fill: none; stroke: var(--axis-x); stroke-width: 2; stroke-dasharray: 3 3; stroke-linecap: round; animation: port-gap 0.3s 0.35s both; }
 @keyframes port-gap { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .port-gap { animation: none; } }
+/* 5.1 index marks: every 30th ray, ray 0 (angle_min) longer in the data accent; they turn when angle_min changes */
+.ray-tick { stroke: var(--ink-2); stroke-width: 1.5; transform-box: view-box; transform-origin: 120px 120px; transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.ray-tick.zero { stroke: var(--ray); stroke-width: 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: reduce) { .ray-tick { transition: none; } }

@@ -19,3 +19,8 @@ export function gapArc(s: Scan, from: number, to: number, r: number): string {
   const p = (deg: number) => { const t = (deg * Math.PI) / 180; return `${120 + r * Math.sin(t)} ${120 - r * Math.cos(t)}` }
   return `M${p(a)}A${r} ${r} 0 0 ${b > a ? 1 : 0} ${p(b)}`
 }
+
+/** Every `every`-th ray of the scan as {i, deg} in spokeDeg's frame: the ring's index marks. Ray 0 sits at angle_min,
+ *  so switching LDS (0) to HALF (-π) turns every mark by 180° and the reader sees where index counting starts. */
+export const rayTicks = (s: Scan, every = 30) =>
+  Array.from({ length: Math.ceil(s.n / every) }, (_, k) => ({ i: k * every, deg: spokeDeg(s, k * every) }))
