@@ -148,7 +148,8 @@ try {
   await sleep(1300)
   const mid = parseFloat((await js(caption)).slice(4))
   await sleep(7000)
-  const end = await js(`[${caption}, [...document.querySelectorAll('.stepper button')].find((b) => b.textContent.trim().endsWith('→')).getAttribute('aria-disabled') === 'true'].join(' | ')`)
+  // bring-up uses components/Player (native disabled); anim/Player marks the ends with aria-disabled: either counts as "Next disabled"
+  const end = await js(`[${caption}, ((b) => b.disabled || b.getAttribute('aria-disabled') === 'true')([...document.querySelectorAll('.stepper button')].find((b) => b.textContent.trim().endsWith('→')))].join(' | ')`)
   report('bring-up Play: playhead moves past spawn (3 s) within 1.3 s, stops on patrol', [
     ...(start.startsWith('t = 0 s') ? [] : [`start ${start}`]),
     ...(mid >= 3 && mid < 24 ? [] : [`after 1.3 s t = ${mid}, expected 3 ≤ t < 24`]),
