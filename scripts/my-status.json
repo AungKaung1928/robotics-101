@@ -8865,5 +8865,11 @@
   "en": "Points: {n} of {max} (only a first try without a hint counts)",
   "my": "အမှတ်- {max} မှတ်အနက် {n} မှတ် (အရိပ်အမြွက် မသုံးဘဲ ပထမအကြိမ် ဖြေတာကိုသာ ရေတွက်ပါတယ်)",
   "back": "Score: {n} points out of {max} points (only the first attempt answered without using a hint is counted)"
+ },
+ "l0/findit:later": {
+  "status": "pass-alt",
+  "en": "Later, in ROS 2:",
+  "my": "နောက်ပိုင်း ROS 2 မှာ-",
+  "back": "Later, in ROS 2:"
  }
 }
