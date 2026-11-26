@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Mascot from '../../anim/Mascot'
 import { SOURCE_REPO } from '../../content/world'
 import { stringsFor, type Strings } from '../../i18n'
+import FindIt from './FindIt'
 import { FIG, PARTS, isRobot, rcCar, type PartId } from './meet'
 import { MEET_STRINGS } from './meet.strings'
 import './l0.css'
@@ -64,6 +65,7 @@ export default function MeetChapter({ t }: { t: Strings }) {
             {picked && <p className={`verdict ${picked === 'notRobot' ? 'ok' : 'no'}`} data-k="check">{picked === 'notRobot' ? '✓ ' + s.right : s.wrong}</p>}
           </div>
         </div>
+        <FindIt t={t} />
         <p className="group-h">{s.words}</p>
         <dl className="gloss">{s.glossary.map(([k, v]) => <div key={k} style={{ display: 'contents' }}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <p className="src">{t.source}: <a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/features/">ROBOTIS e-Manual, TurtleBot3 Features</a> ({s.srcGloss.size}), <a href={`${SOURCE_REPO}/blob/main/description/turtlebot3_burger.urdf.xacro#L16`}>turtlebot3_burger.urdf.xacro:16</a> + <a href={`${SOURCE_REPO}/blob/main/description/turtlebot3_burger.urdf.xacro#L118`}>:118</a> ({s.srcGloss.height}).</p>
