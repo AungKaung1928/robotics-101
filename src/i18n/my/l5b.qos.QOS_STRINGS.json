@@ -17,7 +17,7 @@
   "volatile": "volatile",
   "transient_local": "transient local"
  },
- "depth": "history depth (keep last)",
+ "depth": "history depth (keep last- နောက်ဆုံး message တွေကိုပဲ သိမ်းထားတာ)",
  "breakIt": "ဖျက်ကြည့်: publisher က best effort၊ subscriber က reliable",
  "got": "လက်ခံရတဲ့ scan",
  "link": "ချိတ်ဆက်ထား",
