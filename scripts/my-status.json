@@ -442,8 +442,8 @@
  "core:grid.lines.1": {
   "status": "pass",
   "en": "Each scan makes the cells along a beam a little more free and the hit cell more occupied.",
-  "my": "scan တစ်ခုစီက beam တစ်လျှောက်က cell တွေကို နည်းနည်း ပိုလွတ်စေပြီး ထိသွားတဲ့ cell ကိုတော့ ပိုပြီး occupied (အတားအဆီး ရှိတယ်လို့) မှတ်စေပါတယ်။",
-  "back": "Each scan makes the cells along the beam slightly more free, and marks the cell that was hit more as occupied (meaning there is an obstacle)."
+  "my": "scan တစ်ခုစီက beam တစ်လျှောက်က cell တွေကို နည်းနည်း ပိုလွတ်စေပြီး ထိသွားတဲ့ cell ကိုတော့ ပိုပြီး ပိတ်နေတယ် (occupied) လို့ မှတ်စေပါတယ်။",
+  "back": "Each scan makes the cells along the beam a little more free, and marks the cell that was hit as more closed (occupied)."
  },
  "core:grid.lines.2": {
   "status": "pass",
