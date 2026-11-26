@@ -3,7 +3,7 @@ import Mascot from '../../anim/Mascot'
 import { SOURCE_REPO } from '../../content/world'
 import { stringsFor, type Strings } from '../../i18n'
 import FindIt from './FindIt'
-import { FIG, PARTS, isRobot, rcCar, type PartId } from './meet'
+import { FIG, FRAME, PARTS, isRobot, rcCar, type PartId } from './meet'
 import { MEET_STRINGS } from './meet.strings'
 import './l0.css'
 import './meet.css'
@@ -28,7 +28,7 @@ export default function MeetChapter({ t }: { t: Strings }) {
     <>
       <div className="figure">
         <svg className="meet" viewBox={`0 0 ${FIG.w} ${FIG.h}`} role="group" aria-label={`${s.title}: ${s.tapHint}`}>
-          <rect className="meet-frame" x="64" y="130" width="172" height="96" rx="8" />
+          <rect className="meet-frame" x={FRAME[0]} y={FRAME[1]} width={FRAME[2]} height={FRAME[3]} rx="8" />
           <line className="meet-post" x1="150" x2="150" y1="126" y2="130" />
           {PARTS.map((p) => (
             <g key={p.id} className={`meet-part is-${p.id}${part === p.id ? ' is-on' : ''}`} role="button" tabIndex={0} aria-label={s.parts[p.id]} aria-pressed={part === p.id}

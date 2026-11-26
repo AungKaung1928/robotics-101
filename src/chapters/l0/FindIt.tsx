@@ -4,14 +4,11 @@ import { findChapter } from '../../content/path'
 import { stringsFor, titleOf, type Strings } from '../../i18n'
 import { PARTS, QUESTIONS, part, score, solved, type Event, type PartId } from './findit'
 import { FINDIT_STRINGS } from './findit.strings'
-import { FIG } from './meet'
+import { FIG, FRAME, PARTS as MEET_PARTS } from './meet'
 
-// Hit areas on the meet figure's side view (same coordinates as meet.ts PARTS and MeetChapter's frame rect).
-const SHAPES: Record<PartId, [number, number, number, number][]> = {
-  lidar: [[112, 80, 76, 46]],
-  chassis: [[64, 130, 172, 96]],
-  wheels: [[50, 228, 56, 56], [194, 228, 56, 56]],
-}
+// Hit areas = the meet figure's own shapes (meet.ts), so the two drawings cannot drift apart.
+const rectsOf = (id: 'sensor' | 'wheels') => MEET_PARTS.find((p) => p.id === id)!.rects
+const SHAPES: Record<PartId, [number, number, number, number][]> = { lidar: rectsOf('sensor'), chassis: [FRAME], wheels: rectsOf('wheels') }
 const fill = (s: string, v: Record<string, string | number | null>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''))
 
 /** Pick the part on the figure or in the list; the model decides credit and what is revealed. */

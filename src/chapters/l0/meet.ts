@@ -19,6 +19,9 @@ export type PartId = 'wheels' | 'battery' | 'computer' | 'sensor'
  * Side view of the Burger's stacked plates (bottom to top: wheels + battery, the small computers, the spinning
  * distance sensor on top), svg units; each part names the Level 0 chapter that teaches it. Hit boxes: one or more rects.
  */
+/** The chassis plates drawn behind the parts (x, y, w, h). */
+export const FRAME: [number, number, number, number] = [64, 130, 172, 96]
+
 export const PARTS: { id: PartId; rects: [number, number, number, number][]; next: string }[] = [
   { id: 'wheels', rects: [[50, 228, 56, 56], [194, 228, 56, 56]], next: 'move' },
   { id: 'battery', rects: [[70, 186, 160, 34]], next: 'act' },
