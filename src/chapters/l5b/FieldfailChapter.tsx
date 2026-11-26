@@ -34,7 +34,7 @@ export default function FieldfailChapter({ t }: { t: Strings }) {
         </svg>
         <div className="ff-row">
         <Mascot cheer={cheer} oops={oops} size={56} label={s.anim.mascot} />
-        <div className="real-project" data-k="card">
+        <div className="real-project ff-card" data-k="card">
           <p><strong>{i + 1}/{FAILS.length} · {s.symptom}:</strong> {txt.symptom}</p>
           {solved && <>
             <p data-k="cause"><strong>{s.cause}:</strong> {txt.cause}</p>

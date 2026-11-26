@@ -25,6 +25,12 @@ describe('5.6 field-failure track', () => {
       expect(html).toMatch(/aria-label="(Debug buddy|診断の相棒)/)
     }
   })
+  it('solved card reveals cause, fix, repo line in that order; scoped to the 5.6 card; reduced motion: no reveal', () => {
+    const css = readFileSync(new URL('./fieldtrack.css', import.meta.url), 'utf8')
+    expect(css).not.toMatch(/\.real-project /) // the class other chapters use stays untouched
+    expect(css).toMatch(/\.ff-card \[data-k="fix"\] { animation-delay: 0\.15s; }\s*\.ff-card \.src { animation-delay: 0\.3s; }/)
+    expect(css).toMatch(/prefers-reduced-motion: reduce\) { \.ff-card \[data-k="cause"\], \.ff-card \[data-k="fix"\], \.ff-card \.src { animation: none; } }/)
+  })
   it('reduced motion: slide and pop off', () => {
     expect(readFileSync(new URL('./fieldtrack.css', import.meta.url), 'utf8')).toMatch(/prefers-reduced-motion: reduce\) { \.ff-marker { transition: none; } \.ff-pop { animation: none; } }/)
   })
