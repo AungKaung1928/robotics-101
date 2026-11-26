@@ -17,14 +17,14 @@
  "installTitle": "ဘယ်တစ်ခုကို install လုပ်ရမလဲ။",
  "install": [
   "ဒီသင်ခန်းစာက Ubuntu 24.04 ပေါ်က ROS 2 Jazzy ကို Gazebo Harmonic နဲ့ ရွေးထားပါတယ်- May 2029 အထိ ပြင်ဆင်ချက်တွေ ရပြီး TurtleBot3 simulation မှာလည်း Gazebo အသစ်ပေါ်မှာ Jazzy ဗားရှင်း ရှိပါတယ်။ Gazebo ရဲ့ ROS install စာမျက်နှာကတော့ အသုံးပြုသူ အသစ်တွေကို ပိုသစ်တဲ့ Lyrical နဲ့ Gazebo Jetty ကို အကြံပြုပါတယ်။",
-  "Lyrical (Ubuntu 26.04) က အသစ်ဆုံး ဖြစ်ပါတယ်။ သင် လိုအပ်တဲ့ package တွေ ရှိလာမှ ရွေးချယ်ပါ (index.ros.org မှာ ရှာပါ)။",
+  "Lyrical (Ubuntu 26.04) က အသစ်ဆုံး ဖြစ်ပါတယ်။ သင် လိုအပ်တဲ့ package တွေ Lyrical အတွက် ထွက်ပြီးမှ ရွေးချယ်ပါ (index.ros.org မှာ ရှာပါ)။",
   "Humble ကို စက်ရုပ် အမြောက်အမြားမှာ သုံးနေတုန်း ဖြစ်လို့ အလုပ်ခွင်မှာ တွေ့ရပါမယ်။ ပြင်ဆင်ချက်ပေးတာ May 2027 မှာ ပြီးဆုံးပါမယ်။"
  ],
  "th": {
   "distro": "distribution",
   "ubuntu": "Ubuntu",
   "gazebo": "Gazebo တွဲဖက်",
-  "eol": "ပြင်ဆင်ချက် သက်တမ်း"
+  "eol": "ပြင်ဆင်ချက် ရမယ့် နောက်ဆုံးရက်"
  },
  "winMac": "Windows မှာဆိုရင်- WSL2 ထဲက Ubuntu 24.04 (Windows က သူ့ထဲမှာ run နိုင်တဲ့ Linux) ဒါမှမဟုတ် Docker image osrf/ros:jazzy-desktop (Docker က အသင့်လုပ်ထားတဲ့ Linux setup ကို ပိတ်ထားတဲ့ သေတ္တာ တစ်ခုထဲမှာ run ပေးပါတယ်) ကို သုံးပါ။ Mac မှာဆိုရင်- Docker ဒါမှမဟုတ် Ubuntu run ထားတဲ့ virtual machine ကို သုံးပါ။",
  "projectTitle": "တကယ့် project တစ်ခုကနေ",

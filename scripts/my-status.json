@@ -2761,8 +2761,8 @@
  "l0/ros:install.1": {
   "status": "pass-alt",
   "en": "Lyrical (Ubuntu 26.04) is the newest. Pick it once the packages you need exist for it (search index.ros.org).",
-  "my": "Lyrical (Ubuntu 26.04) က အသစ်ဆုံး ဖြစ်ပါတယ်။ သင် လိုအပ်တဲ့ package တွေ ရှိလာမှ ရွေးချယ်ပါ (index.ros.org မှာ ရှာပါ)။",
-  "back": "Lyrical (Ubuntu 26.04) is the newest. Choose it only once the packages you need are available (search on index.ros.org)."
+  "my": "Lyrical (Ubuntu 26.04) က အသစ်ဆုံး ဖြစ်ပါတယ်။ သင် လိုအပ်တဲ့ package တွေ Lyrical အတွက် ထွက်ပြီးမှ ရွေးချယ်ပါ (index.ros.org မှာ ရှာပါ)။",
+  "back": "Lyrical (Ubuntu 26.04) is the newest. Choose it only after the packages you need have been released for Lyrical (look them up at index.ros.org)."
  },
  "l0/ros:install.2": {
   "status": "pass-alt",
@@ -2851,8 +2851,8 @@
  "l0/ros:th.eol": {
   "status": "pass-alt",
   "en": "fixes until",
-  "my": "ပြင်ဆင်ချက် သက်တမ်း",
-  "back": "Fix lifetime"
+  "my": "ပြင်ဆင်ချက် ရမယ့် နောက်ဆုံးရက်",
+  "back": "Last date for receiving fixes"
  },
  "l0/ros:th.gazebo": {
   "status": "pass-alt",
