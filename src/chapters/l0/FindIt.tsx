@@ -1,0 +1,60 @@
+import { useState } from 'react'
+import '../../anim/findit-motion.css'
+import { findChapter } from '../../content/path'
+import { stringsFor, titleOf, type Strings } from '../../i18n'
+import { PARTS, QUESTIONS, part, score, solved, type Event, type PartId } from './findit'
+import { FINDIT_STRINGS } from './findit.strings'
+import { FIG, FRAME, PARTS as MEET_PARTS } from './meet'
+
+// Hit areas = the meet figure's own shapes (meet.ts), so the two drawings cannot drift apart.
+const rectsOf = (id: 'sensor' | 'wheels') => MEET_PARTS.find((p) => p.id === id)!.rects
+const SHAPES: Record<PartId, [number, number, number, number][]> = { lidar: rectsOf('sensor'), chassis: [FRAME], wheels: rectsOf('wheels') }
+const fill = (s: string, v: Record<string, string | number | null>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''))
+
+/** Pick the part on the figure or in the list; the model decides credit and what is revealed. */
+export default function FindIt({ t }: { t: Strings }) {
+  const s = stringsFor(FINDIT_STRINGS, t, 'l0.findit.FINDIT_STRINGS')
+  const [i, setI] = useState(0)
+  const [log, setLog] = useState<Record<string, Event[]>>({})
+  const q = QUESTIONS[i]
+  const ev = log[q.id] ?? []
+  const done = solved(q, ev)
+  const last = ev.at(-1)
+  const add = (e: Event) => { if (!done) setLog({ ...log, [q.id]: [...ev, e] }) }
+  const pick = (id: PartId) => add({ kind: 'pick', part: id })
+  const ans = part(q.answer)
+  const ch = findChapter(q.chapter)
+  const order: PartId[] = ['chassis', 'wheels', 'lidar'] // chassis drawn first so the sensor and wheels stay clickable on top
+  return (
+    <section className="findit fi-motion" aria-labelledby="findit-h">
+      <p className="group-h" id="findit-h">{s.head} ({i + 1}/{QUESTIONS.length})</p>
+      <p><strong>{s.q[q.id as keyof typeof s.q]}</strong></p>
+      <svg className="meet findit-fig" viewBox={`0 0 ${FIG.w} ${FIG.h}`} aria-hidden="true">
+        {order.map((id) => (
+          <g key={id} className={`findit-part${last?.kind === 'pick' && last.part === id ? (id === q.answer ? ' is-right' : ' is-wrong') : ''}`} onClick={() => pick(id)}>
+            {SHAPES[id].map(([x, y, w, h], k) => id === 'wheels'
+              ? <circle key={k} cx={x + w / 2} cy={y + h / 2} r={w / 2 - 2} />
+              : <rect key={k} x={x} y={y} width={w} height={h} rx="8" />)}
+          </g>
+        ))}
+      </svg>
+      <p className="findit-list" role="group" aria-label={s.list}>
+        {PARTS.map((p) => (
+          <button type="button" key={p.id} className="pick" aria-disabled={done} aria-pressed={last?.kind === 'pick' && last.part === p.id} onClick={() => pick(p.id)}>{s.parts[p.id]}</button>
+        ))}
+      </p>
+      <div aria-live="polite">
+        {ev.some((e) => e.kind === 'hint') && !done && <p className="note">{s.hints[q.id as keyof typeof s.hints]}</p>}
+        {last?.kind === 'pick' && !done && <p className="verdict no" data-k="findit">{s.tryAgain}</p>}
+        {done && <p className="verdict ok" data-k="findit">✓ {s.right} <span className="findit-later">{s.later}</span> {fill(s.why[q.id as keyof typeof s.why], { topic: ans.topic, frame: ans.frame })}</p>}
+        {done && ch && <p data-k="findit-more">{s.more} <a href={ch.href}>{ch.num} {titleOf(ch.meta, t)}</a></p>}
+      </div>
+      <p>
+        {!done && <button type="button" className="pick" onClick={() => add({ kind: 'hint' })}>{s.hint}</button>}
+        {/* one element for skip and next, so keyboard focus survives the switch */}
+        <button type="button" className="pick" onClick={() => { if (!done) add({ kind: 'skip' }); setI((i + 1) % QUESTIONS.length) }}>{done ? s.next : s.skip}</button>
+      </p>
+      <p className="note" data-k="findit-score">{fill(s.score, { n: score(log), max: QUESTIONS.length })}</p>
+    </section>
+  )
+}
