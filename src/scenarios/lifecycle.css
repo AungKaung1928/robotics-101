@@ -16,3 +16,7 @@
 .lc-edge { stroke: var(--ray); stroke-width: 2.5; stroke-dasharray: 1; animation: lc-edge 0.5s ease-out both; }
 @keyframes lc-edge { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .lc-edge { animation: none; } }
+/* 5.5 rejected: the message shakes with the box on every rejection (keyed by the same wobble counter) */
+.lc-rej { animation: lc-rej-shake 0.36s ease-in-out; }
+@keyframes lc-rej-shake { 25% { transform: translateX(-4px); } 60% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .lc-rej { animation: none; } }

@@ -27,3 +27,12 @@ describe('5.3 found line', () => {
     expect(rd('../chapters/l5/DebugChapter.tsx')).toMatch(/<p key=\{left\.length === 1 \? 'found' : 'searching'\} className=\{`verdict dbg-solved /)
   })
 })
+
+describe('5.5 rejected message', () => {
+  it('replays a shake on every rejection (keyed by the wobble counter), in step with the box; reduced motion: still', () => {
+    expect(rd('../chapters/l5b/LifecycleChapter.tsx')).toMatch(/<p key=\{wob\} className="verdict no lc-rej" data-k="rejected">/)
+    const c = rd('./lifecycle.css')
+    expect(c).toContain('.lc-rej { animation: lc-rej-shake ')
+    expect(c).toContain('.lc-rej { animation: none; }')
+  })
+})
