@@ -1,16 +1,14 @@
 import { useState } from 'react'
+import '../../anim/findit-motion.css'
 import { findChapter } from '../../content/path'
 import { stringsFor, titleOf, type Strings } from '../../i18n'
 import { PARTS, QUESTIONS, part, score, solved, type Event, type PartId } from './findit'
 import { FINDIT_STRINGS } from './findit.strings'
-import { FIG } from './meet'
+import { FIG, FRAME, PARTS as MEET_PARTS } from './meet'
 
-// Hit areas on the meet figure's side view (same coordinates as meet.ts PARTS and MeetChapter's frame rect).
-const SHAPES: Record<PartId, [number, number, number, number][]> = {
-  lidar: [[112, 80, 76, 46]],
-  chassis: [[64, 130, 172, 96]],
-  wheels: [[50, 228, 56, 56], [194, 228, 56, 56]],
-}
+// Hit areas = the meet figure's own shapes (meet.ts), so the two drawings cannot drift apart.
+const rectsOf = (id: 'sensor' | 'wheels') => MEET_PARTS.find((p) => p.id === id)!.rects
+const SHAPES: Record<PartId, [number, number, number, number][]> = { lidar: rectsOf('sensor'), chassis: [FRAME], wheels: rectsOf('wheels') }
 const fill = (s: string, v: Record<string, string | number | null>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''))
 
 /** Pick the part on the figure or in the list; the model decides credit and what is revealed. */
@@ -28,7 +26,7 @@ export default function FindIt({ t }: { t: Strings }) {
   const ch = findChapter(q.chapter)
   const order: PartId[] = ['chassis', 'wheels', 'lidar'] // chassis drawn first so the sensor and wheels stay clickable on top
   return (
-    <section className="findit" aria-labelledby="findit-h">
+    <section className="findit fi-motion" aria-labelledby="findit-h">
       <p className="group-h" id="findit-h">{s.head} ({i + 1}/{QUESTIONS.length})</p>
       <p><strong>{s.q[q.id as keyof typeof s.q]}</strong></p>
       <svg className="meet findit-fig" viewBox={`0 0 ${FIG.w} ${FIG.h}`} aria-hidden="true">

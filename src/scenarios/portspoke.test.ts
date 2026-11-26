@@ -5,7 +5,7 @@ import { createElement } from 'react'
 import { HALF, LDS, cppIndex, pyIndex } from '../chapters/l5/port'
 import { STRINGS } from '../i18n'
 import PortChapter from '../chapters/l5/PortChapter'
-import { gapArc, spokeDeg } from './portspoke'
+import { gapArc, rayTicks, spokeDeg } from './portspoke'
 
 const rot = (deg: number, r: number) => { const t = (deg * Math.PI) / 180; return [120 + r * Math.sin(t), 120 - r * Math.cos(t)] } // rotate (120, 120 - r) clockwise
 const spoke = (s: typeof LDS, i: number, r: number) => { const a = s.angleMin + i * s.inc; return [120 - r * Math.sin(a), 120 - r * Math.cos(a)] }
@@ -31,5 +31,22 @@ describe('port gap arc', () => {
     const py = pyIndex(LDS, -90), cpp = cppIndex(LDS, -90, false).idx, d = gapArc(LDS, py, cpp, 60)
     const [a, b] = ends(d), [ax, ay] = spoke(LDS, py, 60), [bx, by] = spoke(LDS, cpp, 60)
     expect(a[0]).toBeCloseTo(ax, 9); expect(a[1]).toBeCloseTo(ay, 9); expect(b[0]).toBeCloseTo(bx, 9); expect(b[1]).toBeCloseTo(by, 9)
+  })
+})
+
+describe('5.1 rayTicks: the ring marks are real ray indexes', () => {
+  it('12 marks for 360 rays; ray 0 at angle_min (LDS 0°, HALF -π drawn at 180°); each mark is the ray pyIndex reads at its bearing', () => {
+    for (const s of [LDS, HALF]) {
+      const t = rayTicks(s)
+      expect(t).toHaveLength(12)
+      for (const { i, deg } of t) expect(pyIndex(s, -deg)).toBe(i)
+    }
+    expect(rayTicks(LDS)[0].deg + 0).toBe(0)
+    expect(rayTicks(HALF)[0].deg).toBe(180)
+  })
+  it('CSS: ray 0 mark in the data accent; marks turn with a transition, none under reduced motion', () => {
+    const css = readFileSync(new URL('./portspoke.css', import.meta.url), 'utf8')
+    expect(css).toMatch(/\.ray-tick\.zero { stroke: var\(--ray\)/)
+    expect(css).toMatch(/prefers-reduced-motion: reduce\) { \.ray-tick { transition: none; } }/)
   })
 })

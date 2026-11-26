@@ -10,3 +10,8 @@
 .qos-land { animation: qos-land 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); transform-box: fill-box; transform-origin: 50% 100%; }
 @keyframes qos-land { 0% { transform: scale(1.3, 0.7); } }
 @media (prefers-reduced-motion: reduce) { .qos-land { animation: none; } }
+/* 5.4 the whole-run result line: hidden while the run plays (it would contradict the live sent/received count), pops in at the end */
+.qos-result { visibility: hidden; }
+.qos-result.done { visibility: visible; animation: qos-result 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes qos-result { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .qos-result.done { animation: none; } }

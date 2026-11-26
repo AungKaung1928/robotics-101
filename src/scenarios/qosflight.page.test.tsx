@@ -38,4 +38,9 @@ describe('5.4 QoS chapter scene', () => {
     expect(html).toMatch(/data-k="late-row" data-got="0"/)
     expect(html.match(/data-kept="false"/g)).toHaveLength(3)
   })
+  it('whole-run result line: held back on the first frame, shown on the end frame (reduced motion opens there)', () => {
+    expect(renderToStaticMarkup(<QosChapter t={STRINGS.en} />)).toMatch(/class="runs qos-result" data-k="caption"/)
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce'), media: q, addEventListener() {}, removeEventListener() {} }))
+    expect(renderToStaticMarkup(<QosChapter t={STRINGS.en} />)).toMatch(/class="runs qos-result done" data-k="caption">20\/20/)
+  })
 })

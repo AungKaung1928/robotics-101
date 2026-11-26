@@ -1,0 +1,11 @@
+/* Find-it quiz motion (l0 FindIt; the section carries .fi-motion). Right pick: the part pops with a spring overshoot;
+   wrong pick: a short wobble (no answer revealed); the explanation rises in after the pop so the eye goes part -> why. */
+.fi-motion .findit-part { transform-box: fill-box; transform-origin: center; }
+.fi-motion .findit-part.is-right { animation: findit-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.fi-motion .findit-part.is-wrong { animation: findit-wobble 360ms ease-in-out; }
+.fi-motion .verdict.ok { animation: findit-reveal 300ms ease-out 180ms backwards; }
+.fi-motion .verdict.no { animation: findit-reveal 200ms ease-out; }
+@keyframes findit-pop { 0% { transform: scale(1); } 40% { transform: scale(1.12, 0.92); } 100% { transform: scale(1); } }
+@keyframes findit-wobble { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+@keyframes findit-reveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fi-motion .findit-part.is-right { animation: none; } .fi-motion .findit-part.is-wrong { animation: none; } .fi-motion .verdict.ok { animation: none; } .fi-motion .verdict.no { animation: none; } }
