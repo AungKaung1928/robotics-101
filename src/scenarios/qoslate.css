@@ -4,5 +4,5 @@
 @media (prefers-reduced-motion: reduce) { .qos-map-in { animation: none; } }
 /* 5.4: a wire loss leaves a small x at the drop point (pops in once); reduced motion: no pop */
 .qos-x { fill: none; stroke: var(--axis-x); stroke-width: 2; stroke-linecap: round; animation: qos-x 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; transform-box: fill-box; transform-origin: center; }
-@keyframes qos-x { from { transform: scale(0.4); opacity: 0; } }
+@keyframes qos-x { from { transform: scale(0.9); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .qos-x { animation: none; } }
