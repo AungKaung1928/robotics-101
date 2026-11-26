@@ -1,9 +1,13 @@
-/* 5.2: the running step fills left to right (width from cirun.ts), its list row pulses its border once per stage */
+/* 5.2: the running step fills left to right (width from cirun.ts), its list row lights while it runs and answers once
+   when it ends: a passed step pops its result word, the failing one shakes its row */
 .ci-run.running { stroke: var(--robot); }
 .ci-fill { fill: var(--robot); stroke: none; opacity: 0.35; }
 .ci-live.running { border-color: var(--robot); }
 .ci-live.failure { animation: ci-stop 0.4s ease-out; }
 @keyframes ci-stop { 25% { transform: translateX(-4px); } 60% { transform: translateX(3px); } }
+.ci-live.success b { display: inline-block; animation: ci-ok 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes ci-ok { from { transform: scale(0.9); opacity: 0.4; } 50% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .ci-live.success b { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .ci-live.failure { animation: none; } }
 /* the pushed commit rides the running step's front; it stops on the red step's edge (ci.run()) */
 .ci-token { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
