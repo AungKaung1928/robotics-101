@@ -25,11 +25,12 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
   const [ex, setEx0] = useState<Exec>('single')
   const [cheer, setCheer] = useState(0), [oops, setOops] = useState(0)
   const [wob, setWob] = useState(0) // rejected transitions so far: a new key replays the wobble
+  const [hops, setHops] = useState(0) // accepted transitions so far: a new key replays the hop
   const apply = (n: State | null, label: string) => {
     const r = lcReaction(st, n)
     if (r === 'cheer') setCheer((c) => c + 1)
     if (r === 'oops' && n) setOops((c) => c + 1) // rejected (n null) already counts in wob
-    if (n) { setSt(n); setMsg('') } else { setMsg(s.rejected(label, s.states[st])); setWob((w) => w + 1) }
+    if (n) { setSt(n); setMsg(''); setHops((h) => h + 1) } else { setMsg(s.rejected(label, s.states[st])); setWob((w) => w + 1) }
   }
   const go = (tr: (typeof TRANSITIONS)[number]) => apply(step(st, tr), tr)
   const ss = starts(ex), nLate = late(ex), ok = nLate === 0
@@ -55,7 +56,7 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
               <text x={X0 + i * 155 + 70} y={48} textAnchor="middle">{s.states[name]}</text>
             </g>
           ))}
-          <g className="lc-token" data-at={st} aria-hidden="true" style={{ transform: `translate(${tokenAt(st).x}px, ${tokenAt(st).y}px)` }}><circle r={8} /></g>
+          <g className="lc-token" data-at={st} aria-hidden="true" style={{ transform: `translate(${tokenAt(st).x}px, ${tokenAt(st).y}px)` }}><circle key={hops} className={hops ? 'lc-hop' : undefined} r={8} /></g>
         </svg>
         <svg className="side graph" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={s.execH}>
           <rect className="qfull" x={X0 + SLOW_AT * PX} y={70} width={SLOW_MS * PX} height={24} rx={3} />

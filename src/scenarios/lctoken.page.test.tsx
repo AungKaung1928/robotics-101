@@ -9,10 +9,15 @@ describe('5.5 lifecycle chapter token', () => {
     const html = renderToStaticMarkup(<LifecycleChapter t={STRINGS.en} />)
     expect(html).toMatch(/class="lc-token" data-at="unconfigured"[^>]*translate\(90px, 20px\)/)
     expect(html).not.toContain('lc-wobble')
+    expect(html).not.toContain('lc-hop') // no hop on first draw: only an accepted transition starts one
   })
   it('reduced motion: the css turns the spring and the wobble off', async () => {
     const css = (await import('node:fs')).readFileSync(new URL('./lifecycle.css', import.meta.url), 'utf8')
     expect(css).toMatch(/prefers-reduced-motion: reduce\)\s*{[^}]*\.lc-token { transition: none; }[^}]*\.lc-wobble { animation: none; }/)
+  })
+  it('reduced motion: the hop is off too', async () => {
+    const css = (await import('node:fs')).readFileSync(new URL('./lifecycle.css', import.meta.url), 'utf8')
+    expect(css).toMatch(/prefers-reduced-motion: reduce\)\s*{\s*\.lc-hop { animation: none; }/)
   })
   it('error note sits in a closed details box; error button names a failing transition callback', () => {
     for (const lang of ['en', 'ja'] as const) {
