@@ -17,6 +17,21 @@ const TERMS = [
   { en: 'obstacle', my: 'အတားအဆီး', except: {} },
   { en: 'wheel', my: 'ဘီး', except: {} },
   { en: 'robot', my: 'စက်ရုပ်', except: {} },
+  { en: 'sensor', my: 'ဆင်ဆာ', except: {} },
+  { en: 'path', my: 'လမ်းကြောင်း', except: {} },
+  { en: 'chassis', my: 'ကိုယ်ထည်', except: {} },
+  {
+    en: 'distance', my: 'အကွာအဝေး', except: {
+      'l1/decide:glossary.1.1': 'the variable name distance, kept in Latin',
+      'l1/decide:lines.0': 'the variable name distance, kept in Latin',
+    },
+  },
+  {
+    en: 'speed', my: 'အမြန်နှုန်း', except: {
+      'l0/act:glossary.1.0': 'turn speed = turn rate လှည့်နှုန်း',
+      'l0/act:turn': 'turn speed = turn rate လှည့်နှုန်း',
+    },
+  },
   {
     en: 'wall', my: 'နံရံ', except: {
       'l1/cpp:note.int': 'the g++ flag -Wall',
