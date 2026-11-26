@@ -36,11 +36,11 @@ export default function FieldfailChapter({ t }: { t: Strings }) {
         <Mascot cheer={cheer} oops={oops} size={56} label={s.anim.mascot} />
         <div className="real-project ff-card" data-k="card">
           <p><strong>{i + 1}/{FAILS.length} · {s.symptom}:</strong> {txt.symptom}</p>
-          {solved && <>
+          {solved && <div className="ff-more"><div>
             <p data-k="cause"><strong>{s.cause}:</strong> {txt.cause}</p>
             <p data-k="fix"><strong>{s.fix}:</strong> {txt.fix}</p>
             <p className="src"><a href={url(f)}>{f.repo} {f.path}:{f.line}</a></p>
-          </>}
+          </div></div>}
         </div>
         </div>
       </div>

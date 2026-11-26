@@ -10,3 +10,8 @@
 .ff-card .src { animation-delay: 0.3s; }
 @keyframes ff-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .ff-card [data-k="cause"], .ff-card [data-k="fix"], .ff-card .src { animation: none; } }
+/* the card opens to fit the answer instead of jumping: a grid row grows 0fr -> 1fr while the lines rise in */
+.ff-more { display: grid; animation: ff-grow 0.3s ease-out both; }
+.ff-more > div { overflow: hidden; min-height: 0; }
+@keyframes ff-grow { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ff-more { animation: none; } }
