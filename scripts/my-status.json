@@ -8745,5 +8745,131 @@
   "en": "Patrol buddy robot: happy at each goal reached, wobbly when a goal fails or the patrol stops early",
   "my": "Patrol အဖော် စက်ရုပ်- goal တစ်ခု ရောက်တိုင်း ပျော်ပြီး goal မအောင်မြင်ရင် ဒါမှမဟုတ် patrol စောစော ရပ်သွားရင် ယိမ်းယိုင်",
   "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
+ },
+ "l0/findit:head": {
+  "status": "pass-alt",
+  "en": "Find it on the robot",
+  "my": "စက်ရုပ်ပေါ်မှာ ရှာကြည့်ပါ",
+  "back": "Look on the robot."
+ },
+ "l0/findit:parts.lidar": {
+  "status": "pass-alt",
+  "en": "LiDAR",
+  "my": "LiDAR",
+  "back": "LiDAR"
+ },
+ "l0/findit:parts.chassis": {
+  "status": "pass-alt",
+  "en": "Chassis",
+  "my": "ကိုယ်ထည်",
+  "back": "Body (chassis)"
+ },
+ "l0/findit:parts.wheels": {
+  "status": "pass-alt",
+  "en": "Drive wheels",
+  "my": "မောင်းနှင်ဘီး",
+  "back": "Drive wheels (propulsion wheels)"
+ },
+ "l0/findit:q.distance": {
+  "status": "pass-alt",
+  "en": "Which part measures the distance to the wall?",
+  "my": "နံရံအထိ အကွာအဝေးကို ဘယ်အစိတ်အပိုင်းက တိုင်းသလဲ။",
+  "back": "Which part measures the distance to the wall?"
+ },
+ "l0/findit:q.carry": {
+  "status": "pass-alt",
+  "en": "Which part holds every other part in place?",
+  "my": "တခြား အစိတ်အပိုင်း အားလုံးကို နေရာမှာ ထိန်းထားတာ ဘယ်အစိတ်အပိုင်းလဲ။",
+  "back": "Which part is it that holds all the other parts in place?"
+ },
+ "l0/findit:q.drive": {
+  "status": "pass-alt",
+  "en": "Which part turns speed commands into motion?",
+  "my": "အမြန်နှုန်း command တွေကို လှုပ်ရှားမှုအဖြစ် ပြောင်းပေးတာ ဘယ်အစိတ်အပိုင်းလဲ။",
+  "back": "Which part is it that converts speed commands into movement?"
+ },
+ "l0/findit:why.distance": {
+  "status": "pass-alt",
+  "en": "Its driver publishes those readings on the topic {topic}, in the frame {frame}.",
+  "my": "သူ့ရဲ့ driver က အဲဒီ တိုင်းတန်ဖိုးတွေကို topic {topic} ပေါ်မှာ frame {frame} ထဲမှာ publish လုပ်ပါတယ်။",
+  "back": "Its driver publishes those measured values on topic {topic} with frame {frame}."
+ },
+ "l0/findit:why.carry": {
+  "status": "pass-alt",
+  "en": "Its frame is {frame}: every other part is placed relative to it.",
+  "my": "သူ့ရဲ့ frame က {frame} ပါ- တခြား အစိတ်အပိုင်း အားလုံးကို အဲဒီ frame ကို အခြေခံပြီး နေရာချထားပါတယ်။",
+  "back": "Its frame is {frame}: all the other parts are placed based on it."
+ },
+ "l0/findit:why.drive": {
+  "status": "pass-alt",
+  "en": "They follow the commands on the topic {topic}; the motion is measured in the frame {frame}.",
+  "my": "topic {topic} ပေါ်က command တွေကို လိုက်နာပါတယ်။ လှုပ်ရှားမှုကို frame {frame} ထဲမှာ တိုင်းပါတယ်။",
+  "back": "It follows the commands on topic {topic}. It measures movement with frame {frame}."
+ },
+ "l0/findit:list": {
+  "status": "pass-alt",
+  "en": "Parts",
+  "my": "အစိတ်အပိုင်းများ",
+  "back": "Parts (plural)"
+ },
+ "l0/findit:hint": {
+  "status": "pass-alt",
+  "en": "Hint",
+  "my": "အရိပ်အမြွက်",
+  "back": "Hint"
+ },
+ "l0/findit:hints.distance": {
+  "status": "pass-alt",
+  "en": "It sits on top and spins.",
+  "my": "အပေါ်မှာ တပ်ထားပြီး လည်နေပါတယ်။",
+  "back": "It is mounted on top and spins."
+ },
+ "l0/findit:hints.carry": {
+  "status": "pass-alt",
+  "en": "The plates everything is screwed to.",
+  "my": "အရာအားလုံးကို ဝက်အူနဲ့ တွယ်ထားတဲ့ ပြားတွေပါ။",
+  "back": "They are plates that have everything attached with screws."
+ },
+ "l0/findit:hints.drive": {
+  "status": "pass-alt",
+  "en": "Two of them, one on each side.",
+  "my": "နှစ်ခု ရှိပါတယ်၊ ဘေးတစ်ဖက်စီမှာ တစ်ခုစီ။",
+  "back": "There are two of them, one on each side."
+ },
+ "l0/findit:skip": {
+  "status": "pass-alt",
+  "en": "Skip",
+  "my": "ကျော်မယ်",
+  "back": "To skip"
+ },
+ "l0/findit:next": {
+  "status": "pass-alt",
+  "en": "Next question",
+  "my": "နောက်မေးခွန်း",
+  "back": "Next question"
+ },
+ "l0/findit:tryAgain": {
+  "status": "pass-alt",
+  "en": "Not this one. Try another part.",
+  "my": "ဒါ မဟုတ်ပါဘူး။ တခြား အစိတ်အပိုင်းကို ရွေးကြည့်ပါ။",
+  "back": "This is not it. Try choosing a different part."
+ },
+ "l0/findit:right": {
+  "status": "pass-alt",
+  "en": "Right.",
+  "my": "မှန်ပါတယ်။",
+  "back": "That is correct."
+ },
+ "l0/findit:score": {
+  "status": "pass-alt",
+  "en": "Points: {n} of {max} (only a first try without a hint counts)",
+  "my": "အမှတ်- {max} မှတ်အနက် {n} မှတ် (အရိပ်အမြွက် မသုံးဘဲ ပထမအကြိမ် ဖြေတာကိုသာ ရေတွက်ပါတယ်)",
+  "back": "Score: {n} points out of {max} points (only the first attempt answered without using a hint is counted)"
+ },
+ "l0/findit:later": {
+  "status": "pass-alt",
+  "en": "Later, in ROS 2:",
+  "my": "နောက်ပိုင်း ROS 2 မှာ-",
+  "back": "Later, in ROS 2:"
  }
 }
