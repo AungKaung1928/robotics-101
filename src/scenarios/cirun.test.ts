@@ -32,3 +32,14 @@ describe('5.2 list row: each finished step answers once', () => {
     expect(css).toMatch(/\.ci-live\.success b { animation: none; }/)
   })
 })
+
+describe('5.2 the prediction check answers with motion', () => {
+  it('predict verdict rises in when right, shakes when wrong; reduced motion: still', () => {
+    expect(readFileSync(new URL('../chapters/l5/CiChapter.tsx', import.meta.url), 'utf8')).toMatch(/className=\{`verdict ci-guess \$\{guess === firstRed/)
+    const css = readFileSync(new URL('./cirun.css', import.meta.url), 'utf8')
+    expect(css).toMatch(/\.ci-guess\.ok { animation: ci-rise /)
+    expect(css).toMatch(/\.ci-guess\.no { animation: ci-shake /)
+    expect(css).toMatch(/\.ci-guess\.ok { animation: none; }/)
+    expect(css).toMatch(/\.ci-guess\.no { animation: none; }/)
+  })
+})

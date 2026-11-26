@@ -70,7 +70,7 @@ export default function CiChapter({ t }: { t: Strings }) {
         <Mascot cheer={cheer} oops={oops} size={56} label={s.anim.mascot} />
         <p><button type="button" data-act="run" onClick={go}>{s.runBtn}</button></p>
         {done && <>
-          <p className={`verdict ${guess === firstRed ? 'ok' : 'no'}`} data-k="predict">{guess === firstRed ? '✓ ' + s.right : s.wrong}</p>
+          <p className={`verdict ci-guess ${guess === firstRed ? 'ok' : 'no'}`} data-k="predict">{guess === firstRed ? '✓ ' + s.right : s.wrong}</p>
           <p data-k="seconds">{s.verdictIn} {secondsToVerdict(push)} {s.sec}</p>
           <p data-k="real">{real ? <a href={`${REPO}/actions/runs/${real.id}`}>{s.real}: {real.sha}</a> : s.noReal}</p>
         </>}
