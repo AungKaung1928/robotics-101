@@ -27,4 +27,12 @@ describe('5.5 lifecycle chapter token', () => {
       expect(html).toContain(`data-tr="error">${LIFECYCLE_STRINGS[lang].anim.errBtn}</button>`)
     }
   })
+  it('late ticks: one lc-late line per late tick, from its due slot; draws once, none under reduced motion', async () => {
+    const html = renderToStaticMarkup(<LifecycleChapter t={STRINGS.en} />)
+    const n = (html.match(/class="lc-late"/g) ?? []).length
+    expect(n).toBeGreaterThan(0)
+    expect(html).toMatch(new RegExp(`${n} of 10 control ticks late`))
+    const css = (await import('node:fs')).readFileSync(new URL('./lifecycle.css', import.meta.url), 'utf8')
+    expect(css).toMatch(/prefers-reduced-motion: reduce\)\s*{\s*\.lc-late { animation: none; }/)
+  })
 })

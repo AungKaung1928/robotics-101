@@ -42,7 +42,7 @@ export default function CiChapter({ t }: { t: Strings }) {
   return (
     <>
       <div className="figure">
-        <svg className="ci-bar" viewBox={`0 0 ${STEPS.length * 70} 24`} role="img" aria-label={STEPS.map((st) => `${s.step[st]}: ${look(st) === 'wait' || look(st) === 'running' ? '·' : s.result[res[st]]}`).join(', ')}>
+        <svg className="ci-bar" viewBox={`0 0 ${STEPS.length * 70} 24`} style={{ overflow: 'visible' }} /* the end token sits on the viewBox edge (tokenX); its pop must not be cut */ role="img" aria-label={STEPS.map((st) => `${s.step[st]}: ${look(st) === 'wait' || look(st) === 'running' ? '·' : s.result[res[st]]}`).join(', ')}>
           {STEPS.map((st, i) => <g key={st}>
             <rect x={i * 70 + 2} y="2" width="64" height="20" rx="3" className={`ci-run ${look(st)}`} style={look(st) === 'skipped' ? { animationDelay: `${(i - firstSkip) * 0.08}s` } : undefined} />
             {look(st) === 'running' && <rect className="ci-fill" x={i * 70 + 2} y="2" width={64 * at[st].frac} height="20" rx="3" />}

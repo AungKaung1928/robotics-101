@@ -15,3 +15,6 @@
 .ff-more > div { overflow: hidden; min-height: 0; }
 @keyframes ff-grow { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .ff-more { animation: none; } }
+/* 5.6 case number in each tile: the row reads as cases 1-6 before any answer; light on an answered (filled) tile */
+.ff-num { font-size: 15px; font-weight: 600; fill: var(--ink-2); pointer-events: none; }
+.ff-num.on { fill: var(--paper); }

@@ -29,7 +29,10 @@ export default function FieldfailChapter({ t }: { t: Strings }) {
       <div className="figure">
         <svg className="side graph" viewBox="0 0 640 60" role="img" aria-label={`${s.score}: ${nRight}/${FAILS.length}`}>
           {FAILS.map((x, k) => (
-            <rect key={`${x.id}-${x.id in first}`} className={`${tileLook(first, x.id)}${x.id in first ? ' ff-pop' : ''}`} x={markerX(k)} y={10} width={TILE_W} height={40} rx={4} data-case={k} />
+            <g key={`${x.id}-${x.id in first}`} className={x.id in first ? 'ff-pop' : undefined}>
+              <rect className={tileLook(first, x.id)} x={markerX(k)} y={10} width={TILE_W} height={40} rx={4} data-case={k} />
+              <text className={`ff-num${x.id in first ? ' on' : ''}`} x={markerX(k) + TILE_W / 2} y={35} textAnchor="middle" aria-hidden="true">{k + 1}</text>
+            </g>
           ))}
           <rect key={laps} className="ff-marker" x={0} y={10} width={TILE_W} height={40} rx={4} style={{ transform: `translateX(${markerX(i)}px)` }} aria-hidden="true" />
         </svg>

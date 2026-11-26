@@ -8,3 +8,7 @@
 .lc-hop { animation: lc-hop 0.5s ease-out; transform-box: fill-box; transform-origin: 50% 100%; }
 @keyframes lc-hop { 0% { transform: scale(1.15, 0.85); } 15% { transform: translateY(-8px) scale(0.9, 1.1); } 45% { transform: translateY(-26px); } 80% { transform: translateY(0) scale(1.2, 0.8); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lc-hop { animation: none; } }
+/* 5.5 a late tick: a line from its due slot to where it really ran, drawn left to right once = how late it is */
+.lc-late { stroke: var(--ray); stroke-width: 2; stroke-dasharray: 1; animation: lc-late 0.5s ease-out both; }
+@keyframes lc-late { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .lc-late { animation: none; } }

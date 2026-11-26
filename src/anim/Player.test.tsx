@@ -33,6 +33,16 @@ describe('Player render', () => {
     expect(render(3)).toContain('aria-valuetext="4/4 d"')
     expect(renderToStaticMarkup(<Player t={1} setT={() => {}} end={3} events={[0, 1, 3]} speed={1} caption="c" s={STRINGS.en} />)).not.toContain('aria-valuetext')
   })
+  it('scrubber reaches max at the end even with a float end (qos END 9.700000000000001): max is a whole number of steps', () => {
+    motion(false)
+    const html = renderToStaticMarkup(<Player t={9.7 + 1e-15} setT={() => {}} end={9.7 + 1e-15} events={[0, 9.7 + 1e-15]} speed={1} caption="c" s={STRINGS.en} />)
+    const a = (k: string) => html.match(new RegExp(`class="scrub[^>]* ${k}="([^"]+)"`))![1]
+    // browsers snap range values in decimal on the attribute strings: max must be an exact decimal multiple of step
+    const dec = (x: string, n: number) => BigInt((x.split('.')[0] ?? '0') + (x.split('.')[1] ?? '').padEnd(n, '0'))
+    const n = Math.max(...[a('max'), a('step')].map((x) => (x.split('.')[1] ?? '').length))
+    expect(dec(a('max'), n) % dec(a('step'), n)).toBe(0n)
+    expect(a('value')).toBe(a('max'))
+  })
   it('speed button only with speedLabel and motion allowed; its name says word + rate', () => {
     const sp = () => renderToStaticMarkup(<Player t={0} setT={() => {}} end={3} events={[0, 3]} speed={1} caption="c" speedLabel="Speed" s={STRINGS.en} />)
     motion(false)

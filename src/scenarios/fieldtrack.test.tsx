@@ -22,6 +22,7 @@ describe('5.6 field-failure track', () => {
       const html = renderToStaticMarkup(<FieldfailChapter t={t} />)
       expect(html).toContain('translateX(10px)')
       expect(html).not.toContain('ff-pop')
+      expect([...html.matchAll(/class="ff-num"[^>]*>(\d)</g)].map((m) => m[1]).join('')).toBe('123456')
       expect(html).toMatch(/aria-label="(Debug buddy|診断の相棒)/)
     }
   })
