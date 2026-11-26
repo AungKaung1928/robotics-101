@@ -45,11 +45,11 @@
   ],
   [
    "container",
-   "ဘယ်စက်ပေါ်မှာမဆို အတူတူ run တဲ့ ဖိုင်နဲ့ ပရိုဂရမ် အစုံ (Ubuntu + ROS)၊ host ရဲ့ kernel ကို မျှသုံးတယ်"
+   "ဘယ်စက်ပေါ်မှာမဆို အတူတူ run တဲ့ ဖိုင်နဲ့ ပရိုဂရမ် အစုံ (Ubuntu + ROS)၊ host ရဲ့ kernel (operating system ရဲ့ အဓိက အစိတ်အပိုင်း) ကို မျှသုံးတယ်"
   ],
   [
    "ros:humble",
-   "Ubuntu 22.04 ပေါ်က ROS 2 Humble ပါတဲ့ တရားဝင် Docker image"
+   "Ubuntu 22.04 ပေါ်က ROS 2 Humble ပါတဲ့ တရားဝင် Docker image (အသင့်လုပ်ထားတဲ့ container ပုံစံခွက်)"
   ],
   [
    "rosdep",
