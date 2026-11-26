@@ -20,8 +20,9 @@
  "core:bringup.lines.0": {
   "status": "pass",
   "en": "One launch file starts everything. Most stages wait on fixed timers chosen so their inputs should exist first. Only patrol checks: it waits up to 5 s for Nav2’s action server (the node that accepts navigation goals) and retries.",
-  "my": "launch file တစ်ခုတည်းနဲ့ အားလုံးကို စတင်ပါတယ်။ အဆင့်အများစုက input တွေ အရင်ရှိနေအောင် သတ်မှတ်ထားတဲ့ timer တွေနဲ့ စောင့်ပါတယ်။ patrol node တစ်ခုတည်းကပဲ စစ်ပါတယ်- Nav2 ရဲ့ action server (navigation goal တွေကို လက်ခံတဲ့ node) ကို 5 s အထိ စောင့်ပြီး ပြန်ကြိုးစားပါတယ်။",
-  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
+  "my": "launch file တစ်ခုတည်းနဲ့ အားလုံးကို စတင်ပါတယ်။ အဆင့်အများစုက input တွေ အရင်ရှိနေအောင် သတ်မှတ်ထားတဲ့ timer တွေနဲ့ စောင့်ပါတယ်။ patrol node တစ်ခုတည်းကပဲ စစ်ပါတယ်- Nav2 ရဲ့ action server (navigation ပန်းတိုင် တွေကို လက်ခံတဲ့ node) ကို 5 s အထိ စောင့်ပြီး ပြန်ကြိုးစားပါတယ်။",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)",
+  "back": "Everything is started with a single launch file. Most steps wait using timers that are set so that the inputs exist first. Only the patrol node checks: it waits up to 5 s for Nav2's action server (the node that accepts navigation goals) and retries."
  },
  "core:bringup.lines.1": {
   "status": "pass-alt",
@@ -102,7 +103,7 @@
  "core:chapters.goal": {
   "status": "pass",
   "en": "Reaching a goal",
-  "my": "goal ဆီ ရောက်ရှိခြင်း",
+  "my": "ပန်းတိုင်ဆီ ရောက်ရှိခြင်း",
   "back": "Reaching the goal"
  },
  "core:chapters.grid": {
@@ -340,8 +341,8 @@
  "core:goal.lines.3": {
   "status": "pass",
   "en": "Measured in the source repo: 12 patrol goals reached in two 50 s windows, 0 aborts.",
-  "my": "source repo မှာ တိုင်းတာချက်အရ- 50 s ကြာတဲ့ window 2 ခုအတွင်းမှာ patrol goal 12 ခုကို ရောက်ခဲ့ပြီး abort ဖြစ်တာ 0 ခု ရှိပါတယ်။",
-  "back": "According to measurements in the source repo: 12 patrol goals were reached within 2 windows lasting 50 s each, with 0 aborts."
+  "my": "source repo မှာ တိုင်းတာချက်အရ- 50 s ကြာတဲ့ window 2 ခုအတွင်းမှာ patrol ပန်းတိုင် 12 ခုကို ရောက်ခဲ့ပြီး abort ဖြစ်တာ 0 ခု ရှိပါတယ်။",
+  "back": "Measured in the source repo: within 2 windows of 50 s each, 12 patrol goals were reached and there were 0 aborts."
  },
  "core:goal.measured": {
   "status": "pass",
@@ -7605,8 +7606,8 @@
  "l4/patrol:learn": {
   "status": "pass-alt",
   "en": "You will learn: a patrol is a small program on top of Nav2 (ROS 2's ready-made driving stack: give it a target pose, it plans a path and drives there). The patrol is the think step of sense / think / act, one level up: it sends one goal at a time, waits for the result, and decides what to do next.",
-  "my": "သင်ယူရမှာက- patrol ဆိုတာ Nav2 (ROS 2 ရဲ့ အသင့်သုံး မောင်းနှင်စနစ်- target pose တစ်ခု ပေးရင် လမ်းကြောင်း စီစဉ်ပြီး အဲဒီနေရာကို မောင်းသွားပါတယ်) အပေါ်မှာ run တဲ့ ပရိုဂရမ် အသေးလေး တစ်ခုပါ။ patrol က sense / think / act ထဲက think အဆင့်ပါ၊ တစ်ဆင့် အမြင့်မှာပါ- တစ်ကြိမ်မှာ goal တစ်ခုပဲ ပို့ပြီး ရလဒ်ကို စောင့်ပြီး နောက်ဘာလုပ်မလဲ ဆုံးဖြတ်ပါတယ်။",
-  "back": "re-translated round 6 (blind check of r6 strings: logs/my-r6-blind.txt in nightshift)"
+  "my": "သင်ယူရမှာက- patrol ဆိုတာ Nav2 (ROS 2 ရဲ့ အသင့်သုံး မောင်းနှင်စနစ်- target pose တစ်ခု ပေးရင် လမ်းကြောင်း စီစဉ်ပြီး အဲဒီနေရာကို မောင်းသွားပါတယ်) အပေါ်မှာ run တဲ့ ပရိုဂရမ် အသေးလေး တစ်ခုပါ။ patrol က sense / think / act ထဲက think အဆင့်ပါ၊ တစ်ဆင့် အမြင့်မှာပါ- တစ်ကြိမ်မှာ ပန်းတိုင် တစ်ခုပဲ ပို့ပြီး ရလဒ်ကို စောင့်ပြီး နောက်ဘာလုပ်မလဲ ဆုံးဖြတ်ပါတယ်။",
+  "back": "What to learn: patrol is a small program that runs on top of Nav2 (ROS 2's ready-to-use driving system: given a target pose, it plans a path and drives to that place). Patrol is the think stage of sense / think / act, one level higher: it sends only one goal at a time, waits for the result, and decides what to do next."
  },
  "l4/patrol:everyday": {
   "status": "pass-alt",
@@ -7623,8 +7624,8 @@
  "l4/patrol:lines.1": {
   "status": "pass-alt",
   "en": "Goal reached: wait 2.0 s, send the next one. Goal failed: try the same point again, at most 3 more times, then skip it.",
-  "my": "Goal ရောက်ရင်- 2.0 s စောင့်ပြီး နောက်တစ်ခု ပို့ပါတယ်။ Goal မအောင်မြင်ရင်- အဲဒီ နေရာကိုပဲ အများဆုံး 3 ကြိမ် ထပ်ကြိုးစားပြီး ပြီးရင် ကျော်သွားပါတယ်။",
-  "back": "When the goal is reached: wait 2.0 s and send the next one. When the goal fails: try that same place again at most 3 times, and after that skip it."
+  "my": "ပန်းတိုင် ရောက်ရင်- 2.0 s စောင့်ပြီး နောက်တစ်ခု ပို့ပါတယ်။ ပန်းတိုင် မအောင်မြင်ရင်- အဲဒီ နေရာကိုပဲ အများဆုံး 3 ကြိမ် ထပ်ကြိုးစားပြီး ပြီးရင် ကျော်သွားပါတယ်။",
+  "back": "When a goal is reached: wait 2.0 s and send the next one. When a goal is not successful: retry that same place at most 3 times, and after that skip it."
  },
  "l4/patrol:lines.2": {
   "status": "pass-alt",
@@ -7677,7 +7678,7 @@
  "l4/patrol:sent": {
   "status": "pass-alt",
   "en": "goals sent",
-  "my": "ပို့ခဲ့တဲ့ goal",
+  "my": "ပို့ခဲ့တဲ့ ပန်းတိုင်",
   "back": "Goals sent"
  },
  "l4/patrol:reached": {
@@ -7725,8 +7726,8 @@
  "l4/patrol:challenge": {
   "status": "pass-alt",
   "en": "Challenge: point_3 is blocked, retry and loop on. How many goals are sent from the first try at point_3 until the robot reaches point_5? (The file has no point_4, so point_5 comes next. Count the goal that reaches point_5.)",
-  "my": "စိန်ခေါ်မှု- point_3 ကို ပိတ်ဆို့ထားပြီး retry နဲ့ loop ဖွင့်ထားပါတယ်။ point_3 ကို ပထမဆုံး ကြိုးစားတဲ့ အချိန်ကနေ စက်ရုပ် point_5 ရောက်တဲ့အထိ goal ဘယ်နှစ်ခု ပို့လဲ။ (ဖိုင်ထဲမှာ point_4 မရှိလို့ နောက်တစ်ခုက point_5 ပါ။ point_5 ကို ရောက်တဲ့ goal ကိုပါ ရေတွက်ပါ။)",
-  "back": "re-translated round 6 (blind check of r6 strings: logs/my-r6-blind.txt in nightshift)"
+  "my": "စိန်ခေါ်မှု- point_3 ကို ပိတ်ဆို့ထားပြီး retry နဲ့ loop ဖွင့်ထားပါတယ်။ point_3 ကို ပထမဆုံး ကြိုးစားတဲ့ အချိန်ကနေ စက်ရုပ် point_5 ရောက်တဲ့အထိ ပန်းတိုင် ဘယ်နှစ်ခု ပို့လဲ။ (ဖိုင်ထဲမှာ point_4 မရှိလို့ နောက်တစ်ခုက point_5 ပါ။ point_5 ကို ရောက်တဲ့ ပန်းတိုင်ကိုပါ ရေတွက်ပါ။)",
+  "back": "Challenge: point_3 is blocked and the retry loop is on. From the time of the first attempt at point_3 until the robot reaches point_5, how many goals are sent? (There is no point_4 in the file, so the next one is point_5. Also count the goal that reaches point_5.)"
  },
  "l4/patrol:solved": {
   "status": "pass-alt",
@@ -7785,8 +7786,8 @@
  "l4/patrol:glossary.2.1": {
   "status": "pass-alt",
   "en": "Nav2 tried and gave up on the goal",
-  "my": "Nav2 က goal ကို ကြိုးစားပြီး လက်လျှော့လိုက်တာ",
-  "back": "Nav2 tried the goal and gave up"
+  "my": "Nav2 က ပန်းတိုင်ကို ကြိုးစားပြီး လက်လျှော့လိုက်တာ",
+  "back": "Nav2 tried for the goal and then gave up"
  },
  "l4/patrol:glossary.3.0": {
   "status": "pass-alt",
@@ -7797,14 +7798,14 @@
  "l4/patrol:glossary.3.1": {
   "status": "pass-alt",
   "en": "send the same goal again after a failure",
-  "my": "မအောင်မြင်ပြီးနောက် goal အတူတူကို ထပ်ပို့တာ",
-  "back": "Sending the same goal again after failure"
+  "my": "မအောင်မြင်ပြီးနောက် ပန်းတိုင် အတူတူကို ထပ်ပို့တာ",
+  "back": "Sending the same goal again after a failure"
  },
  "l4/patrol:ev.send": {
   "status": "pass-alt",
   "en": "goal ->",
-  "my": "goal ->",
-  "back": "goal ->"
+  "my": "ပန်းတိုင် ->",
+  "back": "Goal ->"
  },
  "l4/patrol:ev.reached": {
   "status": "pass-alt",
@@ -8677,8 +8678,9 @@
  "l4/patrol:glossary.4.1": {
   "status": "pass",
   "en": "a position (x, y) plus a heading; a Nav2 goal is a pose",
-  "my": "နေရာ (x, y) နဲ့ မျက်နှာမူရာ ဦးတည်ချက်၊ Nav2 goal တစ်ခုဟာ pose တစ်ခုပါ",
-  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
+  "my": "နေရာ (x, y) နဲ့ မျက်နှာမူရာ ဦးတည်ချက်၊ Nav2 ပန်းတိုင် တစ်ခုဟာ pose တစ်ခုပါ",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)",
+  "back": "A position (x, y) and the direction it faces; a Nav2 goal is a pose"
  },
  "l4/patrol:glossary.5.0": {
   "status": "pass",
@@ -8743,8 +8745,9 @@
  "l4/patrol:anim.mascot": {
   "status": "pass",
   "en": "Patrol buddy robot: happy at each goal reached, wobbly when a goal fails or the patrol stops early",
-  "my": "Patrol အဖော် စက်ရုပ်- goal တစ်ခု ရောက်တိုင်း ပျော်ပြီး goal မအောင်မြင်ရင် ဒါမှမဟုတ် patrol စောစော ရပ်သွားရင် ယိမ်းယိုင်",
-  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
+  "my": "Patrol အဖော် စက်ရုပ်- ပန်းတိုင် တစ်ခု ရောက်တိုင်း ပျော်ပြီး ပန်းတိုင် မအောင်မြင်ရင် ဒါမှမဟုတ် patrol စောစော ရပ်သွားရင် ယိမ်းယိုင်",
+  "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)",
+  "back": "Patrol companion robot: happy every time a goal is reached, and it sways unsteadily if a goal is not successful or if patrol stops early"
  },
  "l0/findit:head": {
   "status": "pass-alt",
