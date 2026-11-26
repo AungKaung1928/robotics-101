@@ -57,7 +57,7 @@ export default function FieldfailChapter({ t }: { t: Strings }) {
             <p key={p}><button type="button" data-pick={p} aria-pressed={pick === p} onClick={() => choose(p)}>{s.fails[p].cause}</button></p>
           ))}
         </div>
-        {pick && <p className={`verdict ${solved ? 'ok' : 'no'}`} data-k="verdict">{solved ? '✓ ' + s.right : s.wrong}</p>}
+        {pick && <p key={cheer + oops} className={`verdict ff-verdict ${solved ? 'ok' : 'no'}`} data-k="verdict">{solved ? '✓ ' + s.right : s.wrong}</p>}
         <p><button type="button" data-k="next" onClick={() => { if (i === FAILS.length - 1) setLaps((n) => n + 1); setI((i + 1) % FAILS.length); setPick(null) }}>{s.next} →</button>{' '}<button type="button" data-k="reset" disabled={Object.keys(first).length === 0} onClick={() => { setI(0); setPick(null); setFirst({}) }}>{s.reset}</button></p>
         <dl className="readout">
           <div><dt>{s.score}</dt><dd data-k="score">{nRight}/{FAILS.length}</dd></div>
