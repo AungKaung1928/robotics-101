@@ -36,4 +36,8 @@ describe('README numbers match the code', () => {
   it('measured scan rate', () => {
     expect(README).toContain(`measured /scan ${MEASURED.scanHz.join('–')} Hz against ${LIDAR.hz} Hz configured`)
   })
+  it('3D view line uses the model scan height', async () => {
+    const { SCAN_HEIGHT } = await import('./chapters/l0/findit3d')
+    expect(README).toContain(`scan plane ${SCAN_HEIGHT.toFixed(3)} m above the floor`)
+  })
 })

@@ -4,6 +4,8 @@
 
 A free course for people with no robotics experience: from "what does a robot do" to the work of a robotics software engineer, in small steps. Every chapter is one idea with one figure you can drive; most add a "break it" button that causes the real failure and a hands-on challenge. One simulated TurtleBot3 runs through the whole course; its values come from a real ROS 2 setup ([TF-Transform-Explorer](https://github.com/AungKaung1928/TF-Transform-Explorer)). English, Japanese and Burmese.
 
+Chapter 0.1 has an optional 3D view of the robot ("See it in 3D", loaded only when pressed). The side view shows the laser's scan plane 0.182 m above the floor, from the TurtleBot3 Burger xacro. The flat drawing is the default and comes back by itself when the device has no WebGL.
+
 | Level | Chapters |
 |---|---|
 | 0 Start here | what a robot is, moving, sensing, thinking, acting, sense-think-act, what a simulator is, which simulator, the software around a robot, the tools, which ROS version, how much you need |

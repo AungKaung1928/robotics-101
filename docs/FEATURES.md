@@ -20,6 +20,7 @@
 | `#/grid/7` | 7 scans added (one per waypoint): known share above the 1-scan page |
 | `#/costmap` | h1, cost chart, readouts: cost at the probe, cost at the inflation edge |
 | `#/0/meet` | chapter 0.1 and the find-it parts list |
+| `#/0/meet` 3D view | "See it in 3D" button under the find-it figure loads a three.js view in its own chunk; drag to orbit, tap a part or use the parts list. No WebGL or a lost context brings back the flat drawing with progress kept. verify.mjs checks the button; the 3D checks themselves run in headless Chrome with software GL |
 | `#/0/move` `#/0/sense` `#/0/act` `#/0/simwhat` `#/0/simpick` | chapter numbers 0.2, 0.3, 0.5, 0.7, 0.8 |
 | other Level 0-5 and EP routes | the per-route checks in `scripts/verify.mjs` (the full list lives there: 58 routes, each in EN and JA) |
 
