@@ -8837,7 +8837,7 @@
   "status": "pass-alt",
   "en": "Two of them, one on each side.",
   "my": "2 ခု ရှိပါတယ်၊ ဘေးတစ်ဖက်စီမှာ တစ်ခုစီ။",
-  "back": "There are two of them, one on each side."
+  "back": "There are 2, one on each side."
  },
  "l0/findit:skip": {
   "status": "pass-alt",
@@ -8890,19 +8890,19 @@
  "l0/findit:view2d": {
   "status": "pass-alt",
   "en": "Back to the flat drawing",
-  "my": "ပြားချပ်ပုံကို ပြန်သွားမယ်",
-  "back": "I will go back to the flat view"
+  "my": "ရိုးရိုးပုံကို ပြန်ကြည့်မယ်",
+  "back": "View the normal image again"
  },
  "l0/findit:no3d": {
   "status": "pass-alt",
   "en": "3D does not work on this device; the flat drawing works the same.",
-  "my": "ဒီစက်ပစ္စည်းပေါ်မှာ 3D အလုပ်မလုပ်ပါဘူး။ ပြားချပ်ပုံနဲ့လည်း အတူတူပဲ ဆက်လုပ်လို့ရပါတယ်။",
-  "back": "3D does not work on this device. You can continue just the same with the flat view too."
+  "my": "ဒီဖုန်း/ကွန်ပျူတာမှာ 3D အလုပ်မလုပ်ပါဘူး။ ရိုးရိုးပုံနဲ့လည်း အတူတူပဲ ဆက်လုပ်လို့ရပါတယ်။",
+  "back": "3D does not work on this phone/computer. You can continue working just the same with the normal image."
  },
  "l0/findit:scanPlane": {
   "status": "pass-alt",
   "en": "The laser sweeps a flat plane {h} m above the floor; that is why its frame base_scan sits above base_link.",
-  "my": "လေဆာက ကြမ်းပြင်အထက် {h} m မှာရှိတဲ့ ပြန့်ပြူးတဲ့ မျက်နှာပြင်တစ်ခုပေါ်မှာ လည်ပြီး ဖြတ်တိုင်းပါတယ်- ဒါကြောင့် သူ့ frame base_scan က base_link ထက် အပေါ်မှာ ရှိတာပါ။",
-  "back": "The laser rotates and cross-measures on a flat surface located {h} m above the floor - that is why its frame base_scan is above base_link."
+  "my": "လေဆာက ကြမ်းပြင်အထက် {h} m အမြင့်မှာ ရေပြင်ညီအတိုင်း လှည့်ပြီး တိုင်းပါတယ်- ဒါကြောင့် သူ့ frame base_scan က base_link ထက် မြင့်နေတာပါ။",
+  "back": "The laser rotates and measures horizontally at a height of {h} m above the floor - that is why its frame base_scan is higher than base_link."
  }
 }
