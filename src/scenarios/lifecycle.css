@@ -20,5 +20,6 @@
 .lc-rej { animation: lc-rej-shake 0.36s ease-in-out; }
 @keyframes lc-rej-shake { 25% { transform: translateX(-4px); } 60% { transform: translateX(3px); } }
 @media (prefers-reduced-motion: reduce) { .lc-rej { animation: none; } }
-/* phone floor, same as qoslate.css (legends only: state names are bounded by their 140-unit boxes) */
+/* phone floor, same as qoslate.css; state names get the 2 x 2 layout (lctoken NARROW_POS, 290-unit boxes) and 24 units */
 @media (max-width: 480px) { .lc-fig text.legend { font-size: 23px; } }
+svg.lc-narrow .nd text { font-size: 24px; }

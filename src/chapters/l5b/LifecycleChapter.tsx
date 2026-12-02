@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Mascot from '../../anim/Mascot'
 import { exReaction, lcReaction } from '../../scenarios/lcmood'
-import { EP, errEdge, tokenAt } from '../../scenarios/lctoken'
+import { NARROW_H, boxAt, edgeLines, errEdge, tokenAt } from '../../scenarios/lctoken'
 import '../../scenarios/lifecycle.css'
 import { stringsFor, type Strings } from '../../i18n'
 import { HORIZON, SLOW_AT, SLOW_MS, TRANSITIONS, late, onError, processes, raiseError, starts, step, ticks, worstDelay, type Exec, type State } from './lifecycle'
@@ -11,7 +11,8 @@ import '../l2/l2.css'
 import Gloss from '../l1/Gloss'
 
 const W = 640, H = 120, X0 = 20, PX = (W - 2 * X0) / (HORIZON + 100)
-const STATES: State[] = ['unconfigured', 'inactive', 'active', 'finalized']
+const STATES: State[] = ['unconfigured', 'inactive', 'active', 'finalized', 'errorprocessing']
+const PHONE = '(max-width: 480px)'
 const DESIGN = 'https://design.ros2.org/articles/node_lifecycle.html'
 const EXEC = 'https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Executors.html'
 const GROUPS = 'https://docs.ros.org/en/jazzy/How-To-Guides/Using-callback-groups.html'
@@ -26,6 +27,13 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
   const [cheer, setCheer] = useState(0), [oops, setOops] = useState(0)
   const [wob, setWob] = useState(0) // rejected transitions so far: a new key replays the wobble
   const [hops, setHops] = useState(0) // accepted transitions so far: a new key replays the hop
+  const [narrow, setNarrow] = useState(() => typeof matchMedia === 'function' && matchMedia(PHONE).matches) // phone: boxes 2 x 2
+  useEffect(() => {
+    if (typeof matchMedia !== 'function') return
+    const m = matchMedia(PHONE), on = () => setNarrow(m.matches)
+    m.addEventListener('change', on)
+    return () => m.removeEventListener('change', on)
+  }, [])
   const [from, setFrom] = useState<State | null>(null) // state before the last accepted transition: which error edge it took
   const apply = (n: State | null, label: string) => {
     const r = lcReaction(st, n)
@@ -35,7 +43,7 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
   }
   const go = (tr: (typeof TRANSITIONS)[number]) => apply(step(st, tr), tr)
   const ss = starts(ex), nLate = late(ex), ok = nLate === 0
-  const edge = errEdge(from, st)
+  const edge = errEdge(from, st), lines = edgeLines(narrow)
   const setEx = (k: Exec) => {
     const r = exReaction(nLate, late(k))
     if (r === 'cheer') setCheer((c) => c + 1); else if (r === 'oops') setOops((c) => c + 1)
@@ -44,21 +52,18 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
   return (
     <>
       <div className="figure">
-        <svg className="side graph" viewBox={`0 0 ${W} 170`} role="img" aria-label={s.stateH}>
-          <line key={edge === 'in' ? `in-${hops}` : 'in'} className={edge === 'in' ? 'lc-edge' : 'floor'} pathLength={edge === 'in' ? 1 : undefined} x1={X0 + 2 * 155 + 70} y1={64} x2={EP.x + EP.w - 40} y2={EP.y} />
-          <line key={edge === 'reset' ? `reset-${hops}` : 'reset'} className={edge === 'reset' ? 'lc-edge' : 'floor'} pathLength={edge === 'reset' ? 1 : undefined} x1={EP.x + 10} y1={EP.y} x2={X0 + 70} y2={64} />
-          <line key={edge === 'final' ? `final-${hops}` : 'final'} className={edge === 'final' ? 'lc-edge' : 'floor'} pathLength={edge === 'final' ? 1 : undefined} x1={EP.x + EP.w} y1={EP.y + 22} x2={X0 + 3 * 155 + 70} y2={64} />
-          <g key={st === 'errorprocessing' ? wob : 'ep'} className={`nd still ${st === 'errorprocessing' ? 'ok' : 'off'}${st === 'errorprocessing' && wob ? ' lc-wobble' : ''}`} data-state="errorprocessing">
-            <rect x={EP.x} y={EP.y} width={EP.w} height={44} strokeDasharray="6 4" />
-            <text x={EP.x + EP.w / 2} y={EP.y + 28} textAnchor="middle">{s.states.errorprocessing}</text>
-          </g>
-          {STATES.map((name, i) => (
-            <g key={name === st ? `${name}-${wob}` : name} className={`nd still ${name === st ? 'ok' : 'off'}${name === st && wob ? ' lc-wobble' : ''}`} data-state={name}>
-              <rect x={X0 + i * 155} y={20} width={140} height={44} />
-              <text x={X0 + i * 155 + 70} y={48} textAnchor="middle">{s.states[name]}</text>
-            </g>
-          ))}
-          <g className="lc-token" data-at={st} aria-hidden="true" style={{ transform: `translate(${tokenAt(st).x}px, ${tokenAt(st).y}px)` }}><circle key={hops} className={hops ? 'lc-hop' : undefined} r={8} /></g>
+        <svg className={`side graph${narrow ? ' lc-narrow' : ''}`} viewBox={`0 0 ${W} ${narrow ? NARROW_H : 170}`} role="img" aria-label={s.stateH}>
+          {(['in', 'reset', 'final'] as const).map((k) => <line key={edge === k ? `${k}-${hops}` : k} className={edge === k ? 'lc-edge' : 'floor'} pathLength={edge === k ? 1 : undefined} {...lines[k]} />)}
+          {STATES.map((name) => {
+            const b = boxAt(name, narrow), on = name === st, ep = name === 'errorprocessing'
+            return (
+              <g key={on ? `${name}-${wob}` : name} className={`nd still ${on ? 'ok' : 'off'}${on && wob ? ' lc-wobble' : ''}`} data-state={name}>
+                <rect x={b.x} y={b.y} width={b.w} height={44} strokeDasharray={ep ? '6 4' : undefined} />
+                <text x={b.x + b.w / 2} y={b.y + 28} textAnchor="middle">{s.states[name]}</text>
+              </g>
+            )
+          })}
+          <g className="lc-token" data-at={st} aria-hidden="true" style={{ transform: `translate(${tokenAt(st, narrow).x}px, ${tokenAt(st, narrow).y}px)` }}><circle key={hops} className={hops ? 'lc-hop' : undefined} r={8} /></g>
         </svg>
         <svg className="side graph lc-fig" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={s.execH}>
           <rect className="qfull" x={X0 + SLOW_AT * PX} y={70} width={SLOW_MS * PX} height={24} rx={3} />
