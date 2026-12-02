@@ -32,7 +32,7 @@ const ROUTES = [
   { hash: '#/detect', readouts: ['found', 'truth'] },
   { hash: '#/grid', readouts: ['cells', 'scans', 'known'], equals: { scans: '1', kept: '1.9 s', between: '8.7–9.2', republish: '5 s' }, has: ' %"' }, // canvas label carries the result
   { hash: '#/0/loop', has: ['class="num">0.6<', 'class="loop-actor"'], equals: { blind: '5.2 cm' } },
-  { hash: '#/0/meet', has: ['class="num">0.1<', 'class="findit-list"'] },
+  { hash: '#/0/meet', has: ['class="num">0.1<', 'class="findit-list"', 'data-k="findit-3d-toggle"'] },
   { hash: '#/0/move', has: 'class="num">0.2<' },
   { hash: '#/0/sense', has: 'class="num">0.3<' },
   { hash: '#/0/act', has: 'class="num">0.5<' },
