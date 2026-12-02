@@ -31,7 +31,7 @@ describe('5.5 error edge lights the path the node just took', () => {
   })
 })
 
-describe('phone layout (2 x 2)', () => {
+describe('phone layout (ring)', () => {
   const S = ['unconfigured', 'inactive', 'active', 'finalized', 'errorprocessing'] as const
   it('keeps 5 distinct token spots, every box inside the 640 x viewH figure, none overlapping', () => {
     expect(new Set(S.map((s) => JSON.stringify(tokenAt(s, true)))).size).toBe(5)
@@ -46,7 +46,7 @@ describe('phone layout (2 x 2)', () => {
       final: { x1: EP.x + EP.w, y1: EP.y + 22, x2: 20 + 3 * 155 + 70, y2: 64 },
     })
   })
-  it('narrow edges run only in the gaps between rows (no box crossed)', () => {
+  it('narrow edges start and end only in the gaps between rows', () => {
     for (const l of Object.values(edgeLines(true))) for (const y of [l.y1, l.y2]) expect([64, 102, 146, 184]).toContain(y)
   })
   it('wide layout unchanged by default', () => {

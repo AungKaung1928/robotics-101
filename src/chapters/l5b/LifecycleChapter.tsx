@@ -27,7 +27,7 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
   const [cheer, setCheer] = useState(0), [oops, setOops] = useState(0)
   const [wob, setWob] = useState(0) // rejected transitions so far: a new key replays the wobble
   const [hops, setHops] = useState(0) // accepted transitions so far: a new key replays the hop
-  const [narrow, setNarrow] = useState(() => typeof matchMedia === 'function' && matchMedia(PHONE).matches) // phone: boxes 2 x 2
+  const [narrow, setNarrow] = useState(() => typeof matchMedia === 'function' && matchMedia(PHONE).matches) // phone: boxes in a ring (lctoken NARROW_POS)
   useEffect(() => {
     if (typeof matchMedia !== 'function') return
     const m = matchMedia(PHONE), on = () => setNarrow(m.matches)
