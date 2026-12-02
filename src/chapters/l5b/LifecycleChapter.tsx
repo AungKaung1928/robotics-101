@@ -60,7 +60,7 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
           ))}
           <g className="lc-token" data-at={st} aria-hidden="true" style={{ transform: `translate(${tokenAt(st).x}px, ${tokenAt(st).y}px)` }}><circle key={hops} className={hops ? 'lc-hop' : undefined} r={8} /></g>
         </svg>
-        <svg className="side graph" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={s.execH}>
+        <svg className="side graph lc-fig" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={s.execH}>
           <rect className="qfull" x={X0 + SLOW_AT * PX} y={70} width={SLOW_MS * PX} height={24} rx={3} />
           <text className="legend" x={X0 + SLOW_AT * PX} y={112}>map save</text>
           {ticks().map((due, k) => (

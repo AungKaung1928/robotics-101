@@ -50,7 +50,7 @@ export default function QosChapter({ t }: { t: Strings }) {
   return (
     <>
       <div className="figure">
-        <svg className="side graph" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={s.title}>
+        <svg className="side graph qos-fig" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={s.title}>
           <text className="legend" x={X0 - 10} y={22}>pub</text>
           <text className="legend" x={X0 - 10} y={H - 12}>sub</text>
           {fs.map((f, k) => {
@@ -72,7 +72,7 @@ export default function QosChapter({ t }: { t: Strings }) {
           })}
         </svg>
         {/* the late joiner: after the last scan RViz starts and gets the kept maps (model lateJoinerGets), shown once the run is over; older kept maps are dimmed: only the newest one is the map to use */}
-        <svg className="side graph" viewBox={`0 0 ${W} 44`} aria-hidden="true" data-k="late-row" data-got={now >= END ? lateNow : -1}>
+        <svg className="side graph qos-fig" viewBox={`0 0 ${W} 44`} aria-hidden="true" data-k="late-row" data-got={now >= END ? lateNow : -1}>
           <text className="legend" x={X0 - 10} y={28}>RViz</text>
           {[...Array(MAPS).keys()].map((i) => {
             const x = X0 + 60 + i * 36, kept = now >= END && i >= MAPS - lateNow // keep last N = the newest N maps
