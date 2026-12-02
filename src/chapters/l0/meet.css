@@ -20,3 +20,5 @@
 .findit-part.is-right { fill: color-mix(in srgb, var(--ok, #2e7d32) 30%, transparent); }
 .findit-part.is-wrong { fill: color-mix(in srgb, var(--no, #c62828) 25%, transparent); }
 .findit-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+.findit-3d { max-width: 320px; cursor: grab; }
+.findit-3d canvas { display: block; width: 100%; height: auto; }
