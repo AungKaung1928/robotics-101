@@ -15,7 +15,7 @@ describe('findit3d model', () => {
     const c = SHAPES.chassis[0]
     const l = SHAPES.lidar[0]
     if (c.kind !== 'box' || l.kind !== 'cylinder') throw new Error('shape kinds')
-    expect(l.at[2] - l.length / 2).toBeGreaterThan(c.at[2] + c.size[2] / 2 - 0.01)
+    expect(l.at[2] - l.length / 2).toBeGreaterThan(c.at[2] + c.size[2] / 2) // 8 mm gap in the xacro
   })
   it('chooseView falls back to svg', () => {
     expect(chooseView(() => null)).toBe('svg')
