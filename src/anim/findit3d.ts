@@ -1,5 +1,5 @@
 // Find-it motion for the 3D view: plain numbers per elapsed ms, no three.js here.
-// Durations match the SVG view (findit-motion.css: pop 420 ms, wobble 360 ms) so both views feel the same.
+// Durations match the SVG view (findit-motion.css: pop 420 ms, wobble 360 ms); curve shapes are this file's own.
 
 export const PULSE_MS = 420
 export const PULSE_PEAK = 1.12
@@ -14,9 +14,9 @@ export function pulseScale(t: number, reduced = false): number {
   if (reduced) return 1
   const u = clamp01(t / PULSE_MS)
   if (u <= 0.4) return 1 + (PULSE_PEAK - 1) * Math.sin((u / 0.4) * (Math.PI / 2))
-  // settle: damped cosine from the peak, crosses 1 once (overshoot), ends exactly at 1
+  // settle: damped cosine from the peak (zero slope there, no corner), crosses 1 once (overshoot), ends exactly at 1
   const v = (u - 0.4) / 0.6
-  return 1 + (PULSE_PEAK - 1) * Math.cos(v * 1.5 * Math.PI) * (1 - v) ** 2
+  return 1 + (PULSE_PEAK - 1) * Math.cos(v * 1.5 * Math.PI) * (1 - v) ** 2 * (1 + 2 * v)
 }
 
 /** Wrong pick: yaw in radians, +-WOBBLE_DEG, two swings, decays to 0. */
