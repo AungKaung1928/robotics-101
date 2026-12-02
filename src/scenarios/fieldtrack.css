@@ -16,7 +16,7 @@
 @keyframes ff-grow { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .ff-more { animation: none; } }
 /* 5.6 case number in each tile: the row reads as cases 1-6 before any answer; light on an answered (filled) tile */
-.ff-num { font-weight: 600; fill: var(--ink-2); pointer-events: none; }
+.ff-num { pointer-events: none; } /* size, weight and fill come from .side text (l1.css), which outranks a single class */
 .ff-num.on { fill: var(--paper); }
 /* every pick answers, even the same wrong one twice (keyed by the pick count): wrong shakes, right rises in */
 .ff-verdict.no { animation: ff-shake 0.36s ease-in-out; }
