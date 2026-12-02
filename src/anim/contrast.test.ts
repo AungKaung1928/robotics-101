@@ -71,3 +71,15 @@ describe.each([['light', light], ['dark', dark]] as const)('%s scrubber track', 
     expect(ratio(over(t['ink-2'], 0.65, t.paper), t.paper)).toBeGreaterThanOrEqual(3)
   })
 })
+
+// 5.6 answered tiles: the number turns --paper on the tile fill (.ff-num.on, fieldtrack.css; fill from tileLook:
+// right -> .body = --robot, wrong -> .qfull = --ray, l1.css). It is text: 4.5:1 in both themes.
+describe.each([['light', light], ['dark', dark]] as const)('%s theme: answered field-fail tile number', (_, t) => {
+  it('css pairs as assumed', () => {
+    expect(readFileSync('src/scenarios/fieldtrack.css', 'utf8')).toMatch(/\.ff-num\.on \{ fill: var\(--paper\); \}/)
+    const l1 = readFileSync('src/chapters/l1/l1.css', 'utf8')
+    expect(l1).toContain('.side .body { fill: var(--robot); }')
+    expect(l1).toContain('.side .qfull { fill: var(--ray); }')
+  })
+  it.each(['robot', 'ray'])('--paper on --%s >= 4.5:1', (k) => expect(ratio(t.paper, t[k])).toBeGreaterThanOrEqual(4.5))
+})
