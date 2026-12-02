@@ -1,6 +1,7 @@
 // The only file that imports three (loaded lazily by FindIt.tsx). Shapes come from findit3d.ts.
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import { BASE_TO_SCAN } from '../../content/world'
 import type { PartId } from './findit'
 import { SCAN_HEIGHT, SHAPES, type Shape3D } from './findit3d'
 
@@ -74,7 +75,7 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
       new THREE.MeshBasicMaterial({ color: col('--ray', '#c4410c'), transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false }),
     )
     scan.rotation.x = -Math.PI / 2
-    scan.position.set(SHAPES.lidar[0].at[0], SCAN_HEIGHT, 0)
+    scan.position.set(BASE_TO_SCAN.x, SCAN_HEIGHT, 0) // centred on the base_scan origin (xacro:118)
     scene.add(scan)
 
     let yaw = 0.7
@@ -124,7 +125,8 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
     }
     const ray = new THREE.Raycaster()
     const up = (e: PointerEvent) => {
-      const wasDrag = drag?.moved
+      if (!drag || e.button !== 0) return // press must start on the canvas, primary button only
+      const wasDrag = drag.moved
       drag = null
       if (wasDrag) return
       const r = cv.getBoundingClientRect()
@@ -136,6 +138,7 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
     cv.addEventListener('pointerdown', down)
     cv.addEventListener('pointermove', move)
     cv.addEventListener('pointerup', up)
+    cv.addEventListener('pointercancel', () => { drag = null })
     cv.addEventListener('webglcontextlost', lost)
     cv.style.touchAction = 'none'
 
