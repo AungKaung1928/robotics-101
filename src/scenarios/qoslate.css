@@ -23,3 +23,5 @@
 .qos-off { animation: qos-off-shake 0.36s ease-in-out; }
 @keyframes qos-off-shake { 25% { transform: translateX(-4px); } 60% { transform: translateX(3px); } }
 @media (prefers-reduced-motion: reduce) { .qos-off { animation: none; } }
+/* phone floor: the 640-unit figure scales to ~0.42 at 320 px, so 16-unit legends read ~7 px; 23 units -> box >= 11 px at 320 */
+@media (max-width: 480px) { .qos-fig text.legend { font-size: 23px; } }

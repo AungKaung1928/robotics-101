@@ -27,3 +27,5 @@
 .ff-solved.ok { animation: ff-solved-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 @keyframes ff-solved-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .ff-solved.ok { animation: none; } }
+/* phone floor: tile numbers render at .side text's 18 units (it outranks .ff-num); 23 units -> box >= 11 px at 320 px */
+@media (max-width: 480px) { svg text.ff-num { font-size: 23px; } }
