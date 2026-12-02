@@ -53,7 +53,7 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
     sun.position.set(1, 2, 1)
     scene.add(sun)
     const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 10)
-    const base = col('--surface-2', '#e8e6f0')
+    const base = col('--ink-2', '#4a5552').lerp(col('--surface', '#ffffff'), 0.45) // mid tone that reads on light and dark
     const mats = new Map<PartId, THREE.MeshStandardMaterial>()
     const pickables: THREE.Mesh[] = []
     for (const id of Object.keys(SHAPES) as PartId[]) {
@@ -66,12 +66,12 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
         scene.add(m)
       }
     }
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(0.25, 48), new THREE.MeshBasicMaterial({ color: col('--line', '#cccccc'), transparent: true, opacity: 0.5 }))
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(0.25, 48), new THREE.MeshBasicMaterial({ color: col('--rule', '#c9d1ce'), transparent: true, opacity: 0.5 }))
     floor.rotation.x = -Math.PI / 2
     scene.add(floor)
     const scan = new THREE.Mesh(
       new THREE.RingGeometry(0.06, 0.3, 64),
-      new THREE.MeshBasicMaterial({ color: col('--accent', '#e0568a'), transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false }),
+      new THREE.MeshBasicMaterial({ color: col('--ray', '#c4410c'), transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false }),
     )
     scan.rotation.x = -Math.PI / 2
     scan.position.set(SHAPES.lidar[0].at[0], SCAN_HEIGHT, 0)
@@ -88,7 +88,7 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
       const { mark: mk, showScan: ss } = props.current
       for (const [id, mat] of mats) {
         const m = mk(id)
-        mat.color = m === 'right' ? col('--ok', '#3a9a6a') : m === 'wrong' ? col('--bad', '#c8553d') : base
+        mat.color = m === 'right' ? col('--ok', '#2e7d32') : m === 'wrong' ? col('--no', '#c62828') : base
       }
       scan.visible = ss
       renderer.render(scene, camera)
