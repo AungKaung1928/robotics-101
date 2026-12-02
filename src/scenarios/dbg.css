@@ -29,3 +29,5 @@
 .dbg-again { animation: dbg-again 0.6s ease-out; }
 @keyframes dbg-again { from { background: color-mix(in srgb, var(--robot) 30%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .dbg-again { animation: none; } }
+/* phone floor: the 300-unit chain scales to ~0.9 at 320 px; 11 units = ~10 px font, measured text box 12 px (r9-svgtext.sh) */
+@media (max-width: 480px) { .dbg-chain text { font-size: 11px; } }
