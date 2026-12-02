@@ -137,7 +137,7 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
 
     const cv = renderer.domElement
     let drag: { x: number; y: number; moved: boolean } | null = null
-    const down = (e: PointerEvent) => { drag = { x: e.clientX, y: e.clientY, moved: false }; cv.setPointerCapture(e.pointerId) }
+    const down = (e: PointerEvent) => { if (e.button !== 0) return; drag = { x: e.clientX, y: e.clientY, moved: false }; cv.setPointerCapture(e.pointerId) }
     const move = (e: PointerEvent) => {
       if (!drag) return
       const dx = e.clientX - drag.x
