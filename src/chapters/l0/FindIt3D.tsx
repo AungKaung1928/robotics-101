@@ -1,6 +1,7 @@
 // The only file that imports three (loaded lazily by FindIt.tsx). Shapes come from findit3d.ts.
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import { moving, pulseScale, PULSE_MS, scanRadius, SCAN_MS, WOBBLE_MS, wobbleYaw } from '../../anim/findit3d'
 import { BASE_TO_SCAN } from '../../content/world'
 import type { PartId } from './findit'
 import { SCAN_HEIGHT, SHAPES, type Shape3D } from './findit3d'
@@ -57,15 +58,23 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
     const base = col('--ink-2', '#4a5552').lerp(col('--surface', '#ffffff'), 0.45) // mid tone that reads on light and dark
     const mats = new Map<PartId, THREE.MeshStandardMaterial>()
     const pickables: THREE.Mesh[] = []
+    // one group per part, pivot at the mean of its shape centres, so the pulse scales in place
+    const groups = new Map<PartId, THREE.Group>()
     for (const id of Object.keys(SHAPES) as PartId[]) {
       const mat = new THREE.MeshStandardMaterial({ color: base, roughness: 0.6 })
       mats.set(id, mat)
-      for (const s of SHAPES[id]) {
-        const m = mesh(s, mat)
+      const g = new THREE.Group()
+      const ms = SHAPES[id].map((s) => mesh(s, mat))
+      ms.forEach((m) => g.position.add(m.position))
+      g.position.divideScalar(ms.length)
+      for (const m of ms) {
+        m.position.sub(g.position)
         m.userData.id = id
         pickables.push(m)
-        scene.add(m)
+        g.add(m)
       }
+      groups.set(id, g)
+      scene.add(g)
     }
     const floor = new THREE.Mesh(new THREE.CircleGeometry(0.25, 48), new THREE.MeshBasicMaterial({ color: col('--rule', '#c9d1ce'), transparent: true, opacity: 0.5 }))
     floor.rotation.x = -Math.PI / 2
@@ -81,18 +90,35 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
     let yaw = 0.7
     let pitch = 0.35
     let frame = 0
+    let lastSig = ''
+    let t0 = -Infinity
     const draw = () => {
       frame = 0
       const r = 0.75
       camera.position.set(r * Math.cos(pitch) * Math.sin(yaw), 0.09 + r * Math.sin(pitch), r * Math.cos(pitch) * Math.cos(yaw))
       camera.lookAt(0, 0.09, 0)
       const { mark: mk, showScan: ss } = props.current
-      for (const [id, mat] of mats) {
+      const now = performance.now()
+      const ids = [...mats.keys()]
+      const sig = ids.map((id) => mk(id) ?? '-').join()
+      if (sig !== lastSig) {
+        lastSig = sig
+        t0 = now // a new pick starts its motion (anim/findit3d.ts)
+      }
+      const t = now - t0
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+      for (const id of ids) {
         const m = mk(id)
-        mat.color = m === 'right' ? col('--ok', '#2e7d32') : m === 'wrong' ? col('--no', '#c62828') : base
+        mats.get(id)!.color = m === 'right' ? col('--ok', '#2e7d32') : m === 'wrong' ? col('--no', '#c62828') : base
+        const g = groups.get(id)!
+        g.scale.setScalar(m === 'right' ? pulseScale(t, reduced) : 1)
+        g.rotation.y = m === 'wrong' ? wobbleYaw(t, reduced) : 0
       }
       scan.visible = ss
+      const rs = ss ? Math.max(scanRadius(t, reduced), 1e-3) : 1
+      scan.scale.set(rs, rs, 1)
       renderer.render(scene, camera)
+      if (moving(t, Math.max(PULSE_MS, WOBBLE_MS, SCAN_MS), reduced)) request()
     }
     const request = () => { if (!frame) frame = requestAnimationFrame(draw) }
     api.current = { update: request }
