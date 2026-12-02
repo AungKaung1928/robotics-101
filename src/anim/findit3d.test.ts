@@ -16,8 +16,14 @@ describe('pulseScale', () => {
     expect(Math.min(...s)).toBeGreaterThan(0.95)
     expect(Math.max(...s)).toBeCloseTo(PULSE_PEAK, 3)
   })
+  it('crosses 1 exactly once while settling, and has no corner at the peak', () => {
+    const s = Array.from({ length: 421 }, (_, i) => pulseScale(i) - 1)
+    expect(s.slice(1).filter((d, i) => d < 0 && s[i] >= 0).length).toBe(1)
+    const p = PULSE_MS * 0.4, h = 0.5
+    expect(Math.abs(pulseScale(p + h) - pulseScale(p - h))).toBeLessThan(1e-4)
+  })
   it('reduced = final at t = 0; odd t gives finite rest values', () => {
-    expect(pulseScale(0, true)).toBe(1)
+    for (const t of [0, 100, PULSE_MS]) expect(pulseScale(t, true)).toBe(1)
     for (const t of odd) expect(pulseScale(t)).toBeCloseTo(1, 9)
   })
 })
@@ -36,7 +42,7 @@ describe('wobbleYaw', () => {
     expect(Math.max(...y.slice(180))).toBeLessThan(Math.max(...y.slice(0, 90)))
   })
   it('reduced = 0; odd t finite', () => {
-    expect(wobbleYaw(100, true)).toBe(0)
+    for (const t of [0, 100, 300]) expect(wobbleYaw(t, true)).toBe(0)
     for (const t of odd) expect(Number.isFinite(wobbleYaw(t))).toBe(true)
   })
 })
@@ -54,6 +60,8 @@ describe('scanRadius', () => {
     expect(scanRadius(-50)).toBe(0)
     expect(scanRadius(NaN)).toBe(0)
     expect(scanRadius(Infinity)).toBe(1)
+    expect(scanRadius(-Infinity)).toBe(0)
+    expect(scanRadius(300, true)).toBe(1)
   })
 })
 
@@ -64,5 +72,7 @@ describe('moving', () => {
     expect(moving(-1, 100)).toBe(false)
     expect(moving(NaN, 100)).toBe(false)
     expect(moving(10, 100, true)).toBe(false)
+    expect(moving(Infinity, 100)).toBe(false)
+    expect(moving(0, 0)).toBe(false)
   })
 })
