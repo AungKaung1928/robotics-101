@@ -20,7 +20,11 @@ class Guard extends Component<{ onFail: () => void; children: ReactNode }, { bad
   componentDidCatch() { this.props.onFail() }
   render() { return this.state.bad ? null : this.props.children }
 }
-const hasWebGL = () => chooseView(() => document.createElement('canvas').getContext('webgl2') ?? document.createElement('canvas').getContext('webgl'))
+const hasWebGL = () => chooseView(() => {
+  const gl = document.createElement('canvas').getContext('webgl2') ?? document.createElement('canvas').getContext('webgl')
+  gl?.getExtension('WEBGL_lose_context')?.loseContext() // release the probe now; browsers cap live contexts (~16)
+  return gl
+})
 
 /** Pick the part on the figure or in the list; the model decides credit and what is revealed. */
 export default function FindIt({ t }: { t: Strings }) {
