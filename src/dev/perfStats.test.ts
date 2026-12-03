@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { frameStats, percentile } from './perfStats'
+import { frameStats, intervalStats, percentile, perfOn } from './perfStats'
 
 describe('perfStats', () => {
   it('nearest-rank percentile', () => {
@@ -20,5 +20,15 @@ describe('perfStats', () => {
   })
   it('fewer than 2 stamps = 0 frames', () => {
     expect(frameStats([5]).frames).toBe(0)
+  })
+  it('intervalStats does not mutate input', () => {
+    const d = [30, 10, 20]
+    expect(intervalStats(d).p50).toBe(20)
+    expect(d).toEqual([30, 10, 20])
+  })
+  it('flag only with perf=1', () => {
+    expect(perfOn('?perf=1')).toBe(true)
+    expect(perfOn('')).toBe(false)
+    expect(perfOn('?perf=0')).toBe(false)
   })
 })
