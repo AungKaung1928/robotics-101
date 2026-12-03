@@ -13,7 +13,7 @@ Tick each row. Any fail: note the row and the console line.
 | 5 | `/#/0/meet` | Click "See it in 3D" | 3D robot appears; Network shows ONE new JS chunk loaded (status 200, not 404) |
 | 6 | `/#/0/meet` | Drag to orbit, then click "Back to the flat drawing" | Robot turns; closing brings back the flat drawing with progress kept |
 | 7 | `/#/0/meet` | WebGL off: quit Chrome, start it with `--disable-webgl` (Windows: add it to the shortcut target), open the page, click "See it in 3D" | Message "3D does not work on this device; the flat drawing works the same." the button greys out, the flat figure stays usable |
-| 8 | `/#/5/port` | Load, press Play / Next | Level 5 chapter animates; no red line in Console |
+| 8 | `/#/5/port` | Load, click "Delete the 3 lines that add 2π back (C++)", then "Put them back" | After the first click the challenge text and agree / disagree buttons appear; after the second they go away; no red line in Console |
 | 9 | `/#/5/port` | Switch to Japanese and Burmese | Same page, text in that language, nothing clipped |
 | 10 | any page | Phone size: DevTools device toolbar, 390 px wide, rows 3 and 8 in each language | No text cut off, buttons reachable |
 | 11 | all | Console at the end | 0 errors (warnings allowed, write them down) |
