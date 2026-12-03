@@ -132,7 +132,7 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
       const rs = ss ? Math.max(scanRadius(t, reduced), 1e-3) : 1
       scan.scale.set(rs, rs, 1)
       renderer.render(scene, camera)
-      if (moving(t, Math.max(PULSE_MS, WOBBLE_MS, SCAN_MS), reduced) || (perf && drag)) request()
+      if (moving(t, Math.max(PULSE_MS, WOBBLE_MS, SCAN_MS), reduced) || (perf && drag && perf.sum < PERF_WINDOW_MS)) request()
     }
     const request = () => { if (!frame) frame = requestAnimationFrame(draw) }
     api.current = { update: request }
@@ -194,6 +194,7 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
       renderer.dispose()
       renderer.forceContextLoss() // free the context now, not at GC (the lost listener is already removed)
       cv.remove()
+      perf?.out.remove()
       api.current = null
     }
   }, [])
