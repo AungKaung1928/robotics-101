@@ -56,11 +56,11 @@
  "source": "မူရင်း ရင်းမြစ်",
  "chapters": {
   "bringup": "စက်နှိုးတဲ့ အစီအစဉ်",
-  "tf": "TF tree",
+  "tf": "TF သစ်ပင်ပုံ",
   "scan": "LiDAR scan 1 ကြိမ်",
   "detect": "ရိုးရှင်းတဲ့ ထောက်လှမ်းကိရိယာ",
-  "grid": "Occupancy grid",
-  "costmap": "costmap inflation",
+  "grid": "Occupancy grid မြေပုံ",
+  "costmap": "costmap: inflation နဲ့ ဇုန်ချဲ့ခြင်း",
   "goal": "ပန်းတိုင်ဆီ ရောက်ရှိခြင်း"
  },
  "scan": {
