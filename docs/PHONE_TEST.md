@@ -1,0 +1,19 @@
+# Phone test: 3D find-it view (5 minutes)
+
+Pass = orbit p95 <= 33 ms on a real phone. A desktop or headless number does not count.
+
+1. On the phone, open the deployed site with the flag before the hash:
+   `https://robotics-101.vercel.app/?perf=1#/0/meet`
+   (no `?perf=1` = no readout, nothing extra runs).
+2. Scroll to the find-it figure and tap **See it in 3D**.
+3. Under the 3D view a line reads `perf: drag 10 s`.
+4. Drag one finger on the robot in slow circles. The line counts up: `perf: 3.2 / 10 s`. Only time while your finger is down counts; you may lift and drag again.
+5. At 10 s the line freezes as `frames N | p50 … | p95 … | max … ms`.
+6. Read p95. Pass if p95 <= 33.0. Write down the phone model, browser, p50, p95, max, frames.
+7. Reload the page to measure again (the numbers do not reset by themselves).
+
+## If 3D does not open
+- The flat drawing stays (or comes back) and the 3D button turns disabled. Your answers so far stay marked. That is the designed fallback, not a failure of this test; write down "no WebGL" and the browser.
+
+## What the number is
+- p50 / p95 / max = time between drawn frames while dragging, in ms (nearest-rank percentile, src/dev/perfStats.ts). 16.7 ms = 60 fps, 33.3 ms = 30 fps.
