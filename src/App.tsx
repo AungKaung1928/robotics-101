@@ -19,6 +19,7 @@ import type { ChapterMeta } from './anim/contract'
 import { LEVEL_BODY, courseNeighbour, keyPage, levelPage, readingIndex, type LevelPage } from './content/levels'
 import { markCompleted, markVisited } from './lib/progress'
 import { CHAPTERS, parseRoute, type ChapterId } from './lib/route'
+import { store } from './lib/store'
 
 const BODY: Record<ChapterId, typeof ScanChapter> = { bringup: BringupChapter, tf: TfChapter, scan: ScanChapter, detect: DetectChapter, grid: GridChapter, costmap: CostmapChapter, goal: GoalChapter }
 
@@ -42,17 +43,17 @@ export default function App() {
   useEffect(() => {
     const id = route.page === 'chapter' ? route.id : lvl?.meta.id
     if (!id) return
-    markVisited(localStorage, id)
+    markVisited(store, id)
     // Completed = the chapter's own check shows a right answer (every check renders .verdict.ok then).
     const main = document.querySelector('main.chapter')
     if (!main) return
-    const obs = new MutationObserver(() => { if (main.querySelector('.verdict.ok')) { markCompleted(localStorage, id); obs.disconnect() } })
+    const obs = new MutationObserver(() => { if (main.querySelector('.verdict.ok')) { markCompleted(store, id); obs.disconnect() } })
     obs.observe(main, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] })
     return () => obs.disconnect()
   }, [route, lvl])
   useEffect(() => {
     document.documentElement.lang = lang
-    localStorage.setItem('r101-lang', lang)
+    store.setItem('r101-lang', lang)
   }, [lang])
   useEffect(() => {
     const on = (e: KeyboardEvent) => {

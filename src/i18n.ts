@@ -427,7 +427,8 @@ export function titleOf(c: { id: string; titleEn: string; titleJa: string }, t: 
 }
 
 export function initialLang(): Lang {
-  const saved = localStorage.getItem('r101-lang')
+  let saved: string | null = null
+  try { saved = localStorage.getItem('r101-lang') } catch { /* storage blocked: use the browser language */ }
   if (saved === 'en' || saved === 'ja' || saved === 'my') return saved
   const n = navigator.language
   return n.startsWith('ja') ? 'ja' : n.startsWith('my') ? 'my' : 'en'

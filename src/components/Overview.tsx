@@ -9,10 +9,11 @@ import { LEVEL0_GROUPS } from '../chapters/l0'
 import { LEVELS } from '../content/levels'
 import { readProgress } from '../lib/progress'
 import Arena from './Arena'
+import { store } from '../lib/store'
 
 export default function Overview({ t }: { t: Strings }) {
   const [peek, setPeek] = useState<ChapterId>(CHAPTERS[0])
-  const [done] = useState(() => readProgress(localStorage).completed)
+  const [done] = useState(() => readProgress(store).completed)
   const VALUE = waypointValues(t.wv)
   const path = WAYPOINTS.map(({ x, y }, i) => `${i ? 'L' : 'M'}${x} ${y}`).join('') + 'Z'
   const labels = CHAPTERS.map((c, i) => {
