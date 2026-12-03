@@ -32,7 +32,13 @@ export default function Player({ t, setT, end, events, speed, autoplay = false, 
   const step = (dir: -1 | 1) => { setPlaying(false); setT(stepEvent(events, t, dir)) }
   const atEnd = t >= end - 1e-9
   return (
-    <div className="stepper" role="group" aria-label={s.player.label}>
+    <div className="stepper" role="group" aria-label={s.player.label} onKeyDown={(e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+      e.stopPropagation() // inside the Player, ← / → belong to the scenario; the page's chapter arrows must not also fire
+      if ((e.target as HTMLElement).classList.contains('scrub')) return // the range input moves itself
+      e.preventDefault()
+      step(e.key === 'ArrowLeft' ? -1 : 1)
+    }}>
       <button type="button" onClick={() => step(-1)} disabled={t <= Math.min(...events) + 1e-9}>← {s.back}</button>
       <button type="button" disabled={still} aria-pressed={playing}
         onClick={() => { if (!playing && atEnd) setT(0); setPlaying(!playing) }}>{playing ? s.player.pause : s.player.play}</button>
