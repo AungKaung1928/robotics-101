@@ -31,7 +31,9 @@ export default function PortChapter({ t }: { t: Strings }) {
   // Broken: the C++ answer stays hidden until the learner predicts it for this bearing + layout (predict first, then look).
   const left = () => { if (said?.fresh) setSaid({ ...said, fresh: false }) } // coming back to this bearing re-shows the answer, still
   const at = `${deg}|${half}`, shown = !broken || said?.at === at
+  const sameRef = useRef<HTMLParagraphElement>(null)
   const predict = (agree: boolean) => {
+    requestAnimationFrame(() => sameRef.current?.focus()) // the pressed button unmounts: keep keyboard focus on the answer
     setSaid({ at, agree, fresh: true })
     if (portReaction(agree, same) === 'cheer') setCheer((n) => n + 1); else setOops((n) => n + 1)
     // A wrong prediction clears progress, so trying both buttons on one bearing never solves it.
@@ -73,7 +75,7 @@ export default function PortChapter({ t }: { t: Strings }) {
           <div><dt>{s.readout.raw}</dt><dd data-k="raw" className="port-raw">{shown ? c.raw.toString() : '?'}</dd></div>
         </dl>
         <Mascot cheer={cheer} oops={oops} size={56} label={s.anim.mascot} />
-        {shown ? <p className={`verdict ${same ? 'ok' : 'no'}`} data-k="same">{same ? '✓ ' + s.same : s.differ}</p>
+        {shown ? <p ref={sameRef} tabIndex={-1} className={`verdict ${same ? 'ok' : 'no'}`} data-k="same">{same ? '✓ ' + s.same : s.differ}</p>
           : <p className="verdict" data-k="same">{s.predictAsk}{' '}
             <button type="button" data-act="say-agree" onClick={() => predict(true)}>{s.agreeFound}</button>{' '}
             <button type="button" data-act="say-differ" onClick={() => predict(false)}>{s.disagreeFound}</button></p>}
