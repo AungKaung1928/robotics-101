@@ -71,6 +71,7 @@ export default function Player({ t, setT, end, events, speed, autoplay = false, 
   const step = (dir: -1 | 1, instant = still) => go(stepEvent(events, from, dir), instant)
   const atEnd = t >= end - 1e-9
   const toggle = () => {
+    if (still) return // reduced motion: Play is disabled, so Space / k must not rewind the end frame to 0
     setTarget(null)
     if (playing) sessionStorage.setItem(HOLD_KEY, '1') // paused once: later chapters open paused
     else sessionStorage.removeItem(HOLD_KEY)
