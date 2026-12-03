@@ -20,7 +20,11 @@ class Guard extends Component<{ onFail: () => void; children: ReactNode }, { bad
   componentDidCatch() { this.props.onFail() }
   render() { return this.state.bad ? null : this.props.children }
 }
-const hasWebGL = () => chooseView(() => document.createElement('canvas').getContext('webgl2') ?? document.createElement('canvas').getContext('webgl'))
+const hasWebGL = () => chooseView(() => {
+  const gl = document.createElement('canvas').getContext('webgl2') ?? document.createElement('canvas').getContext('webgl')
+  gl?.getExtension('WEBGL_lose_context')?.loseContext() // release the probe now; browsers cap live contexts (~16)
+  return gl
+})
 
 /** Pick the part on the figure or in the list; the model decides credit and what is revealed. */
 export default function FindIt({ t }: { t: Strings }) {
@@ -59,9 +63,9 @@ export default function FindIt({ t }: { t: Strings }) {
         ? <Guard onFail={fail}><Suspense fallback={flat}><FindIt3D mark={mark} showScan={done && q.answer === 'lidar'} onPick={pick} onFail={fail} /></Suspense></Guard>
         : flat}
       <p>
-        <button type="button" className="pick" data-k="findit-3d-toggle" aria-pressed={view3d && !failed} onClick={() => { if (!view3d && !hasWebGL()) setFailed(true); setView3d(!view3d) }}>{view3d && !failed ? s.view2d : s.view3d}</button>
+        <button type="button" className="pick" data-k="findit-3d-toggle" aria-pressed={view3d && !failed} aria-disabled={failed} onClick={() => { if (failed) return; if (!view3d && !hasWebGL()) setFailed(true); setView3d(!view3d) }}>{view3d && !failed ? s.view2d : s.view3d}</button>
       </p>
-      {failed && view3d && <p className="note" data-k="findit-no3d">{s.no3d}</p>}
+      {failed && <p className="note" data-k="findit-no3d">{s.no3d}</p>}
       <p className="findit-list" role="group" aria-label={s.list}>
         {PARTS.map((p) => (
           <button type="button" key={p.id} className="pick" aria-disabled={done} aria-pressed={last?.kind === 'pick' && last.part === p.id} onClick={() => pick(p.id)}>{s.parts[p.id]}</button>
