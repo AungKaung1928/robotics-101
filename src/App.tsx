@@ -45,10 +45,10 @@ export default function App() {
     if (!id) return
     markVisited(store, id)
     // Completed = the chapter's own check shows a right answer (every check renders .verdict.ok then).
-    // Side quizzes (find-it, spin) also render .verdict.ok but do not complete the chapter.
+    // Side quizzes (find-it, spin, predict-first) also render .verdict.ok but do not complete the chapter.
     const main = document.querySelector('main.chapter')
     if (!main) return
-    const obs = new MutationObserver(() => { if (main.querySelector('.verdict.ok:not([data-k="findit"]):not([data-k="spin"])')) { markCompleted(store, id); obs.disconnect() } })
+    const obs = new MutationObserver(() => { if (main.querySelector('.verdict.ok:not([data-k="findit"]):not([data-k="spin"]):not([data-k="predict"])')) { markCompleted(store, id); obs.disconnect() } })
     obs.observe(main, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] })
     return () => obs.disconnect()
   }, [route, lvl])
