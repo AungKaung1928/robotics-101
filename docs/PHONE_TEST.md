@@ -10,10 +10,10 @@ Pass = orbit p95 <= 33 ms on a real phone. A desktop or headless number does not
 4. Drag one finger on the robot in slow circles. The line counts up: `perf: 3.2 / 10 s`. Only time while your finger is down counts; you may lift and drag again.
 5. At 10 s the line freezes as `frames N | p50 … | p95 … | max … ms`.
 6. Read p95. Pass if p95 <= 33.0. Write down the phone model, browser, p50, p95, max, frames.
-7. Reload the page to measure again (the numbers do not reset by themselves).
+7. To measure again: reload the page, or tap back to the flat drawing and open 3D again.
 
 ## If 3D does not open
-- The flat drawing stays (or comes back) and the 3D button turns disabled. Your answers so far stay marked. That is the designed fallback, not a failure of this test; write down "no WebGL" and the browser.
+- The flat drawing stays (or comes back) and tapping **See it in 3D** again does nothing. Your answers so far stay marked. That is the designed fallback, not a failure of this test; write down "no WebGL" and the browser.
 
 ## What the number is
-- p50 / p95 / max = time between drawn frames while dragging, in ms (nearest-rank percentile, src/dev/perfStats.ts). 16.7 ms = 60 fps, 33.3 ms = 30 fps.
+- p50 / p95 / max = time between drawn frames while your finger is down on the 3D view (the view redraws every frame then, even if the finger is still), in ms (nearest-rank percentile, src/dev/perfStats.ts). 16.7 ms = 60 fps, 33.3 ms = 30 fps.
