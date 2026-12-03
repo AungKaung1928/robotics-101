@@ -179,6 +179,7 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
         }
       })
       renderer.dispose()
+      renderer.forceContextLoss() // free the context now, not at GC (the lost listener is already removed)
       cv.remove()
       api.current = null
     }

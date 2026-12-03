@@ -35,7 +35,7 @@ describe.skipIf(!hasPython)('EP1-EP2 page Python == TypeScript model', () => {
       const s = summary(run(age, keep))
       expect(JSON.parse(r.stdout)).toEqual([s.acted, s.backwards])
     }
-  })
+  }, 30_000) // spawns python3 per case: ~1.2 s alone, 5.1 s under parallel load (> 5 s default)
 
   it('EP1 BFS code exactly as the page shows it runs in Python: same path as the model, and pop() gives the break-it path', () => {
     const pre = renderToStaticMarkup(<BfsChapter t={STRINGS.en} />).match(/<pre class="code" aria-label="Python">([\s\S]*?)<\/pre>/)![1]
