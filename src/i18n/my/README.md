@@ -13,3 +13,7 @@ ready: the app shows the English string in its place (`overlay` in `src/i18n.ts`
 
 Rules checked by `src/i18n.parity.test.ts`: every key must exist in the English source (unknown key = red); numbers and
 `code` spans equal the English string's; Western digits 0-9, Myanmar Unicode only (no Zawgyi).
+
+Review status: G5 closed for v1: cross-family check incomplete (Gemini blind back-translation of l5b blocked on Google's
+side 3 times: HTTP 503 on 2026-11-27 and 2026-12-03, no response in 300 s on 2026-12-02). Second-model pair check (same family as the drafts) of
+the same strings: 128 same. Native-speaker review = backlog.
