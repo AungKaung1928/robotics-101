@@ -1,0 +1,39 @@
+import { useEffect, useRef, useState } from 'react'
+import Mascot from '../../anim/Mascot'
+import { stringsFor, type Strings } from '../../i18n'
+import { MASCOT_STRINGS } from '../../chapters/ep/mascot.strings'
+import { moodFor, type Verdict } from './mood'
+import { mascotHidden, setMascotHidden } from './prefs'
+
+/** Guide robot for a chapter margin: reads the chapter's `.verdict` elements (read-only, like App.tsx's completion observer). */
+export default function VerdictMascot({ t }: { t: Strings }) {
+  const s = stringsFor(MASCOT_STRINGS, t, 'ep.mascot.MASCOT_STRINGS')
+  const [hidden, setHidden] = useState(mascotHidden)
+  const [cheer, setCheer] = useState(0)
+  const [oops, setOops] = useState(0)
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const main = ref.current?.closest('main')
+    if (!main) return
+    let last = ''
+    const read = () => {
+      const vs: Verdict[] = [...main.querySelectorAll('.verdict')].map((el) => ({ ok: el.classList.contains('ok'), k: el.getAttribute('data-k') }))
+      const sig = vs.map((v) => `${v.ok}${v.k}`).join()
+      if (sig === last) return
+      last = sig
+      const m = moodFor(vs)
+      if (m === 'oops') setOops((n) => n + 1)
+      else if (m === 'happy' || m === 'cheering') setCheer((n) => n + 1)
+    }
+    const obs = new MutationObserver(read)
+    obs.observe(main, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] })
+    return () => obs.disconnect()
+  }, [])
+  const toggle = () => { setMascotHidden(!hidden); setHidden(!hidden) }
+  return (
+    <div className="verdict-mascot" ref={ref}>
+      {!hidden && <Mascot cheer={cheer} oops={oops} label={s.label} />}
+      <button type="button" onClick={toggle}>{hidden ? s.show : s.hide}</button>
+    </div>
+  )
+}
