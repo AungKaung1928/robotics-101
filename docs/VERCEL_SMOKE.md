@@ -6,6 +6,7 @@ Tick each row. Any fail: note the row and the console line.
 
 | # | URL path | What to do | Pass = what you see |
 |---|----------|------------|---------------------|
+| 0 | Vercel dashboard | Project -> Deployments -> Production: read its commit SHA | It equals the newest main commit on GitHub (the FROZEN sha in the report) |
 | 1 | `/` | Load the page | Title "Robotics 101", the level map, no red line in Console |
 | 2 | `/` | Click the header buttons English, Japanese, Burmese in turn | Text changes language each time; Burmese is readable, no boxes (tofu) |
 | 3 | `/#/0/meet` | Load, EN | Chapter opens; "Find it on the robot" figure + parts list (LiDAR, chassis, drive wheels) |
@@ -18,6 +19,11 @@ Tick each row. Any fail: note the row and the console line.
 | 10 | any page | Phone size: DevTools device toolbar, 390 px wide, rows 3 and 8 in each language | No text cut off, buttons reachable |
 | 11 | all | Console at the end | 0 errors (warnings allowed, write them down) |
 | 12 | all | Network, filter "JS", look for status 404 or "failed" | None (a 404 on a chunk = stale deploy cache: redeploy) |
+| 13 | `/#/3/scan` | Press F5 | Same chapter reloads (not the level map) |
+| 14 | `/#/3/scan` | Paste the same URL into a new tab | That chapter opens |
+| 15 | any chapter with a question | Answer one question, then switch EN -> JA -> MY | Answer and progress kept after each switch |
+| 16 | `/` | Storage blocked: Chrome Settings -> Privacy and security -> Site settings -> this site -> block on-device site data, reload | Page renders and works; progress is just not kept |
+| 17 | `/THIRD_PARTY_LICENSES.txt` | Load | Status 200; the text names three, react, react-dom, scheduler |
 
 After row 7 restart Chrome without the flag.
 

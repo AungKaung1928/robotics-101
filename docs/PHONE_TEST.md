@@ -17,3 +17,18 @@ Pass = orbit p95 <= 33 ms on a real phone. A desktop or headless number does not
 
 ## What the number is
 - p50 / p95 / max = time between drawn frames while your finger is down on the 3D view (the view redraws every frame then, even if the finger is still), in ms (nearest-rank percentile, src/dev/perfStats.ts). 16.7 ms = 60 fps, 33.3 ms = 30 fps.
+
+## Main flows
+
+Fix only what blocks learning or navigation; everything else goes to the backlog.
+
+| # | Flow | Pass / fail |
+|---|------|-------------|
+| 1 | Open the level map | |
+| 2 | Open a chapter | |
+| 3 | Finish one chapter end to end (its check) | |
+| 4 | Play / Next by tap | |
+| 5 | Scroll a long chapter | |
+| 6 | Buttons reachable with a thumb | |
+| 7 | No clipped text in EN, JA, MY | |
+| 8 | Back on the level map, the chapter shows its tick | |
