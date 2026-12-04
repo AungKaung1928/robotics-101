@@ -78,12 +78,12 @@ async function main() {
   check('next link moves on', at2 !== at1 && h1() !== t1, at1 + ' -> ' + at2)
   step(-1).click(); await until(() => h1() === t1)
   check('prev link comes back', f.contentWindow.location.hash === at1, f.contentWindow.location.hash)
-  await load('#/scan')
+  await load('#/3/scan')
   const s0 = h1()
   f.contentWindow.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' })); await until(() => h1() !== s0)
   const k1 = f.contentWindow.location.hash
   f.contentWindow.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' })); await until(() => h1() === s0)
-  check('arrow keys move between chapters', k1 !== '#/scan' && f.contentWindow.location.hash === '#/scan', '#/scan -> ' + k1 + ' -> ' + f.contentWindow.location.hash)
+  check('arrow keys move between chapters', k1 !== '#/3/scan' && f.contentWindow.location.hash === '#/3/scan', '#/3/scan -> ' + k1 + ' -> ' + f.contentWindow.location.hash)
   // Saved language: switch with the header button, reload, still switched.
   const btns = [...doc().querySelectorAll('.langs button')], btn = btns.find((b) => b.getAttribute('aria-pressed') === 'false'), idx = btns.indexOf(btn)
   btn.click(); await sleep(400)
