@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { castRay } from './raycast'
-import { FILL, PATH, ROOM, poseAt, rayLen } from './WorldMap'
+import { FILL, PATH, ROBOT_R, ROOM, poseAt, rayLen } from './WorldMap'
 
 const grid = ROOM.map((s) => [...s].map((ch) => ch === '#'))
 
@@ -34,10 +34,14 @@ describe('WorldMap drive', () => {
     expect(poseAt(PATH, 1.5)).toEqual({ x: (PATH[1].x + PATH[2].x) / 2, y: (PATH[1].y + PATH[2].y) / 2 })
     expect(poseAt(PATH, 99)).toEqual(PATH.at(-1))
   })
-  it('the drive never passes through a wall cell', () => {
+  it('the robot body (radius ROBOT_R) never touches a wall cell on the drive', () => {
+    let min = Infinity
     for (let t = 0; t <= PATH.length - 1; t += 0.01) {
       const p = poseAt(PATH, t)
-      expect(grid[Math.floor(p.y)][Math.floor(p.x)], `t=${t.toFixed(2)}`).toBe(false)
+      grid.forEach((row, r) => row.forEach((wall, c) => {
+        if (wall) min = Math.min(min, Math.hypot(Math.max(c - p.x, 0, p.x - c - 1), Math.max(r - p.y, 0, p.y - r - 1)))
+      }))
     }
+    expect(min).toBeGreaterThanOrEqual(ROBOT_R)
   })
 })
