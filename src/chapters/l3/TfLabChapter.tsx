@@ -8,6 +8,7 @@ import TfLab from '../../scenarios/TfLab'
 import { fixSettle, fixedYaw, staleYaw, toMap, wallResidual } from '../../scenarios/tflab'
 import Slider from '../../components/Slider'
 import './l3.css'
+import { keepFocus } from '../../lib/keepFocus'
 
 const CODE = ['src/tf_anomaly_detector.cpp#L37-L39', 'src/tf_anomaly_detector.cpp#L103-L110', 'test/test_tf_lab_missing_link.cpp#L56-L58']
 const TEST = 'TFLabMissingLink.FixedChainReportsMapToBaseLinkHealthy'
@@ -68,7 +69,7 @@ export default function TfLabChapter({ t }: { t: Strings }) {
         {healthy(edges) && tries > 1 && <p className="note" data-k="notfirst">{s.notFirst}</p>}
         {healthy(edges) && <>
           <pre className="tflab-cmd"><code>{`colcon test --packages-select tf_explorer --ctest-args -R test_tf_lab_missing_link\n# ${TEST}`}</code></pre>
-          <p><button type="button" data-act="reset" onClick={() => { setEdges(BROKEN); setRan(false); setTries(0) }}>{s.reset}</button></p>
+          <p><button type="button" data-act="reset" onClick={(e) => { keepFocus(e.currentTarget); setEdges(BROKEN); setRan(false); setTries(0) }}>{s.reset}</button></p>
         </>}
         <h2>{s.stale.title}</h2>
         <p className="note">{s.stale.note}</p>
@@ -80,7 +81,7 @@ export default function TfLabChapter({ t }: { t: Strings }) {
           <div><dt>{s.stale.off}</dt><dd data-k="staleoff">{cm(off)}</dd></div>
         </dl>
         {status === 'OK' && off > 0.01 && <p className="verdict no" data-k="stalelesson">{s.stale.lesson}</p>}
-        <p><button type="button" data-act="fresh" disabled={err0 === 0 || fixAt !== null} onClick={fresh}>{s.stale.fresh}</button></p>
+        <p><button type="button" data-act="fresh" disabled={err0 === 0 || fixAt !== null} onClick={(e) => { keepFocus(e.currentTarget); fresh() }}>{s.stale.fresh}</button></p>
       </div>
     </>
   )

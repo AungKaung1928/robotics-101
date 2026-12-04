@@ -8,6 +8,7 @@ import '../l1/l1.css'
 import './l2.css'
 import Gloss from '../l1/Gloss'
 import RealProject from './RealProject'
+import { keepFocus } from '../../lib/keepFocus'
 
 const REPO = 'https://github.com/AungKaung1928/ros2-patrol-project/blob/main'
 const L = 150, R = 490, ROWS = 8
@@ -56,7 +57,7 @@ export default function ActionsChapter({ t }: { t: Strings }) {
         </svg>
         <Player t={now} setT={setTS} end={sc.durationMs / 1000} events={sc.eventsMs!.map((e) => e / 1000)} speed={1} autoplay={!still()} s={t}
           caption={s.caption(now.toFixed(1), f.seen.length ? label(f.seen.at(-1)!) : '')} />
-        <p><button type="button" className="break" disabled={!reachable || f.seen.some((e) => e.kind === 'result')} onClick={() => setCancelAt(now * 1000)}>{s.cancel}</button></p>
+        <p><button type="button" className="break" disabled={!reachable || f.seen.some((e) => e.kind === 'result')} onClick={(e) => { keepFocus(e.currentTarget); setCancelAt(now * 1000) }}>{s.cancel}</button></p>
       </div>
       <div className="panel">
         <p className="learn">{s.learn}</p>
