@@ -43,3 +43,5 @@ The seven patrol chapters (Levels 3-4) and the numbers they show:
 ## License
 
 MIT
+
+Built with help from an AI coding assistant.
