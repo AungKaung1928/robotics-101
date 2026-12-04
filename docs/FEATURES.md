@@ -24,5 +24,6 @@
 | `?perf=1#/0/meet` phone readout | Off by default. With the flag, dragging the 3D view for 10 s shows frames, p50, p95, max frame interval in ms (docs/PHONE_TEST.md). Code lives in the lazy 3D chunk; entry bundle unchanged (956,512 B before and after) |
 | `#/0/move` `#/0/sense` `#/0/act` `#/0/simwhat` `#/0/simpick` | chapter numbers 0.2, 0.3, 0.5, 0.7, 0.8 |
 | other Level 0-5 and EP routes | the per-route checks in `scripts/verify.mjs` (the full list lives there: 58 routes, each in EN and JA) |
+| `/THIRD_PARTY_LICENSES.txt` | license text of every bundled npm package (react, react-dom, scheduler, three) plus a pointer to the font OFL; verify.mjs checks it is served and names every package in `dependencies` plus scheduler |
 
 Every page: `<html lang>` matches the language, no sideways scroll in a 390 px frame.

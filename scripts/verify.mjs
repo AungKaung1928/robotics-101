@@ -114,6 +114,11 @@ f.onload = () => setTimeout(() => { const d = f.contentDocument.documentElement
       if (!up) await new Promise((r) => setTimeout(r, 200))
     }
     if (!up) throw new Error(`preview did not start on ${PORT}`)
+    // Third-party notices are served and name every bundled package (dependencies + scheduler, pulled in by react-dom).
+    const lic = await fetch(BASE + 'THIRD_PARTY_LICENSES.txt').then((r) => (r.ok ? r.text() : ''), () => '')
+    const pkgs = [...Object.keys(JSON.parse(await (await import('node:fs/promises')).readFile(join(ROOT, 'package.json'), 'utf8')).dependencies), 'scheduler']
+    if (!lic) fails.push('THIRD_PARTY_LICENSES.txt: not served')
+    for (const p of pkgs) if (lic && !lic.includes(`==== ${p} `)) fails.push(`THIRD_PARTY_LICENSES.txt: ${p} missing`)
     for (const r of ROUTES) {
       for (const lang of ['en', 'ja']) {
         const name = `${r.hash || '#/'} (${lang})`
