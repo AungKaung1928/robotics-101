@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { moodFor } from './mood'
 
 describe('mascot mood', () => {
-  it('no verdict -> idle, or thinking after interaction', () => {
+  it('no verdict -> idle, or think after interaction', () => {
     expect(moodFor([])).toBe('idle')
-    expect(moodFor([], true)).toBe('thinking')
+    expect(moodFor([], true)).toBe('think')
   })
   it('wrong answer -> oops', () => expect(moodFor([{ ok: false, k: 'check' }])).toBe('oops'))
   it('right side-quiz answer -> happy, not cheering', () => expect(moodFor([{ ok: false, k: 'findit' }, { ok: true, k: 'findit' }])).toBe('happy'))
