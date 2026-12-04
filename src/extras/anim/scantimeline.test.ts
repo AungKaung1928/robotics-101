@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildTimeline, known } from './worldmap';
+import { buildTimeline, known } from './scantimeline';
 
 // 4x8 room with one inner wall cell at (c4, r1).
 const rows = ['########', '#...#..#', '#......#', '########'];

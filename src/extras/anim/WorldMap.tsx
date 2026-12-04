@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import Player from '../../anim/Player'
 import type { Strings } from '../../i18n'
 import { castRay } from './raycast'
-import { buildTimeline } from './worldmap'
+import { buildTimeline } from './scantimeline'
 import type { WORLDMAP_STRINGS } from './worldmap.strings'
 
 // Room: '#' = wall. Waypoints in cell units (cell centres). Range 4 cells so the map fills over several stops.
