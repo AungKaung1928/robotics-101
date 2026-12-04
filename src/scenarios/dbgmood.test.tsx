@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { STRINGS } from '../i18n'
+import DebugChapter from '../chapters/l5/DebugChapter'
 import { dbgReaction } from './dbgmood'
 import { FAULTS, TOOLS, look, remaining, type Fault, type Tool } from '../chapters/l5/debug'
 
@@ -18,10 +21,7 @@ describe('5.3 mascot reaction from the debug model', () => {
     expect(dbgReaction(3, 2)).toBeNull()
     expect(dbgReaction(1, 1)).toBeNull()
   })
-  it('mascot sits before the verdict, named in the page language', async () => {
-    const { renderToStaticMarkup } = await import('react-dom/server')
-    const { STRINGS } = await import('../i18n')
-    const { default: DebugChapter } = await import('../chapters/l5/DebugChapter')
+  it('mascot sits before the verdict, named in the page language', () => {
     expect(renderToStaticMarkup(<DebugChapter t={STRINGS.en} />)).toMatch(/Debug buddy robot[\s\S]*data-k="named"/)
   })
 })
