@@ -4,6 +4,7 @@ import { stringsFor, type Strings } from '../../i18n'
 import { MASCOT_STRINGS } from '../../chapters/ep/mascot.strings'
 import { moodFor, type Verdict } from './mood'
 import { mascotHidden, setMascotHidden } from './prefs'
+import './mascot.css'
 
 /** Guide robot for a chapter margin: reads the chapter's `.verdict` elements (read-only, like App.tsx's completion observer). */
 export default function VerdictMascot({ t }: { t: Strings }) {
