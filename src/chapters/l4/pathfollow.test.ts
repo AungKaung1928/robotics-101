@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pathDuration, poseAt } from './pathfollow';
+import { ORBIT, orbitPos, orbitStep, pathDuration, poseAt } from './pathfollow';
 
 const path = [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }];
 
@@ -22,3 +22,17 @@ describe('poseAt', () => {
     expect(() => poseAt([], 0, 0.2, 0.5)).toThrow();
   });
 });
+
+describe('orbitStep / orbitPos', () => {
+  it('clamps pitch so the camera never goes under the floor or flips over the top', () => {
+    expect(orbitStep({ yaw: 0, pitch: 0.8 }, 0, 10_000).pitch).toBe(ORBIT.pitchMax)
+    expect(orbitStep({ yaw: 0, pitch: 0.8 }, 0, -10_000).pitch).toBe(ORBIT.pitchMin)
+  })
+  it('turns yaw against the drag and keeps the camera at distance r', () => {
+    const o = orbitStep({ yaw: 0, pitch: 0.8 }, 100, 0)
+    expect(o.yaw).toBeCloseTo(-0.8)
+    const [x, y, z] = orbitPos(o, 3)
+    expect(Math.hypot(x, y, z)).toBeCloseTo(3)
+    expect(y).toBeGreaterThan(0)
+  })
+})

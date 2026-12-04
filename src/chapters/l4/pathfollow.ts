@@ -19,3 +19,13 @@ export function poseAt(path: Cell[], tSec: number, speed: number, cell: number):
 
 /** Seconds to drive the whole path. */
 export const pathDuration = (path: Cell[], speed: number, cell: number) => Math.max(path.length - 1, 0) * cell / speed;
+
+/** Orbit camera angles for the 3D view: a drag of (dx, dy) px turns yaw freely and tilts pitch inside [0.25, 1.4] rad. */
+export const ORBIT = { perPx: 0.008, pitchMin: 0.25, pitchMax: 1.4 }
+export function orbitStep(o: { yaw: number; pitch: number }, dx: number, dy: number) {
+  const pitch = Math.min(ORBIT.pitchMax, Math.max(ORBIT.pitchMin, o.pitch + dy * ORBIT.perPx))
+  return { yaw: o.yaw - dx * ORBIT.perPx, pitch }
+}
+/** Camera position on a sphere of radius r around the room centre (three.js axes, y up). */
+export const orbitPos = (o: { yaw: number; pitch: number }, r: number): [number, number, number] =>
+  [r * Math.cos(o.pitch) * Math.sin(o.yaw), r * Math.sin(o.pitch), r * Math.cos(o.pitch) * Math.cos(o.yaw)]

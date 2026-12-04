@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import type { Cell } from './pathplan'
-import type { Pose } from './pathfollow'
+import { orbitPos, orbitStep, type Pose } from './pathfollow'
 
 interface Props { w: number; h: number; cell: number; box: Cell[]; path: Cell[]; goal: Cell; pose: Pose; onFail: () => void }
 
@@ -50,8 +50,18 @@ export default function PathFollow3D(p: Props) {
     scene.add(g)
     robot.current = g
     const cam = new THREE.PerspectiveCamera(35, 1, 0.05, 50)
-    cam.position.set(0, Math.max(W, H) * 1.1, Math.max(W, H) * 1.2)
-    cam.lookAt(0, 0, 0)
+    let orbit = { yaw: 0, pitch: 0.75 }
+    const R = Math.max(W, H) * 1.6
+    const aim = () => { cam.position.set(...orbitPos(orbit, R)); cam.lookAt(0, 0, 0) }
+    aim()
+    // Drag (mouse or one finger) orbits; touch-action none on the canvas keeps the page from scrolling mid-drag.
+    let last: { x: number; y: number } | null = null
+    const cv = r.domElement
+    cv.style.touchAction = 'none'
+    const down = (e: PointerEvent) => { last = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId) }
+    const move = (e: PointerEvent) => { if (!last) return; orbit = orbitStep(orbit, e.clientX - last.x, e.clientY - last.y); last = { x: e.clientX, y: e.clientY }; aim(); draw.current() }
+    const up = () => { last = null }
+    cv.addEventListener('pointerdown', down); cv.addEventListener('pointermove', move); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up)
     const size = () => { const w = box.clientWidth || 320; const h = Math.round(w * 0.62); r.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix() }
     draw.current = () => r.render(scene, cam)
     const lost = (e: Event) => { e.preventDefault(); fail.current() }
@@ -59,7 +69,7 @@ export default function PathFollow3D(p: Props) {
     const ro = new ResizeObserver(() => { size(); draw.current() })
     ro.observe(box)
     size()
-    return () => { ro.disconnect(); r.domElement.removeEventListener('webglcontextlost', lost); r.dispose(); box.removeChild(r.domElement); robot.current = null; draw.current = () => {} }
+    return () => { cv.removeEventListener('pointerdown', down); cv.removeEventListener('pointermove', move); cv.removeEventListener('pointerup', up); cv.removeEventListener('pointercancel', up); ro.disconnect(); r.domElement.removeEventListener('webglcontextlost', lost); r.dispose(); box.removeChild(r.domElement); robot.current = null; draw.current = () => {} }
   }, [p.w, p.h, p.cell, p.box, p.path, p.goal])
 
   useEffect(() => {
