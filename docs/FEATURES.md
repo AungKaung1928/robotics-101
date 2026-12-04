@@ -23,5 +23,6 @@
 | `#/0/meet` 3D view | "See it in 3D" button under the find-it figure loads a three.js view in its own chunk; drag to orbit, tap a part or use the parts list. No WebGL or a lost context brings back the flat drawing with progress kept. verify.mjs checks the button; the 3D checks themselves run in headless Chrome with software GL |
 | `#/0/move` `#/0/sense` `#/0/act` `#/0/simwhat` `#/0/simpick` | chapter numbers 0.2, 0.3, 0.5, 0.7, 0.8 |
 | other Level 0-5 and EP routes | the per-route checks in `scripts/verify.mjs` (the full list lives there: 58 routes, each in EN and JA) |
+| `/THIRD_PARTY_LICENSES.txt` | license text of every bundled npm package (react, react-dom, scheduler, three) plus a pointer to the font OFL; verify.mjs checks it is served and names every package in `dependencies` plus scheduler |
 
 Every page: `<html lang>` matches the language, no sideways scroll in a 390 px frame.
