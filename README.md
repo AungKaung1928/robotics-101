@@ -45,3 +45,5 @@ The seven patrol chapters (Levels 3-4) and the numbers they show:
 MIT
 
 Built with help from an AI coding assistant.
+
+Third-party licenses: THIRD_PARTY_LICENSES.txt (served at /THIRD_PARTY_LICENSES.txt); Burmese font license: fonts/NotoSansMyanmar-OFL.txt.
