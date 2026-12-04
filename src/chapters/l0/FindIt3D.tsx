@@ -1,5 +1,6 @@
 // The only file that imports three (loaded lazily by FindIt.tsx). Shapes come from findit3d.ts.
 import { useEffect, useRef } from 'react'
+import { intervalStats, perfOn, PERF_WINDOW_MS } from '../../dev/perfStats'
 import * as THREE from 'three'
 import { moving, pulseScale, PULSE_MS, scanRadius, SCAN_MS, WOBBLE_MS, wobbleYaw } from '../../anim/findit3d'
 import { BASE_TO_SCAN } from '../../content/world'
@@ -90,10 +91,23 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
     let yaw = 0.7
     let pitch = 0.35
     let frame = 0
+    let drag: { x: number; y: number; moved: boolean } | null = null
     let lastSig = ''
     let t0 = -Infinity
-    const draw = () => {
+    // ?perf=1 only: frame intervals while the learner drags (phone test, docs/PHONE_TEST.md)
+    const perf = perfOn(location.search) ? { d: [] as number[], last: -1, sum: 0, out: document.createElement('output') } : null
+    if (perf) { perf.out.className = 'findit-perf'; perf.out.dataset.k = 'findit-perf'; perf.out.textContent = 'perf: drag 10 s'; el.appendChild(perf.out) }
+    const draw = (ts?: number) => {
       frame = 0
+      if (perf && drag && ts !== undefined && perf.sum < PERF_WINDOW_MS) {
+        if (perf.last >= 0) { perf.d.push(ts - perf.last); perf.sum += ts - perf.last }
+        perf.last = ts
+        if (perf.sum < PERF_WINDOW_MS) perf.out.textContent = `perf: ${(perf.sum / 1000).toFixed(1)} / 10 s`
+        else {
+          const r = intervalStats(perf.d)
+          perf.out.textContent = `frames ${r.frames} | p50 ${r.p50.toFixed(1)} | p95 ${r.p95.toFixed(1)} | max ${r.max.toFixed(1)} ms`
+        }
+      }
       const r = 0.75
       camera.position.set(r * Math.cos(pitch) * Math.sin(yaw), 0.09 + r * Math.sin(pitch), r * Math.cos(pitch) * Math.cos(yaw))
       camera.lookAt(0, 0.09, 0)
@@ -118,7 +132,7 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
       const rs = ss ? Math.max(scanRadius(t, reduced), 1e-3) : 1
       scan.scale.set(rs, rs, 1)
       renderer.render(scene, camera)
-      if (moving(t, Math.max(PULSE_MS, WOBBLE_MS, SCAN_MS), reduced)) request()
+      if (moving(t, Math.max(PULSE_MS, WOBBLE_MS, SCAN_MS), reduced) || (perf && drag && perf.sum < PERF_WINDOW_MS)) request()
     }
     const request = () => { if (!frame) frame = requestAnimationFrame(draw) }
     api.current = { update: request }
@@ -136,8 +150,7 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
     fit()
 
     const cv = renderer.domElement
-    let drag: { x: number; y: number; moved: boolean } | null = null
-    const down = (e: PointerEvent) => { if (e.button !== 0) return; drag = { x: e.clientX, y: e.clientY, moved: false }; cv.setPointerCapture(e.pointerId) }
+    const down = (e: PointerEvent) => { if (e.button !== 0) return; drag = { x: e.clientX, y: e.clientY, moved: false }; if (perf) perf.last = -1; cv.setPointerCapture(e.pointerId) }
     const move = (e: PointerEvent) => {
       if (!drag) return
       const dx = e.clientX - drag.x
@@ -181,6 +194,7 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
       renderer.dispose()
       renderer.forceContextLoss() // free the context now, not at GC (the lost listener is already removed)
       cv.remove()
+      perf?.out.remove()
       api.current = null
     }
   }, [])
