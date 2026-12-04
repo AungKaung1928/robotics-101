@@ -401,8 +401,8 @@
  "core:grid.add": {
   "status": "pass",
   "en": "Add scan",
-  "my": "Add scan",
-  "back": "Add scan"
+  "my": "scan ထည့်",
+  "back": "(r11 manual fix: UI verb style of my-glossary uiVerbs; no blind re-check)"
  },
  "core:grid.between": {
   "status": "pass",
@@ -449,8 +449,8 @@
  "core:grid.lines.2": {
   "status": "pass",
   "en": "Press Add scan: the robot scans from each waypoint in turn and the map fills in.",
-  "my": "Add scan ကို နှိပ်ပါ- စက်ရုပ်က waypoint တစ်ခုစီကနေ အလှည့်ကျ scan ဖတ်ပြီး မြေပုံ ဆွဲသွားပါလိမ့်မယ်။",
-  "back": "Click Add scan: The robot will scan in turns from each waypoint and build the map."
+  "my": "“scan ထည့်” ကို နှိပ်ပါ- စက်ရုပ်က waypoint တစ်ခုစီကနေ အလှည့်ကျ scan ဖတ်ပြီး မြေပုံ ဆွဲသွားပါလိမ့်မယ်။",
+  "back": "(r11 manual fix: button name follows core:grid.add; no blind re-check)"
  },
  "core:grid.model": {
   "status": "pass",
