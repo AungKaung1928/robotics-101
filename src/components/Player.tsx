@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Strings } from '../i18n'
 import { advance, stepEvent } from '../lib/timeline'
+import { keepFocus } from '../lib/keepFocus'
 
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -29,7 +30,8 @@ export default function Player({ t, setT, end, events, speed, autoplay = false, 
     id = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(id)
   }, [playing, speed, end, setT])
-  const step = (dir: -1 | 1) => { setPlaying(false); setT(stepEvent(events, t, dir)) }
+  // Reaching the first/last event disables the focused Back/Next: keepFocus holds focus in the group so ← / → stay here.
+  const step = (dir: -1 | 1, el: HTMLElement) => { setPlaying(false); setT(stepEvent(events, t, dir)); keepFocus(el) }
   const atEnd = t >= end - 1e-9
   return (
     <div className="stepper" role="group" aria-label={s.player.label} onKeyDown={(e) => {
@@ -37,12 +39,12 @@ export default function Player({ t, setT, end, events, speed, autoplay = false, 
       e.stopPropagation() // inside the Player, ← / → belong to the scenario; the page's chapter arrows must not also fire
       if ((e.target as HTMLElement).classList.contains('scrub')) return // the range input moves itself
       e.preventDefault()
-      step(e.key === 'ArrowLeft' ? -1 : 1)
+      step(e.key === 'ArrowLeft' ? -1 : 1, e.target as HTMLElement)
     }}>
-      <button type="button" onClick={() => step(-1)} disabled={t <= Math.min(...events) + 1e-9}>← {s.back}</button>
+      <button type="button" onClick={(e) => step(-1, e.currentTarget)} disabled={t <= Math.min(...events) + 1e-9}>← {s.back}</button>
       <button type="button" disabled={still} aria-pressed={playing}
         onClick={() => { if (!playing && atEnd) setT(0); setPlaying(!playing) }}>{playing ? s.player.pause : s.player.play}</button>
-      <button type="button" onClick={() => step(1)} disabled={t >= Math.max(...events) - 1e-9}>{s.next} →</button>
+      <button type="button" onClick={(e) => step(1, e.currentTarget)} disabled={t >= Math.max(...events) - 1e-9}>{s.next} →</button>
       <input className="scrub" type="range" min={0} max={end} step={end / 200} value={t} aria-label={s.player.scrub}
         onChange={(e) => { setPlaying(false); setT(Number(e.target.value)) }} />
       <span className="caption" data-k="step">{caption}</span>

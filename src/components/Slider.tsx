@@ -10,7 +10,7 @@ export default function Slider(p: {
   return (
     <label className={p.hint ? "slider has-hint" : "slider"}>
       <span>{p.label} <output>{(p.fmt ?? String)(p.value)}</output></span>
-      <input type="range" min={p.min} max={p.max} step={p.step} value={p.value}
+      <input type="range" aria-label={p.label} min={p.min} max={p.max} step={p.step} value={p.value}
         onChange={(e) => { setTouched(true); p.onChange(Number(e.target.value)) }} />
       {p.hint && !touched && <em className="hint" aria-hidden="true">{p.hint}</em>}
       {pct !== null && <i className="mark" style={{ left: `${pct}%` }} aria-hidden="true" />}
