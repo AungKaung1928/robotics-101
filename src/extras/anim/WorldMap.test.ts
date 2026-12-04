@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { castRay } from './raycast'
-import { FILL, PATH, ROOM, rayLen } from './WorldMap'
+import { FILL, PATH, ROOM, poseAt, rayLen } from './WorldMap'
 
 const grid = ROOM.map((s) => [...s].map((ch) => ch === '#'))
 
@@ -25,5 +25,19 @@ describe('WorldMap fills', () => {
     expect(ratio(FILL.free, FILL.unknown)).toBeGreaterThanOrEqual(3)
     expect(ratio(FILL.occupied, FILL.free)).toBeGreaterThanOrEqual(3)
     expect(lum(FILL.occupied)).toBeLessThan(lum(FILL.unknown))
+  })
+})
+
+describe('WorldMap drive', () => {
+  it('stops at each waypoint and is halfway between them at t + 0.5', () => {
+    expect(poseAt(PATH, 0)).toEqual(PATH[0])
+    expect(poseAt(PATH, 1.5)).toEqual({ x: (PATH[1].x + PATH[2].x) / 2, y: (PATH[1].y + PATH[2].y) / 2 })
+    expect(poseAt(PATH, 99)).toEqual(PATH.at(-1))
+  })
+  it('the drive never passes through a wall cell', () => {
+    for (let t = 0; t <= PATH.length - 1; t += 0.01) {
+      const p = poseAt(PATH, t)
+      expect(grid[Math.floor(p.y)][Math.floor(p.x)], `t=${t.toFixed(2)}`).toBe(false)
+    }
   })
 })

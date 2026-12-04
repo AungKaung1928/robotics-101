@@ -22,7 +22,8 @@ export default function WorldMap({ t }: { t: Strings }) {
   const end = frames.length - 1
   const [now, setNow] = useState(() => (still() ? end : 0))
   const i = Math.min(end, Math.max(0, Math.floor(now)))
-  const { pose, map } = frames[i]
+  const { map } = frames[i] // the map changes only at a stop (one scan per stop)
+  const pose = poseAt(PATH, now) // the robot and its rays move between stops
   const rays = Array.from({ length: RAYS }, (_, k) => {
     const a = (2 * Math.PI * k) / RAYS
     const { hit } = castRay(grid, pose.x, pose.y, a, RANGE)
@@ -57,4 +58,12 @@ export function rayLen(p: { x: number; y: number }, a: number, hit: { c: number;
   const tx = dx === 0 ? -Infinity : ((dx > 0 ? hit.c : hit.c + 1) - p.x) / dx
   const ty = dy === 0 ? -Infinity : ((dy > 0 ? hit.r : hit.r + 1) - p.y) / dy
   return Math.max(tx, ty)
+}
+
+/** Robot position at Player time `now` (1 s per stop): straight line from stop floor(now) toward the next one. */
+export function poseAt(path: { x: number; y: number }[], now: number): { x: number; y: number } {
+  const i = Math.min(path.length - 1, Math.max(0, Math.floor(now)))
+  if (i === path.length - 1) return path[i]
+  const f = Math.min(1, Math.max(0, now - i)), a = path[i], b = path[i + 1]
+  return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f }
 }
