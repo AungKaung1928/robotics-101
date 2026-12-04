@@ -6,6 +6,7 @@ import '../l1/l1.css'
 import { GOAL, H, START, W, cellOf, initialWalls, inGoal, key, nearWall, pathCost, scenario, steps, type Order } from './bfs'
 import { BFS_STRINGS } from './bfs.strings'
 import './ep.css'
+import VerdictMascot from '../../extras/mascot/VerdictMascot'
 
 const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 const CS = 40 // px per cell in the SVG
@@ -46,6 +47,7 @@ export default function BfsChapter({ t }: { t: Strings }) {
   const cost = order === 'cost'
   return (
     <>
+      <VerdictMascot t={t} />
       <div className="figure">
         <svg className="ep-bfs" viewBox={`0 0 ${W * CS} ${H * CS}`} role="group" aria-label={s.figLabel}>
           {Array.from({ length: W * H }, (_, k) => {
