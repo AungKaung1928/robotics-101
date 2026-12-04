@@ -4,7 +4,7 @@ import { STRINGS } from '../../i18n'
 import WorldMap from './WorldMap'
 import { WORLDMAP_STRINGS as W } from './worldmap.strings'
 
-const occupied = (html: string) => (html.match(/fill="var\(--ink, #334\)"/g) ?? []).length
+const occupied = (html: string) => (html.match(/fill="#15191a"/g) ?? []).length
 
 describe('WorldMap page', () => {
   afterEach(() => vi.unstubAllGlobals())

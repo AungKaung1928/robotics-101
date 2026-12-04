@@ -9,6 +9,9 @@ import type { WORLDMAP_STRINGS } from './worldmap.strings'
 export const ROOM = ['##########', '#....#...#', '#....#...#', '#........#', '#..##....#', '##########']
 export const PATH = [{ x: 1.5, y: 1.5 }, { x: 2.5, y: 3.5 }, { x: 5.5, y: 3.5 }, { x: 7.5, y: 2.5 }, { x: 7.5, y: 4.5 }]
 const RAYS = 36, RANGE = 4, CELL = 24
+// Map fills stay the same in both themes (map_server / RViz convention: free white, occupied black, unknown grey);
+// every pair >= 3:1 (WCAG 1.4.11), checked in WorldMap.test.ts.
+export const FILL = { occupied: '#15191a', free: '#ffffff', unknown: '#767676' }
 
 const grid = ROOM.map((s) => [...s].map((ch) => ch === '#'))
 const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -32,13 +35,13 @@ export default function WorldMap({ t, w }: { t: Strings; w: typeof WORLDMAP_STRI
       <svg viewBox={`0 0 ${grid[0].length * CELL} ${grid.length * CELL}`} role="img" aria-label={w.figure} style={{ width: '100%', maxWidth: 480, height: 'auto' }}>
         {map.map((row, r) => row.map((v, c) => (
           <rect key={`${r}-${c}`} x={c * CELL} y={r * CELL} width={CELL - 1} height={CELL - 1} rx={3}
-            fill={v === 1 ? 'var(--ink, #334)' : v === 0 ? 'var(--paper, #fff)' : 'var(--line, #ccd)'} />
+            fill={v === 1 ? FILL.occupied : v === 0 ? FILL.free : FILL.unknown} />
         )))}
         {rays.map((ry, k) => (
           <line key={k} x1={pose.x * CELL} y1={pose.y * CELL} x2={ry.x2 * CELL} y2={ry.y2 * CELL}
-            stroke="var(--robot, #e07a8f)" strokeOpacity={ry.hit ? 0.7 : 0.25} strokeWidth={1} />
+            stroke="var(--ray)" strokeOpacity={ry.hit ? 0.7 : 0.25} strokeWidth={1} />
         ))}
-        <circle cx={pose.x * CELL} cy={pose.y * CELL} r={CELL * 0.35} fill="var(--robot, #e07a8f)" stroke="var(--ink, #334)" strokeWidth={2} />
+        <circle cx={pose.x * CELL} cy={pose.y * CELL} r={CELL * 0.35} fill="var(--robot)" stroke="#ffffff" strokeWidth={2} />
       </svg>
       <p className="worldmap-legend">{w.legend}</p>
       <Player t={now} setT={setNow} end={end} events={frames.map((_, k) => k)} speed={1} pauseAtSteps caption={caption} s={t} />
