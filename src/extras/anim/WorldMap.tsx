@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
 import Player from '../../anim/Player'
-import { stringsFor, type Strings } from '../../i18n'
+import type { Strings } from '../../i18n'
 import { castRay } from './raycast'
 import { buildTimeline } from './worldmap'
-import { WORLDMAP_STRINGS } from './worldmap.strings'
+import type { WORLDMAP_STRINGS } from './worldmap.strings'
 
 // Room: '#' = wall. Waypoints in cell units (cell centres). Range 4 cells so the map fills over several stops.
 export const ROOM = ['##########', '#....#...#', '#....#...#', '#........#', '#..##....#', '##########']
@@ -13,8 +13,8 @@ const RAYS = 36, RANGE = 4, CELL = 24
 const grid = ROOM.map((s) => [...s].map((ch) => ch === '#'))
 const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export default function WorldMap({ t }: { t: Strings }) {
-  const w = stringsFor(WORLDMAP_STRINGS, t, 'extras.worldmap.WORLDMAP_STRINGS')
+// w = WORLDMAP_STRINGS resolved for the reader's language by the hosting chapter (stringsFor ids must name a chapters/*/ file, i18n.ids.test.ts).
+export default function WorldMap({ t, w }: { t: Strings; w: typeof WORLDMAP_STRINGS.en }) {
   const frames = useMemo(() => buildTimeline(grid, PATH, RAYS, RANGE), [])
   const end = frames.length - 1
   const [now, setNow] = useState(() => (still() ? end : 0))
