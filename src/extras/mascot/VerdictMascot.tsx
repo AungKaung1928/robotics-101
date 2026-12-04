@@ -12,6 +12,7 @@ export default function VerdictMascot({ t }: { t: Strings }) {
   const [hidden, setHidden] = useState(mascotHidden)
   const [cheer, setCheer] = useState(0)
   const [oops, setOops] = useState(0)
+  const [think, setThink] = useState(false) // learner touched the chapter, no new verdict yet
   const [own, setOwn] = useState(false) // the chapter already shows its own robot: stay out of the way
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -28,19 +29,25 @@ export default function VerdictMascot({ t }: { t: Strings }) {
       const ch = changedVerdicts(prev, vs) // react to the verdict that changed, not the last one in the DOM
       prev = snap(vs)
       if (!ch.length) return
+      setThink(false)
       const m = moodFor(ch)
       if (m === 'oops') setOops((n) => n + 1)
       else if (m === 'happy' || m === 'cheering') setCheer((n) => n + 1)
     }
     const obs = new MutationObserver(read)
     obs.observe(main, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] })
-    return () => obs.disconnect()
+    const touch = (e: Event) => { if (!(e.target as Element | null)?.closest?.('.verdict-mascot')) setThink(true) }
+    main.addEventListener('input', touch)
+    main.addEventListener('pointerdown', touch)
+    const away = () => setThink(false) // a new chapter starts idle
+    window.addEventListener('hashchange', away)
+    return () => { obs.disconnect(); main.removeEventListener('input', touch); main.removeEventListener('pointerdown', touch); window.removeEventListener('hashchange', away) }
   }, [])
   const toggle = () => { setMascotHidden(!hidden); setHidden(!hidden) }
   if (own) return <div className="verdict-mascot" ref={ref} hidden />
   return (
     <div className="verdict-mascot" ref={ref}>
-      {!hidden && <Mascot cheer={cheer} oops={oops} label={s.label} />}
+      {!hidden && <Mascot cheer={cheer} oops={oops} thinking={think} label={s.label} />}
       <button type="button" onClick={toggle}>{hidden ? s.show : s.hide}</button>
     </div>
   )
