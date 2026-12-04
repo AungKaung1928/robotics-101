@@ -15,10 +15,12 @@ export default function VerdictMascot({ t }: { t: Strings }) {
   useEffect(() => {
     const main = ref.current?.closest('main')
     if (!main) return
-    let last = ''
+    const list = (): Verdict[] => [...main.querySelectorAll('.verdict')].map((el) => ({ ok: el.classList.contains('ok'), k: el.getAttribute('data-k') }))
+    const sigOf = (vs: Verdict[]) => vs.map((v) => `${v.ok}${v.k}`).join()
+    let last = sigOf(list()) // verdicts already on the page at mount (e.g. "not yet") are the baseline, not a learner answer
     const read = () => {
-      const vs: Verdict[] = [...main.querySelectorAll('.verdict')].map((el) => ({ ok: el.classList.contains('ok'), k: el.getAttribute('data-k') }))
-      const sig = vs.map((v) => `${v.ok}${v.k}`).join()
+      const vs = list()
+      const sig = sigOf(vs)
       if (sig === last) return
       last = sig
       const m = moodFor(vs)
