@@ -1,0 +1,55 @@
+import { useMemo, useState } from 'react'
+import Player from '../../anim/Player'
+import { stringsFor, type Strings } from '../../i18n'
+import { castRay } from './raycast'
+import { buildTimeline } from './worldmap'
+import { WORLDMAP_STRINGS } from './worldmap.strings'
+
+// Room: '#' = wall. Waypoints in cell units (cell centres). Range 4 cells so the map fills over several stops.
+export const ROOM = ['##########', '#....#...#', '#....#...#', '#........#', '#..##....#', '##########']
+export const PATH = [{ x: 1.5, y: 1.5 }, { x: 2.5, y: 3.5 }, { x: 5.5, y: 3.5 }, { x: 7.5, y: 2.5 }, { x: 7.5, y: 4.5 }]
+const RAYS = 36, RANGE = 4, CELL = 24
+
+const grid = ROOM.map((s) => [...s].map((ch) => ch === '#'))
+const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+
+export default function WorldMap({ t }: { t: Strings }) {
+  const w = stringsFor(WORLDMAP_STRINGS, t, 'extras.worldmap.WORLDMAP_STRINGS')
+  const frames = useMemo(() => buildTimeline(grid, PATH, RAYS, RANGE), [])
+  const end = frames.length - 1
+  const [now, setNow] = useState(() => (still() ? end : 0))
+  const i = Math.min(end, Math.max(0, Math.floor(now)))
+  const { pose, map } = frames[i]
+  const rays = Array.from({ length: RAYS }, (_, k) => {
+    const a = (2 * Math.PI * k) / RAYS
+    const { hit } = castRay(grid, pose.x, pose.y, a, RANGE)
+    const d = hit ? Math.min(RANGE, rayLen(pose, a, hit)) : RANGE
+    return { x2: pose.x + d * Math.cos(a), y2: pose.y + d * Math.sin(a), hit: !!hit }
+  })
+  const caption = w.caption.replace('{n}', String(i + 1)).replace('{total}', String(frames.length))
+  return (
+    <figure className="worldmap" aria-label={w.title}>
+      <svg viewBox={`0 0 ${grid[0].length * CELL} ${grid.length * CELL}`} role="img" aria-label={w.figure} style={{ width: '100%', maxWidth: 480, height: 'auto' }}>
+        {map.map((row, r) => row.map((v, c) => (
+          <rect key={`${r}-${c}`} x={c * CELL} y={r * CELL} width={CELL - 1} height={CELL - 1} rx={3}
+            fill={v === 1 ? 'var(--ink, #334)' : v === 0 ? 'var(--paper, #fff)' : 'var(--line, #ccd)'} />
+        )))}
+        {rays.map((ry, k) => (
+          <line key={k} x1={pose.x * CELL} y1={pose.y * CELL} x2={ry.x2 * CELL} y2={ry.y2 * CELL}
+            stroke="var(--robot, #e07a8f)" strokeOpacity={ry.hit ? 0.7 : 0.25} strokeWidth={1} />
+        ))}
+        <circle cx={pose.x * CELL} cy={pose.y * CELL} r={CELL * 0.35} fill="var(--robot, #e07a8f)" stroke="var(--ink, #334)" strokeWidth={2} />
+      </svg>
+      <p className="worldmap-legend">{w.legend}</p>
+      <Player t={now} setT={setNow} end={end} events={frames.map((_, k) => k)} speed={1} pauseAtSteps caption={caption} s={t} />
+    </figure>
+  )
+}
+
+// Distance from the pose to where the ray enters the hit cell (slab entry), so the line ends on the wall face.
+export function rayLen(p: { x: number; y: number }, a: number, hit: { c: number; r: number }): number {
+  const dx = Math.cos(a), dy = Math.sin(a)
+  const tx = dx === 0 ? -Infinity : ((dx > 0 ? hit.c : hit.c + 1) - p.x) / dx
+  const ty = dy === 0 ? -Infinity : ((dy > 0 ? hit.r : hit.r + 1) - p.y) / dy
+  return Math.max(tx, ty)
+}
