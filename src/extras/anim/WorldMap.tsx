@@ -33,6 +33,8 @@ export default function WorldMap({ t }: { t: Strings }) {
   return (
     <figure className="worldmap" aria-label={w.title}>
       <svg viewBox={`0 0 ${grid[0].length * CELL} ${grid.length * CELL}`} role="img" aria-label={w.figure} style={{ width: '100%', maxWidth: 480, height: 'auto' }}>
+        {/* unknown-grey backing: the 1 px gaps between cells become grid lines, so free (white) cells keep an edge on a light page */}
+        <rect width={grid[0].length * CELL} height={grid.length * CELL} fill={FILL.unknown} />
         {map.map((row, r) => row.map((v, c) => (
           <rect key={`${r}-${c}`} x={c * CELL} y={r * CELL} width={CELL - 1} height={CELL - 1} rx={3}
             fill={v === 1 ? FILL.occupied : v === 0 ? FILL.free : FILL.unknown} />
