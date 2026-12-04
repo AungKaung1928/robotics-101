@@ -91,8 +91,8 @@
  "core:chapters.costmap": {
   "status": "pass",
   "en": "Costmap inflation",
-  "my": "costmap inflation",
-  "back": "costmap inflation"
+  "my": "costmap: inflation နဲ့ ဇုန်ချဲ့ခြင်း",
+  "back": "(313a771 manual fix, synced r11; no blind re-check)"
  },
  "core:chapters.detect": {
   "status": "pass",
@@ -109,8 +109,8 @@
  "core:chapters.grid": {
   "status": "pass",
   "en": "Occupancy grid",
-  "my": "Occupancy grid",
-  "back": "Occupancy grid"
+  "my": "Occupancy grid မြေပုံ",
+  "back": "(313a771 manual fix, synced r11; no blind re-check)"
  },
  "core:chapters.scan": {
   "status": "pass",
@@ -121,8 +121,8 @@
  "core:chapters.tf": {
   "status": "pass",
   "en": "The TF tree",
-  "my": "TF tree",
-  "back": "TF tree"
+  "my": "TF သစ်ပင်ပုံ",
+  "back": "(313a771 manual fix, synced r11; no blind re-check)"
  },
  "core:costmap.cost": {
   "status": "pass",
@@ -401,8 +401,8 @@
  "core:grid.add": {
   "status": "pass",
   "en": "Add scan",
-  "my": "Add scan",
-  "back": "Add scan"
+  "my": "scan ထည့်",
+  "back": "(r11 manual fix: UI verb style of my-glossary uiVerbs; no blind re-check)"
  },
  "core:grid.between": {
   "status": "pass",
@@ -449,8 +449,8 @@
  "core:grid.lines.2": {
   "status": "pass",
   "en": "Press Add scan: the robot scans from each waypoint in turn and the map fills in.",
-  "my": "Add scan ကို နှိပ်ပါ- စက်ရုပ်က waypoint တစ်ခုစီကနေ အလှည့်ကျ scan ဖတ်ပြီး မြေပုံ ဆွဲသွားပါလိမ့်မယ်။",
-  "back": "Click Add scan: The robot will scan in turns from each waypoint and build the map."
+  "my": "“scan ထည့်” ကို နှိပ်ပါ- စက်ရုပ်က waypoint တစ်ခုစီကနေ အလှည့်ကျ scan ဖတ်ပြီး မြေပုံ ဆွဲသွားပါလိမ့်မယ်။",
+  "back": "(r11 manual fix: button name follows core:grid.add; no blind re-check)"
  },
  "core:grid.model": {
   "status": "pass",
@@ -5964,8 +5964,8 @@
  },
  "l2/params:runtimeNote": {
   "status": "pass-alt",
-  "en": "Trap: this node reads the parameter once, at start-up (tf_anomaly_detector.cpp:13-14). ros2 param set at runtime changes the stored value but not what the node does. Restart it, or the node needs a parameter callback. Checked on the real node: after ros2 param set to 1.0 it still flags a 0.93 m jump against 0.50 m.",
-  "my": "ထောင်ချောက်: ဒီ node က parameter ကို စတင်ချိန်မှာ တစ်ကြိမ်ပဲ ဖတ်ပါတယ် (tf_anomaly_detector.cpp:13-14)။ အလုပ်လုပ်နေချိန်မှာ ros2 param set လုပ်ရင် သိမ်းထားတဲ့ တန်ဖိုးကို ပြောင်းပေမယ့် node လုပ်ပုံကို မပြောင်းပါဘူး။ node ကို ပြန်စပါ၊ ဒါမှမဟုတ် node မှာ parameter callback တစ်ခု လိုပါတယ်။ တကယ့် node ပေါ်မှာ စစ်ပြီးပါပြီ၊ ros2 param set နဲ့ 1.0 ပြောင်းပြီးနောက်မှာတောင် 0.50 m နဲ့ နှိုင်းယှဉ်ပြီး 0.93 m ခုန်တာကို သတိပေးနေဆဲ ဖြစ်ပါတယ်။",
+  "en": "Trap: this node reads the parameter once, at start-up (tf_anomaly_detector.cpp:12-16). ros2 param set at runtime changes the stored value but not what the node does. Restart it, or the node needs a parameter callback. Checked on the real node: after ros2 param set to 1.0 it still flags a 0.93 m jump against 0.50 m.",
+  "my": "ထောင်ချောက်: ဒီ node က parameter ကို စတင်ချိန်မှာ တစ်ကြိမ်ပဲ ဖတ်ပါတယ် (tf_anomaly_detector.cpp:12-16)။ အလုပ်လုပ်နေချိန်မှာ ros2 param set လုပ်ရင် သိမ်းထားတဲ့ တန်ဖိုးကို ပြောင်းပေမယ့် node လုပ်ပုံကို မပြောင်းပါဘူး။ node ကို ပြန်စပါ၊ ဒါမှမဟုတ် node မှာ parameter callback တစ်ခု လိုပါတယ်။ တကယ့် node ပေါ်မှာ စစ်ပြီးပါပြီ၊ ros2 param set နဲ့ 1.0 ပြောင်းပြီးနောက်မှာတောင် 0.50 m နဲ့ နှိုင်းယှဉ်ပြီး 0.93 m ခုန်တာကို သတိပေးနေဆဲ ဖြစ်ပါတယ်။",
   "back": "Trap: this node reads the parameter only once, at start-up (tf_anomaly_detector.cpp:13-14). If you run ros2 param set while it is running, the stored value changes but the node's behavior does not change. Restart the node, or the node needs a parameter callback. Checked on the real node: even after changing to 1.0 with ros2 param set, it still warns about a 0.93 m jump, comparing against 0.50 m."
  },
  "l2/params:solved": {
