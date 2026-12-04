@@ -20,6 +20,7 @@ import { LEVEL_BODY, courseNeighbour, keyPage, levelPage, readingIndex, type Lev
 import { markCompleted, markVisited } from './lib/progress'
 import { CHAPTERS, parseRoute, type ChapterId } from './lib/route'
 import { store } from './lib/store'
+import { completesChapter } from './lib/completion'
 
 const BODY: Record<ChapterId, typeof ScanChapter> = { bringup: BringupChapter, tf: TfChapter, scan: ScanChapter, detect: DetectChapter, grid: GridChapter, costmap: CostmapChapter, goal: GoalChapter }
 
@@ -44,11 +45,10 @@ export default function App() {
     const id = route.page === 'chapter' ? route.id : lvl?.meta.id
     if (!id) return
     markVisited(store, id)
-    // Completed = the chapter's own check shows a right answer (every check renders .verdict.ok then).
-    // Side quizzes (find-it, spin, predict-first) also render .verdict.ok but do not complete the chapter.
+    // Completed = the chapter's own check or challenge shows a right answer (rule in lib/completion).
     const main = document.querySelector('main.chapter')
     if (!main) return
-    const obs = new MutationObserver(() => { if (main.querySelector('.verdict.ok:not([data-k="findit"]):not([data-k="spin"]):not([data-k="predict"])')) { markCompleted(store, id); obs.disconnect() } })
+    const obs = new MutationObserver(() => { if ([...main.querySelectorAll('.verdict.ok')].some((el) => completesChapter(el.getAttribute('data-k')))) { markCompleted(store, id); obs.disconnect() } })
     obs.observe(main, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] })
     return () => obs.disconnect()
   }, [route, lvl])
