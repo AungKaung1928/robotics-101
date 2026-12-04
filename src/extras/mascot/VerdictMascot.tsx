@@ -12,6 +12,7 @@ export default function VerdictMascot({ t }: { t: Strings }) {
   const [hidden, setHidden] = useState(mascotHidden)
   const [cheer, setCheer] = useState(0)
   const [oops, setOops] = useState(0)
+  const [own, setOwn] = useState(false) // the chapter already shows its own robot: stay out of the way
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const main = ref.current?.closest('main')
@@ -19,7 +20,10 @@ export default function VerdictMascot({ t }: { t: Strings }) {
     const list = (): (readonly [Element, Verdict])[] => [...main.querySelectorAll('.verdict')].map((el) => [el, { ok: el.classList.contains('ok'), k: el.getAttribute('data-k') }] as const)
     const snap = (vs: (readonly [Element, Verdict])[]) => new Map(vs.map(([el, v]) => [el, `${v.ok}${v.k}`]))
     let prev = snap(list()) // verdicts already on the page at mount (e.g. "not yet") are the baseline, not a learner answer
+    const hasOwn = () => [...main.querySelectorAll('svg.mascot')].some((el) => !el.closest('.verdict-mascot'))
+    setOwn(hasOwn())
     const read = () => {
+      setOwn(hasOwn())
       const vs = list()
       const ch = changedVerdicts(prev, vs) // react to the verdict that changed, not the last one in the DOM
       prev = snap(vs)
@@ -33,6 +37,7 @@ export default function VerdictMascot({ t }: { t: Strings }) {
     return () => obs.disconnect()
   }, [])
   const toggle = () => { setMascotHidden(!hidden); setHidden(!hidden) }
+  if (own) return <div className="verdict-mascot" ref={ref} hidden />
   return (
     <div className="verdict-mascot" ref={ref}>
       {!hidden && <Mascot cheer={cheer} oops={oops} label={s.label} />}
