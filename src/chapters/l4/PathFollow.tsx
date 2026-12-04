@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { Component, lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { chooseView } from '../l0/findit3d'
 import { stringsFor, type Strings } from '../../i18n'
 import { planPath, type Cell } from './pathplan'
 import { pathDuration, poseAt } from './pathfollow'
@@ -9,6 +10,19 @@ export const BOX: Cell[] = [{ x: 3, y: 1 }, { x: 4, y: 1 }, { x: 3, y: 2 }, { x:
 export const START: Cell = { x: 1, y: 2 }
 export const GOAL: Cell = { x: 6, y: 2 }
 const blocked = (c: Cell) => BOX.some((b) => b.x === c.x && b.y === c.y)
+// three.js lives only in the lazy chunk; the flat SVG is the Suspense fallback and the failure view.
+const PathFollow3D = lazy(() => import('./PathFollow3D'))
+class Guard extends Component<{ onFail: () => void; children: ReactNode }, { bad: boolean }> {
+  state = { bad: false }
+  static getDerivedStateFromError() { return { bad: true } }
+  componentDidCatch() { this.props.onFail() }
+  render() { return this.state.bad ? null : this.props.children }
+}
+const hasWebGL = () => chooseView(() => {
+  const gl = document.createElement('canvas').getContext('webgl2') ?? document.createElement('canvas').getContext('webgl')
+  gl?.getExtension('WEBGL_lose_context')?.loseContext()
+  return gl
+})
 const U = 30 // px per cell
 const fill = (s: string, n: number) => s.replace('{n}', String(n))
 
@@ -20,6 +34,8 @@ export default function PathFollow({ t }: { t: Strings }) {
   const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
   const [tSec, setT] = useState(reduced ? total : 0)
   const [playing, setPlaying] = useState(false)
+  const [view3d, setView3d] = useState(false)
+  const [failed, setFailed] = useState(false)
   useEffect(() => {
     if (!playing) return
     let id = 0, last = performance.now()
@@ -39,7 +55,8 @@ export default function PathFollow({ t }: { t: Strings }) {
     <section className="pathfollow" aria-labelledby="pathfollow-h">
       <p className="group-h" id="pathfollow-h">{s.head}</p>
       <p>{s.intro}</p>
-      <div className="figure">
+      {view3d && !failed && <Guard onFail={() => setFailed(true)}><Suspense fallback={null}><PathFollow3D w={ROOM.w} h={ROOM.h} cell={ROOM.cell} box={BOX} path={path} goal={GOAL} pose={p} onFail={() => setFailed(true)} /></Suspense></Guard>}
+      <div className="figure" hidden={view3d && !failed}>
         {/* y grows up in the map (REP 103), so the SVG is flipped vertically. */}
         <svg viewBox={`0 0 ${ROOM.w * U} ${ROOM.h * U}`} role="img" aria-label={s.fig} style={{ maxWidth: '100%' }}>
           <g transform={`translate(0 ${ROOM.h * U}) scale(1 -1)`}>
@@ -58,7 +75,9 @@ export default function PathFollow({ t }: { t: Strings }) {
         <button type="button" data-k="pathfollow-play" onClick={() => { if (tSec >= total) setT(0); setPlaying(!playing) }}>{playing ? s.pause : s.play}</button>
         <button type="button" data-k="pathfollow-step" onClick={() => { setPlaying(false); setT(Math.min((Math.floor(tSec / seg + 1e-9) + 1) * seg, total)) }}>{s.step}</button>
         <button type="button" onClick={() => { setPlaying(false); setT(0) }}>{s.reset}</button>
+        <button type="button" data-k="pathfollow-3d-toggle" aria-pressed={view3d && !failed} aria-disabled={failed} onClick={() => { if (failed) return; if (!view3d && hasWebGL() !== '3d') setFailed(true); setView3d(!view3d) }}>{view3d && !failed ? s.view2d : s.view3d}</button>
       </div>
+      {failed && <p className="note" data-k="pathfollow-no3d">{s.no3d}</p>}
       <p data-k="pathfollow-readout">
         {s.goal}: ({((GOAL.x + 0.5) * ROOM.cell).toFixed(2)}, {((GOAL.y + 0.5) * ROOM.cell).toFixed(2)}) · {s.path}: {fill(s.cells, path.length)} · {s.pose}: x {p.x.toFixed(2)} m, y {p.y.toFixed(2)} m, yaw {deg}°
       </p>

@@ -17,3 +17,14 @@ describe('path follow view', () => {
     expect(Object.keys(PATHFOLLOW_STRINGS.ja)).toEqual(Object.keys(PATHFOLLOW_STRINGS.en))
   })
 })
+
+describe('path follow 3D toggle', () => {
+  it('offers the 3D button and keeps three.js out of the page module', async () => {
+    const html = renderToStaticMarkup(<PathFollow t={STRINGS.en} />)
+    expect(html).toContain('data-k="pathfollow-3d-toggle"')
+    expect(html).toContain(PATHFOLLOW_STRINGS.en.view3d)
+    const src = (await import('node:fs')).readFileSync('src/chapters/l4/PathFollow.tsx', 'utf8')
+    expect(src).not.toMatch(/from 'three'/)
+    expect(src).toContain("lazy(() => import('./PathFollow3D'))")
+  })
+})
