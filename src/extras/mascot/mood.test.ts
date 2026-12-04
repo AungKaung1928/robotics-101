@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { moodFor } from './mood'
+import { changedVerdicts, moodFor } from './mood'
 
 describe('mascot mood', () => {
   it('no verdict -> idle, or think after interaction', () => {
@@ -17,4 +17,18 @@ describe('mascot mood', () => {
     expect(moodFor([{ ok: true, k: null }])).toBe('happy')
     expect(moodFor([{ ok: true, k: 'zzz' }])).toBe('happy')
   })
+})
+
+describe('changed verdicts (multi-verdict chapters)', () => {
+  const ok = (k: string) => ({ ok: true, k }), no = (k: string) => ({ ok: false, k })
+  it('a right answer in the first verdict counts even when a later one still says no', () => {
+    const prev = new Map([['a', 'falsecheck'], ['b', 'falsefindit']])
+    const ch = changedVerdicts(prev, [['a', ok('check')], ['b', no('findit')]])
+    expect(moodFor(ch)).toBe('cheering')
+  })
+  it('nothing changed -> no verdicts; a removed one is ignored', () => {
+    expect(changedVerdicts(new Map([['a', 'truecheck']]), [['a', ok('check')]])).toEqual([])
+    expect(changedVerdicts(new Map([['a', 'truecheck'], ['b', 'falsecheck']]), [['a', ok('check')]])).toEqual([])
+  })
+  it('a newly shown wrong verdict -> oops', () => expect(moodFor(changedVerdicts(new Map(), [['n', no('findit')]]))).toBe('oops'))
 })

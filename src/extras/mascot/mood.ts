@@ -14,3 +14,8 @@ export function moodFor(verdicts: readonly Verdict[], interacted = false): Mood 
   if (!last.ok) return 'oops'
   return completesChapter(last.k) ? 'cheering' : 'happy'
 }
+
+// Verdicts that are new or changed since `prev` (keyed by element), in DOM order. Removed ones are ignored.
+export function changedVerdicts<K>(prev: ReadonlyMap<K, string>, next: readonly (readonly [K, Verdict])[]): Verdict[] {
+  return next.filter(([el, v]) => prev.get(el) !== `${v.ok}${v.k}`).map(([, v]) => v)
+}

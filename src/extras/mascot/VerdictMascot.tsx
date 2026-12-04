@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Mascot from '../../anim/Mascot'
 import { stringsFor, type Strings } from '../../i18n'
 import { MASCOT_STRINGS } from '../../chapters/ep/mascot.strings'
-import { moodFor, type Verdict } from './mood'
+import { changedVerdicts, moodFor, type Verdict } from './mood'
 import { mascotHidden, setMascotHidden } from './prefs'
 import './mascot.css'
 
@@ -16,15 +16,15 @@ export default function VerdictMascot({ t }: { t: Strings }) {
   useEffect(() => {
     const main = ref.current?.closest('main')
     if (!main) return
-    const list = (): Verdict[] => [...main.querySelectorAll('.verdict')].map((el) => ({ ok: el.classList.contains('ok'), k: el.getAttribute('data-k') }))
-    const sigOf = (vs: Verdict[]) => vs.map((v) => `${v.ok}${v.k}`).join()
-    let last = sigOf(list()) // verdicts already on the page at mount (e.g. "not yet") are the baseline, not a learner answer
+    const list = (): (readonly [Element, Verdict])[] => [...main.querySelectorAll('.verdict')].map((el) => [el, { ok: el.classList.contains('ok'), k: el.getAttribute('data-k') }] as const)
+    const snap = (vs: (readonly [Element, Verdict])[]) => new Map(vs.map(([el, v]) => [el, `${v.ok}${v.k}`]))
+    let prev = snap(list()) // verdicts already on the page at mount (e.g. "not yet") are the baseline, not a learner answer
     const read = () => {
       const vs = list()
-      const sig = sigOf(vs)
-      if (sig === last) return
-      last = sig
-      const m = moodFor(vs)
+      const ch = changedVerdicts(prev, vs) // react to the verdict that changed, not the last one in the DOM
+      prev = snap(vs)
+      if (!ch.length) return
+      const m = moodFor(ch)
       if (m === 'oops') setOops((n) => n + 1)
       else if (m === 'happy' || m === 'cheering') setCheer((n) => n + 1)
     }
