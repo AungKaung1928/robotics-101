@@ -11,8 +11,8 @@ import { readProgress } from '../lib/progress'
 import Arena from './Arena'
 import { store } from '../lib/store'
 
-/** Chapters with an optional extra (3D view, map, recap) get a small "new" mark on the level map; add an id when its extra is mounted. */
-const HAS_EXTRA = new Set(['meet'])
+/** Chapters with an optional extra (3D view, robot-in-the-world map, recap clip) get a small "new" mark on the level map; add an id when its extra is mounted. */
+const HAS_EXTRA = new Set(['meet', 'scan', 'grid', 'tflab', 'patrol', 'debug', 'fieldfail'])
 
 export default function Overview({ t }: { t: Strings }) {
   const [peek, setPeek] = useState<ChapterId>(CHAPTERS[0])
