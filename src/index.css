@@ -242,8 +242,8 @@ a:focus-visible .wp circle { stroke: var(--robot); stroke-width: 0.1; }
 
 @media (max-width: 760px) {
   .overview, .chapter { grid-template-columns: minmax(0, 1fr); padding: var(--s3); gap: var(--s3); }
-  .console { gap: var(--s1) var(--s3); padding: var(--s2) var(--s3); flex-wrap: wrap; }
-  .console .home + .crumbs { margin-left: 0; } /* crumbs wrap to their own row here: line up with r101 */ /* 3 language words do not fit beside the path at 390 px */
+  .console { gap: var(--s1) var(--s3); padding: var(--s2) var(--s3); flex-wrap: wrap; } /* 3 language words do not fit beside the path at 390 px */
+  .console .home + .crumbs { margin-left: 0; } /* crumbs wrap to their own row here: line up with r101 */
   .steps { flex-direction: column; }
   /* The plan shrinks to ~350 px: larger label units keep them near 12 px. */
   .wp .wp-title { font-size: 0.4px; }
