@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Mascot from '../../anim/Mascot'
+import { HAPPY_S } from '../../anim/mascot'
 import { stringsFor, type Strings } from '../../i18n'
 import { MASCOT_STRINGS } from '../../chapters/ep/mascot.strings'
 import { changedVerdicts, moodFor, type Verdict } from './mood'
@@ -20,6 +21,7 @@ export default function VerdictMascot({ t }: { t: Strings }) {
     if (!main) return
     const list = (): (readonly [Element, Verdict])[] => [...main.querySelectorAll('.verdict')].map((el) => [el, { ok: el.classList.contains('ok'), k: el.getAttribute('data-k') }] as const)
     const snap = (vs: (readonly [Element, Verdict])[]) => new Map(vs.map(([el, v]) => [el, `${v.ok}${v.k}`]))
+    const timers: ReturnType<typeof setTimeout>[] = []
     let prev = snap(list()) // verdicts already on the page at mount (e.g. "not yet") are the baseline, not a learner answer
     const hasOwn = () => [...main.querySelectorAll('svg.mascot')].some((el) => !el.closest('.verdict-mascot'))
     setOwn(hasOwn())
@@ -32,7 +34,11 @@ export default function VerdictMascot({ t }: { t: Strings }) {
       setThink(false)
       const m = moodFor(ch)
       if (m === 'oops') setOops((n) => n + 1)
-      else if (m === 'happy' || m === 'cheering') setCheer((n) => n + 1)
+      else if (m === 'happy') setCheer((n) => n + 1)
+      else if (m === 'cheering') { // chapter done: two bounces back to back, a right answer gets one
+        setCheer((n) => n + 1)
+        timers.push(setTimeout(() => setCheer((n) => n + 1), HAPPY_S * 1000 + 150)) // +150 ms: it lands between the bounces
+      }
     }
     const obs = new MutationObserver(read)
     obs.observe(main, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] })
@@ -41,7 +47,7 @@ export default function VerdictMascot({ t }: { t: Strings }) {
     main.addEventListener('pointerdown', touch)
     const away = () => setThink(false) // a new chapter starts idle
     window.addEventListener('hashchange', away)
-    return () => { obs.disconnect(); main.removeEventListener('input', touch); main.removeEventListener('pointerdown', touch); window.removeEventListener('hashchange', away) }
+    return () => { timers.forEach(clearTimeout); obs.disconnect(); main.removeEventListener('input', touch); main.removeEventListener('pointerdown', touch); window.removeEventListener('hashchange', away) }
   }, [])
   const toggle = () => { setMascotHidden(!hidden); setHidden(!hidden) }
   if (own) return <div className="verdict-mascot" ref={ref} hidden />
