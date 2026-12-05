@@ -46,6 +46,7 @@ a { color: var(--ink); text-underline-offset: 3px; }
 }
 .console .home { font-weight: 700; color: var(--ink); text-decoration: none; }
 .console .crumbs { display: flex; gap: var(--s2); align-items: center; min-width: 0; }
+.console .home + .crumbs { margin-left: calc(var(--s2) - var(--s4)); } /* same small gap after 'r101' as between the crumbs */
 .console .crumbs a { color: var(--ink-2); white-space: nowrap; }
 .console .crumbs .crumb-here { color: var(--ink); overflow: hidden; text-overflow: ellipsis; min-width: 0; text-decoration: none; }
 .console .langs { margin-left: auto; display: flex; gap: var(--s1); }
@@ -233,7 +234,8 @@ a:focus-visible .wp circle { stroke: var(--robot); stroke-width: 0.1; }
 
 @media (max-width: 760px) {
   .overview, .chapter { grid-template-columns: minmax(0, 1fr); padding: var(--s3); gap: var(--s3); }
-  .console { gap: var(--s1) var(--s3); padding: var(--s2) var(--s3); flex-wrap: wrap; } /* 3 language words do not fit beside the path at 390 px */
+  .console { gap: var(--s1) var(--s3); padding: var(--s2) var(--s3); flex-wrap: wrap; }
+  .console .home + .crumbs { margin-left: 0; } /* crumbs wrap to their own row here: line up with r101 */ /* 3 language words do not fit beside the path at 390 px */
   .steps { flex-direction: column; }
   /* The plan shrinks to ~350 px: larger label units keep them near 12 px. */
   .wp .wp-title { font-size: 0.4px; }
