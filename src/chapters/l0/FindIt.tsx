@@ -4,6 +4,9 @@ import { findChapter } from '../../content/path'
 import { stringsFor, titleOf, type Strings } from '../../i18n'
 import { PARTS, QUESTIONS, part, score, solved, type Event, type PartId } from './findit'
 import { FINDIT_STRINGS } from './findit.strings'
+import LazyRecap from '../../extras/anim/LazyRecap'
+import { finditRecap } from '../../extras/anim/finditRecap'
+import { nextChapterHref } from '../../extras/anim/nextChapter'
 import { chooseView, SCAN_HEIGHT } from './findit3d'
 import { FIG, FRAME, PARTS as MEET_PARTS } from './meet'
 
@@ -84,6 +87,7 @@ export default function FindIt({ t }: { t: Strings }) {
         <button type="button" className="pick" onClick={() => { if (!done) add({ kind: 'skip' }); setI((i + 1) % QUESTIONS.length) }}>{done ? s.next : s.skip}</button>
       </p>
       <p className="note" data-k="findit-score">{fill(s.score, { n: score(log), max: QUESTIONS.length })}</p>
+      {QUESTIONS.every((x) => solved(x, log[x.id] ?? [])) && <LazyRecap t={t} nextHref={nextChapterHref('meet')} {...finditRecap(log, (id) => s.q[id as keyof typeof s.q], (p) => s.parts[p])} />}
     </section>
   )
 }
