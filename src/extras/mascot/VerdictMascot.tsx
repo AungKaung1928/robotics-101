@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import Mascot from '../../anim/Mascot'
-import { HAPPY_S } from '../../anim/mascot'
 import { stringsFor, type Strings } from '../../i18n'
 import { MASCOT_STRINGS } from '../../chapters/ep/mascot.strings'
-import { changedVerdicts, moodFor, type Verdict } from './mood'
+import { bounceDelays, changedVerdicts, moodFor, type Verdict } from './mood'
 import { mascotHidden, setMascotHidden } from './prefs'
 import './mascot.css'
 
@@ -34,10 +33,9 @@ export default function VerdictMascot({ t }: { t: Strings }) {
       setThink(false)
       const m = moodFor(ch)
       if (m === 'oops') setOops((n) => n + 1)
-      else if (m === 'happy') setCheer((n) => n + 1)
-      else if (m === 'cheering') { // chapter done: two bounces back to back, a right answer gets one
-        setCheer((n) => n + 1)
-        timers.push(setTimeout(() => setCheer((n) => n + 1), HAPPY_S * 1000 + 150)) // +150 ms: it lands between the bounces
+      for (const ms of bounceDelays(m)) {
+        if (ms === 0) setCheer((n) => n + 1)
+        else timers.push(setTimeout(() => setCheer((n) => n + 1), ms))
       }
     }
     const obs = new MutationObserver(read)

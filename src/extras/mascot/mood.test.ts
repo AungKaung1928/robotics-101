@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { changedVerdicts, moodFor } from './mood'
+import { HAPPY_S } from '../../anim/mascot'
+import { bounceDelays, changedVerdicts, moodFor } from './mood'
 
 describe('mascot mood', () => {
   it('no verdict -> idle, or think after interaction', () => {
@@ -31,4 +32,17 @@ describe('changed verdicts (multi-verdict chapters)', () => {
     expect(changedVerdicts(new Map([['a', 'truecheck'], ['b', 'falsecheck']]), [['a', ok('check')]])).toEqual([])
   })
   it('a newly shown wrong verdict -> oops', () => expect(moodFor(changedVerdicts(new Map(), [['n', no('findit')]]))).toBe('oops'))
+})
+
+describe('happy bounces per mood (rev r12 M-17)', () => {
+  it('chapter done = two bounces, the second after the first has landed', () => {
+    const d = bounceDelays('cheering')
+    expect(d).toHaveLength(2)
+    expect(d[0]).toBe(0)
+    expect(d[1]).toBeGreaterThan(HAPPY_S * 1000)
+  })
+  it('right answer = one bounce; oops, think, idle = none', () => {
+    expect(bounceDelays('happy')).toEqual([0])
+    for (const m of ['oops', 'think', 'idle'] as const) expect(bounceDelays(m)).toEqual([])
+  })
 })
