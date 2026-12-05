@@ -11,4 +11,8 @@ describe('finditRecap', () => {
     expect(steps.map((s) => s.id)).toEqual(QUESTIONS.map((q) => q.id))
     expect(answers).toEqual({ [q1.id]: 'CHASSIS', [q2.id]: 'CHASSIS' })
   })
+  it('skip, come back, pick: the recap shows that pick (FindIt Skip wraps around)', () => {
+    const { answers } = finditRecap({ [q3.id]: [{ kind: 'skip' }, { kind: 'pick', part: 'wheels' }] }, (id) => id, (p) => p)
+    expect(answers).toEqual({ [q3.id]: 'wheels' })
+  })
 })
