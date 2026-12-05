@@ -13,6 +13,9 @@
 .sense-sweep { stroke: var(--free); stroke-width: 2; opacity: 0.6; transform-box: fill-box; transform-origin: 0 50%; }
 @media (prefers-reduced-motion: no-preference) { .sense-sweep { animation: sense-spin 2s linear infinite; } }
 @keyframes sense-spin { to { transform: rotate(-360deg); } }
+/* each reading lights up when the turning beam passes its angle (beam i at i/BEAMS of the 2 s turn, set inline), then dims until the next turn */
+@media (prefers-reduced-motion: no-preference) { .sense:not(:has(.sense-hand)) .sense-dot { animation: sense-hit 2s linear infinite; } }
+@keyframes sense-hit { 0% { opacity: 1; r: 4px; } 25%, 100% { opacity: 0.35; r: 2.5px; } }
 .sense-check { display: flex; gap: 12px; align-items: flex-start; }
 .sense-check .pick { margin: 0 6px 6px 0; }
 .sense-check .pick[aria-pressed="true"] { outline: 2px solid var(--free); }
