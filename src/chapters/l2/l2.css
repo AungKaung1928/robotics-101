@@ -7,7 +7,7 @@
 @keyframes l2-msg { from { offset-distance: 0%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .graph .edge.live { animation: none; } }
 .graph .nd rect { fill: var(--surface); stroke: var(--rule); stroke-width: 2; rx: 4; }
-.graph .nd { cursor: pointer; }
+.graph .nd[role='button'] { cursor: pointer; } /* only nodes you can press (NodeGraph); the topic/action diagrams are not clickable */
 .graph .nd text { font: 18px var(--mono); fill: var(--ink-2); }
 .graph .nd.ok rect { stroke: var(--free); }
 .graph .nd.ok text { fill: var(--ink); }

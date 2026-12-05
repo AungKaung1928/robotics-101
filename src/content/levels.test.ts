@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { LEVEL_BODY, LEVELS, courseNeighbour, keyPage, levelPage, readingIndex } from './levels'
+import { LEVEL_BODY, LEVELS, courseNeighbour, isTyping, keyPage, levelPage, readingIndex } from './levels'
 import { parseRoute } from '../lib/route'
 
 describe('levelPage', () => {
@@ -71,6 +71,15 @@ describe('courseNeighbour', () => {
 })
 
 describe('keyPage (keyboard in App.tsx)', () => {
+  it('h / H = the home page from any page', () => {
+    for (const h of ['#/0/act', '#/scan', '#/', '#/ep/bfs']) { expect(keyPage('h', h)).toBe(''); expect(keyPage('H', h)).toBe('') }
+  })
+  it('page keys are ignored while typing in a form field', () => {
+    for (const tagName of ['INPUT', 'TEXTAREA', 'SELECT']) expect(isTyping({ tagName })).toBe(true)
+    expect(isTyping({ tagName: 'DIV', isContentEditable: true })).toBe(true)
+    for (const tagName of ['BUTTON', 'A', 'BODY']) expect(isTyping({ tagName })).toBe(false)
+    expect(isTyping(null)).toBe(false)
+  })
   it('arrows step through the course on chapter pages, same as the Next/Back links', () => {
     const n = courseNeighbour('scan', 1)!, p = courseNeighbour('scan', -1)!
     expect(keyPage('ArrowRight', '#/scan')).toBe(`${n.level}/${n.id}`)

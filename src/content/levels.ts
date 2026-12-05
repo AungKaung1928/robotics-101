@@ -71,8 +71,13 @@ export function readingIndex(hash: string): number {
 
 /** Page for a key press: ← / → step through the course on chapter pages, number keys open a waypoint; anything else → null. */
 export function keyPage(key: string, hash: string): string | null {
+  if (key === 'h' || key === 'H') return '' // home page from anywhere
   const dir = key === 'ArrowLeft' ? -1 : key === 'ArrowRight' ? 1 : 0
   const k = readingIndex(hash) // every course chapter, not only the 7 patrol routes parseRoute knows
   const step = dir && k >= 0 ? LEVELS.flat()[k + dir] ?? null : null
   return step ? `${step.level}/${step.id}` : keyTarget(key)
 }
+
+/** True while the learner types (or picks) in a form field: page keys must not fire there. */
+export const isTyping = (el: { tagName?: string; isContentEditable?: boolean } | null) =>
+  !!el && (['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName ?? '') || !!el.isContentEditable)
