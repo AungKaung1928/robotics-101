@@ -38,7 +38,7 @@ export default function FieldfailChapter({ t }: { t: Strings }) {
               <text className={`ff-num${x.id in first ? ' on' : ''}`} x={markerX(k) + TILE_W / 2} y={35} textAnchor="middle" aria-hidden="true">{k + 1}</text>
             </g>
           ))}
-          <rect key={laps} className="ff-marker" x={0} y={10} width={TILE_W} height={40} rx={4} style={{ transform: `translateX(${markerX(i)}px)` }} aria-hidden="true" />
+          <rect key={laps} className="ff-marker" x={0} y={10} width={TILE_W} height={40} rx={4} style={{ transform: `translateX(${markerX(i)}px)` }} data-open={FAILS[i].id in first ? undefined : ''} aria-hidden="true" />
         </svg>
         <div className="ff-row">
         <Mascot cheer={cheer} oops={oops} size={56} label={s.anim.mascot} />

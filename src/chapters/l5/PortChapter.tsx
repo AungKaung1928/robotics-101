@@ -3,6 +3,9 @@ import { gapArc, nearestTurn, rayTicks, spokeDeg } from '../../scenarios/portspo
 import { portReaction } from '../../scenarios/portmood'
 import Mascot from '../../anim/Mascot'
 import '../../scenarios/portspoke.css'
+import LazyRecap from '../../extras/anim/LazyRecap'
+import { nextChapterHref } from '../../extras/anim/nextChapter'
+import { portRecap, type PortPrediction } from '../../extras/anim/portRecap'
 import { stringsFor, type Strings } from '../../i18n'
 import Slider from '../../components/Slider'
 import Gloss from '../l1/Gloss'
@@ -24,6 +27,7 @@ export default function PortChapter({ t }: { t: Strings }) {
   const [half, setHalf] = useState(false)
   const [broken, setBroken] = useState(false)
   const [seen, setSeen] = useState({ agree: false, disagree: false })
+  const [log, setLog] = useState<PortPrediction[]>([]) // every prediction, for the chapter recap
   const [cheer, setCheer] = useState(0), [oops, setOops] = useState(0)
   const [said, setSaid] = useState<{ at: string; agree: boolean; fresh: boolean } | null>(null) // fresh: not yet left; only a fresh check animates
   const scan = half ? HALF : LDS
@@ -35,6 +39,7 @@ export default function PortChapter({ t }: { t: Strings }) {
   const predict = (agree: boolean) => {
     requestAnimationFrame(() => sameRef.current?.focus()) // the pressed button unmounts: keep keyboard focus on the answer
     setSaid({ at, agree, fresh: true })
+    setLog((l) => [...l, { deg, half, agree, same }])
     if (portReaction(agree, same) === 'cheer') setCheer((n) => n + 1); else setOops((n) => n + 1)
     // A wrong prediction clears progress, so trying both buttons on one bearing never solves it.
     setSeen((x) => (agree === same ? { ...x, [same ? 'agree' : 'disagree']: true } : { agree: false, disagree: false }))
@@ -50,7 +55,9 @@ export default function PortChapter({ t }: { t: Strings }) {
       <div className="figure">
         <svg className="port-ring" viewBox="0 0 240 240" role="img" aria-label={`${s.py} ${py}, ${s.cpp} ${c.idx}`}>
           <circle className="ring" cx="120" cy="120" r="100" />
-          {rayTicks(scan).map(({ i, deg: d }) => <line key={i} className={`ray-tick${i ? '' : ' zero'}`} x1="120" y1="20" x2="120" y2={i ? 27 : 34} style={{ transform: `rotate(${d}deg)` }} />)}
+          {rayTicks(scan).map(({ i, deg: d }) => <line key={i} className={`ray-tick${i ? '' : ' zero'}`} x1="120" y1="20" x2="120" y2={i ? 27 : 34} style={{ transform: `rotate(${d}deg)`, animationDelay: `${(i / scan.n) * 4 - 4}s` }} />)}
+          <path className="port-trail" aria-hidden="true" d="M120 120V22A98 98 0 0 1 169 35.13Z" style={{ '--from': `${spokeDeg(scan, 0)}deg` } as CSSProperties} />
+          <line className="port-sweep" aria-hidden="true" x1="120" y1="120" x2="120" y2="22" style={{ '--from': `${spokeDeg(scan, 0)}deg` } as CSSProperties} />
           <circle className="body" cx="120" cy="120" r="16" />
           <line className="front" x1="120" y1="120" x2="120" y2="98" />
           <line className="py" x1="120" y1="120" x2={px} y2={py2} />
@@ -98,6 +105,7 @@ export default function PortChapter({ t }: { t: Strings }) {
         <p key={seen.agree && seen.disagree ? 'ok' : 'no'} className={`verdict port-solved ${seen.agree && seen.disagree ? 'ok' : 'no'}`} data-k="challenge">
           {seen.agree && seen.disagree ? '✓ ' + s.solved : `${s.notYet} (${s.agreeFound} ${seen.agree ? '✓' : '—'}, ${s.disagreeFound} ${seen.disagree ? '✓' : '—'})`}
         </p>
+        {seen.agree && seen.disagree && <LazyRecap key={log.length} t={t} nextHref={nextChapterHref('port')} {...portRecap(log, (a) => (a ? s.agreeFound : s.disagreeFound))} />}
         <Gloss items={s.glossary} />
       </div>
     </>

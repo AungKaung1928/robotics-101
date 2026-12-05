@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Mascot from '../../anim/Mascot'
+import { reducedMotion, useClock } from '../../anim/useClock'
 import { exReaction, lcReaction } from '../../scenarios/lcmood'
 import { NARROW_H, boxAt, edgeLines, errEdge, tokenAt } from '../../scenarios/lctoken'
 import '../../scenarios/lifecycle.css'
@@ -43,6 +44,10 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
   }
   const go = (tr: (typeof TRANSITIONS)[number]) => apply(step(st, tr), tr)
   const ss = starts(ex), nLate = late(ex), ok = nLate === 0
+  // a playhead runs along the executor timeline (HORIZON ms in 4 s, slowed): each control tick appears when it starts, a late one's wait grows from its due time; reduced motion = the whole timeline
+  const [calm] = useState(reducedMotion)
+  const sec = useClock(!calm)
+  const head = calm ? Infinity : ((sec % 5) / 4) * HORIZON
   const edge = errEdge(from, st), lines = edgeLines(narrow)
   const setEx = (k: Exec) => {
     const r = exReaction(nLate, late(k))
@@ -63,6 +68,11 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
               </g>
             )
           })}
+          {!calm && [...new Set(TRANSITIONS.map((tr) => step(st, tr)).filter((n): n is State => !!n && n !== st))].map((n) => {
+            // where the node may go from here: a faint token drifts to every state one legal transition reaches (the same step() the buttons use)
+            const a = tokenAt(st, narrow), b = tokenAt(n, narrow), p = (sec % 2) / 2, e = p * p * (3 - 2 * p)
+            return <circle key={`g-${n}`} className="lc-ghost" aria-hidden="true" r={6} cx={a.x + (b.x - a.x) * e} cy={a.y + (b.y - a.y) * e} opacity={0.5 * Math.sin(Math.PI * p)} />
+          })}
           <g className="lc-token" data-at={st} aria-hidden="true" style={{ transform: `translate(${tokenAt(st, narrow).x}px, ${tokenAt(st, narrow).y}px)` }}><circle key={hops} className={hops ? 'lc-hop' : undefined} r={8} /></g>
         </svg>
         <svg className="side graph lc-fig" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={s.execH}>
@@ -71,10 +81,11 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
           {ticks().map((due, k) => (
             <g key={due}>
               <line className="floor" x1={X0 + due * PX} x2={X0 + due * PX} y1={14} y2={60} />
-              {ss[k] > due && <line className="lc-late" pathLength={1} x1={X0 + due * PX} x2={X0 + ss[k] * PX - 5} y1={29 + (k % 3) * 10} y2={29 + (k % 3) * 10} />}
-              <rect className={ss[k] > due ? 'qfull' : 'body'} x={X0 + ss[k] * PX - 5} y={24 + (ss[k] > due ? (k % 3) * 10 : 0)} width={10} height={10} rx={2} />
+              {ss[k] > due && <line className="lc-late" pathLength={1} data-grow={calm ? undefined : ''} opacity={head > due ? 1 : 0} x1={X0 + due * PX} x2={X0 + Math.max(due * PX, Math.min(head, ss[k]) * PX - 5)} y1={29 + (k % 3) * 10} y2={29 + (k % 3) * 10} />}
+              <rect opacity={head >= ss[k] ? 1 : 0} className={ss[k] > due ? 'qfull' : 'body'} x={X0 + ss[k] * PX - 5} y={24 + (ss[k] > due ? (k % 3) * 10 : 0)} width={10} height={10} rx={2} />
             </g>
           ))}
+          {!calm && <line className="lc-head" x1={X0 + Math.min(head, HORIZON) * PX} x2={X0 + Math.min(head, HORIZON) * PX} y1={8} y2={100} />}
           <text className="legend" x={X0} y={H - 4}>0 ms</text>
           <text className="legend" x={X0 + HORIZON * PX} y={H - 4} textAnchor="middle">{HORIZON}</text>
         </svg>
