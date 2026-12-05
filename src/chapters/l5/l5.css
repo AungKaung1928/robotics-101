@@ -1,5 +1,5 @@
 /* Level 5 styles; code card, glossary and verdict come from ../l1/l1.css. */
-.port-ring { max-width: 320px; width: 100%; }
+.port-ring { max-width: 580px; width: 100%; } /* square: 580 px still fits a 1280x800 screen */
 .port-ring .ring { fill: none; stroke: var(--rule); stroke-width: 2; }
 .port-ring .body { fill: var(--surface); stroke: var(--ink-2); stroke-width: 2; }
 .port-ring .front { stroke: var(--ink-2); stroke-width: 3; }
@@ -21,7 +21,7 @@
 .dbg-left li { padding: var(--s1) var(--s2); border: 2px solid var(--ray); border-radius: 4px; transition: opacity 0.2s; }
 .dbg-left li.out { opacity: 0.35; text-decoration: line-through; border-color: var(--rule); }
 @media (prefers-reduced-motion: reduce) { .dbg-left li { transition: none; } }
-.ci-bar { width: 100%; max-width: 420px; margin-bottom: var(--s2); }
+.ci-bar { width: 100%; margin-bottom: var(--s2); }
 .ci-bar rect { fill: none; stroke: var(--rule); stroke-width: 2; }
 .ci-bar rect.success { fill: var(--free); stroke: var(--free); }
 .ci-bar rect.failure { fill: var(--ray); stroke: var(--ray); }
