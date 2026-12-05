@@ -51,6 +51,7 @@ export default function PortChapter({ t }: { t: Strings }) {
         <svg className="port-ring" viewBox="0 0 240 240" role="img" aria-label={`${s.py} ${py}, ${s.cpp} ${c.idx}`}>
           <circle className="ring" cx="120" cy="120" r="100" />
           {rayTicks(scan).map(({ i, deg: d }) => <line key={i} className={`ray-tick${i ? '' : ' zero'}`} x1="120" y1="20" x2="120" y2={i ? 27 : 34} style={{ transform: `rotate(${d}deg)` }} />)}
+          <line className="port-sweep" aria-hidden="true" x1="120" y1="120" x2="120" y2="22" style={{ '--from': `${spokeDeg(scan, 0)}deg` } as CSSProperties} />
           <circle className="body" cx="120" cy="120" r="16" />
           <line className="front" x1="120" y1="120" x2="120" y2="98" />
           <line className="py" x1="120" y1="120" x2={px} y2={py2} />

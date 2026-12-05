@@ -24,3 +24,9 @@
 .port-reveal { display: inline-block; animation: port-reveal 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 @keyframes port-reveal { from { transform: scale(0.9); opacity: 0; } 50% { transform: scale(1.12); } }
 @media (prefers-reduced-motion: reduce) { .port-reveal { animation: none; } }
+/* the scan beam turns from ray 0 the way the index counts up (angle_min + i * angle_increment, counter-clockwise), slowed to one turn in 4 s; reduced motion = no beam */
+.port-sweep { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .port-sweep { display: inline; stroke: var(--ray); stroke-width: 2; stroke-linecap: round; opacity: 0.45; transform-origin: 120px 120px; animation: port-sweep 4s linear infinite; }
+}
+@keyframes port-sweep { from { transform: rotate(var(--from)); } to { transform: rotate(calc(var(--from) - 360deg)); } }
