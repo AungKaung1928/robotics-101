@@ -80,37 +80,28 @@ describe('keyPage (keyboard in App.tsx)', () => {
     for (const tagName of ['BUTTON', 'A', 'BODY']) expect(isTyping({ tagName })).toBe(false)
     expect(isTyping(null)).toBe(false)
   })
-  it('his rule: a number opens its level, then → walks into it: 1 → 1.1, 3 → → → 3.3, and Level N last → Level N+1', () => {
+  it('his rule: a number opens that level\'s first chapter, → keeps going across levels, never the home page', () => {
     const walk = (start: string, keys: string[]) => keys.reduce((h, k) => `#/${keyPage(k, h)}`, start)
-    expect(keyPage('1', '#/0/act')).toBe('?lv=1')
-    expect(walk('#/', ['1', 'ArrowRight'])).toBe(`#/1/${LEVELS[1][0].id}`)
-    expect(walk('#/', ['0', 'ArrowRight'])).toBe(`#/0/${LEVELS[0][0].id}`)
-    expect(walk('#/', ['3', 'ArrowRight', 'ArrowRight', 'ArrowRight'])).toBe('#/3/tf') // 3.3 The TF tree
+    expect(keyPage('1', '#/')).toBe(`1/${LEVELS[1][0].id}`)
+    expect(keyPage('0', '#/3/tf')).toBe(`0/${LEVELS[0][0].id}`)
+    expect(walk('#/', ['2', 'ArrowRight'])).toBe(`#/2/${LEVELS[2][1].id}`) // 2.1 → 2.2
+    expect(walk('#/', ['3', 'ArrowRight', 'ArrowRight'])).toBe('#/3/tf') // 3.1 → 3.2 → 3.3 The TF tree
+    const l2 = LEVELS[2], last = l2[l2.length - 1]
+    expect(keyPage('ArrowRight', `#/2/${last.id}`)).toBe(`3/${LEVELS[3][0].id}`) // 2.last → 3.1
+    expect(keyPage('ArrowLeft', `#/3/${LEVELS[3][0].id}`)).toBe(`2/${last.id}`)
     expect(courseNum('tf')).toEqual({ level: 3, num: '3.3' })
-    const l1 = LEVELS[1], last = l1[l1.length - 1]
-    expect(keyPage('ArrowRight', `#/1/${last.id}`)).toBe('?lv=2')
-    expect(keyPage('ArrowLeft', `#/1/${l1[0].id}`)).toBe('?lv=1')
-    expect(keyPage('ArrowRight', '#/')).toBe('?lv=0')
     expect(keyPage('6', '#/')).toBeNull()
+    expect(keyPage('a', '#/')).toBeNull()
   })
-  it('the chain covers every chapter once, in course order, then Engineering Practice; ends do nothing', () => {
-    const chain = readingChain(), ch = chain.filter((c) => !c.startsWith('?'))
-    expect(ch.slice(0, LEVELS.flat().length)).toEqual(LEVELS.flat().map((c) => `${c.level}/${c.id}`))
-    expect(chain.at(-3)).toBe('?lv=ep')
+  it('the chain is every chapter once in course order, then Engineering Practice; it never contains the home page; ends do nothing', () => {
+    const chain = readingChain()
+    expect(chain.slice(0, LEVELS.flat().length)).toEqual(LEVELS.flat().map((c) => `${c.level}/${c.id}`))
+    expect(chain.every((c) => c.includes('/'))).toBe(true)
     expect(keyPage('ArrowRight', `#/${chain.at(-1)}`)).toBeNull()
-    expect(keyPage('ArrowLeft', '#/?lv=0')).toBeNull()
+    expect(keyPage('ArrowLeft', `#/${chain[0]}`)).toBeNull()
     for (let k = 1; k < chain.length - 1; k++) {
-      const h = chain[k].startsWith('?') ? `#/${chain[k]}` : `#/${chain[k]}`
-      expect(keyPage('ArrowRight', h)).toBe(chain[k + 1])
-      expect(keyPage('ArrowLeft', h)).toBe(chain[k - 1])
+      expect(keyPage('ArrowRight', `#/${chain[k]}`)).toBe(chain[k + 1])
+      expect(keyPage('ArrowLeft', `#/${chain[k]}`)).toBe(chain[k - 1])
     }
-  })
-  it('letters a–g / A–G open map stop A–G (the 7 patrol chapters); → from a stop = the next course chapter', () => {
-    expect(keyPage('a', '#/')).toBe('4/bringup')
-    expect(keyPage('B', '#/0/act')).toBe('3/tf')
-    expect(keyPage('ArrowRight', '#/4/bringup')).toBe('?lv=5') // 4.5 is the last of Level 4: → opens Level 5, → again 5.1
-    expect(keyPage('ArrowRight', '#/3/tf')).toBe('3/tflab')
-    expect(keyPage('x', '#/')).toBeNull()
-    expect(keyPage('Enter', '#/')).toBeNull()
   })
 })

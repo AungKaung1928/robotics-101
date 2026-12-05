@@ -95,31 +95,26 @@ try {
   await send('Page.enable')
   await send('Runtime.enable')
 
-  // Arrow keys walk one chain: Level N place (#/?lv=N), N.1 ... N.last, Level N+1 place ... (his rule 2026-12-05).
+  // Arrow keys walk the chapters in course order across levels, never back to the home page (his rule 2026-12-05).
   await open('#/scan')
   const seen = []
   for (const k of ['ArrowRight', 'ArrowLeft', 'ArrowLeft']) {
     await press(k)
     seen.push(await js('location.hash'))
   }
-  const want = ['#/3/wall', '#/3/scan', '#/?lv=3']
+  const want = ['#/3/wall', '#/3/scan', '#/2/drive']
   report('arrow keys: right, left, left from #/scan', seen.join() === want.join() ? [] : [`went ${seen.join(' → ')}, expected ${want.join(' → ')}`])
   await open('#/0/meet')
   await press('ArrowLeft')
   const first = await js('location.hash')
-  report('arrow left on 0.1 opens the Level 0 place', first === '#/?lv=0' ? [] : [`went to ${first}`])
+  report('arrow left on 0.1 stays there', first === '#/0/meet' ? [] : [`went to ${first}`])
   await open('#/')
   await press('1')
-  await sleep(400)
-  const lvTop = await js(`document.getElementById('lv-1')?.getBoundingClientRect().top ?? -1`), vh = await js('innerHeight')
-  report('key 1 on the home page scrolls Level 1 into view (his bug 2026-12-05)', lvTop >= 0 && lvTop < vh ? [] : [`Level 1 row top ${lvTop}, window ${vh}`])
-  await press('ArrowRight')
   const l11 = await js('location.hash'), crumb = await js(`document.querySelector('.crumb-here')?.textContent ?? ''`)
-  report('key 1 then → opens 1.1', l11 === '#/1/decide' && crumb.startsWith('1.1') ? [] : [`went to ${l11}, header '${crumb}'`])
-  await open('#/')
-  await press('b')
-  const stopB = await js('location.hash'), crumbB = await js(`document.querySelector('.crumb-here')?.textContent ?? ''`)
-  report('key b opens map stop B = 3.3 The TF tree, header 3.3', stopB === '#/3/tf' && crumbB.startsWith('3.3') ? [] : [`went to ${stopB}, header '${crumbB}'`])
+  report('key 1 opens 1.1 (no home-page stop)', l11 === '#/1/decide' && crumb.startsWith('1.1') ? [] : [`went to ${l11}, header '${crumb}'`])
+  await press('ArrowRight')
+  const l12 = await js('location.hash')
+  report('then → opens 1.2', /^#\/1\/(?!decide)/.test(l12) ? [] : [`went to ${l12}`])
   await open('#/3/tflab')
   await press('h')
   const homed = await js('location.hash')
@@ -176,13 +171,13 @@ try {
   const k1 = await js(`[${readout('scans')}, parseFloat(${readout('known')})].join(' ')`)
   report('grid Add scan: 1 → 2 scans, more cells known', k1.split(' ')[0] === '2' && +k1.split(' ')[1] > +k0.split(' ')[1] ? [] : [`${k0} → ${k1}`])
 
-  // Overview: hovering map stop C shows its preview.
+  // Overview: hovering the map dot of 3.1 shows its preview.
   await open('#/')
   const box = await js(`(() => { const r = document.querySelectorAll('.overview svg a')[2].querySelector('circle').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] })()`)
   await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: box[0], y: box[1] })
   await sleep(200)
   const peek = await js(readout('peek'))
-  report('hover on map stop C previews it', peek?.startsWith('C ·') ? [] : [`preview shows ${peek}`])
+  report('hover on map dot 3.1 previews it', peek?.startsWith('3.1 ·') ? [] : [`preview shows ${peek}`])
 
   // Every Tab stop on a chapter page shows focus: a CSS outline, or the stroke the mini plan dots draw instead.
   await open('#/scan')

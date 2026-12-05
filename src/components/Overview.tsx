@@ -5,7 +5,7 @@ import { titleOf, type Strings } from '../i18n'
 import { CHAPTERS, type ChapterId } from '../lib/route'
 import { CHAPTER_ICON, Icon } from '../icons'
 import { EP_CHAPTERS } from '../chapters/ep'
-import { STOP_LETTERS } from '../content/levels'
+import { courseNum } from '../content/levels'
 import { LEVEL0_GROUPS } from '../chapters/l0'
 import { LEVELS } from '../content/levels'
 import { readProgress } from '../lib/progress'
@@ -52,7 +52,7 @@ export default function Overview({ t }: { t: Strings }) {
     const body = (
       <g className="wp" transform={`translate(${x} ${-y})`}>
         <circle r="0.32" />
-        <text className="wp-n" y="0.11">{STOP_LETTERS[i]}</text>
+        <text className="wp-n" y="0.11">{courseNum(c)?.num}</text>
         <g className="wp-label" data-base={`translate(${left ? -0.5 : 0.5} 0)`} transform={`translate(${left ? -0.5 : 0.5} 0)`} textAnchor={left ? 'end' : 'start'}>
           <text className="wp-title" y="-0.08">{t.chapters[c]}</text>
           <text className="wp-value" y="0.3">
@@ -63,7 +63,7 @@ export default function Overview({ t }: { t: Strings }) {
       </g>
     )
     return (
-      <a key={c} href={`#/${c}`} aria-label={`${STOP_LETTERS[i]}. ${t.chapters[c]}`} className={c === peek ? 'is-peek' : undefined}
+      <a key={c} href={`#/${c}`} aria-label={`${courseNum(c)?.num}. ${t.chapters[c]}`} className={c === peek ? 'is-peek' : undefined}
         onMouseEnter={() => setPeek(c)} onFocus={() => setPeek(c)}>{body}</a>
     )
   })
@@ -120,7 +120,7 @@ export default function Overview({ t }: { t: Strings }) {
         <p className="cta"><a className="btn" href={`#/0/${LEVELS[0][0].id}`}>{t.startR101} →</a> <a className="btn btn-2" href={`#/ep/${EP_CHAPTERS[0].id}`}>{t.levels.ep} →</a></p>
         <p className="note">{t.keys}</p>
         <a className="peek" href={`#/${peek}`}>
-          <span className="peek-n" data-k="peek">{STOP_LETTERS[CHAPTERS.indexOf(peek)]} · {VALUE[peek].v}</span>
+          <span className="peek-n" data-k="peek">{courseNum(peek)?.num} · {VALUE[peek].v}</span>
           <strong><Icon name={CHAPTER_ICON[peek]} /> {t.chapters[peek]}</strong>
           <span>{t[peek].lines[0]}</span>
         </a>

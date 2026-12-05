@@ -10,7 +10,7 @@ import { ActionsChapter, DriveChapter, LEVEL2_CHAPTERS, MsgTypesChapter, NodesCh
 import { FieldfailChapter, LEVEL5B_CHAPTERS, LifecycleChapter, QosChapter } from '../chapters/l5b'
 import { STRINGS, type Strings } from '../i18n'
 import { CHAPTER_ICON } from '../icons'
-import { CHAPTERS, type ChapterId } from '../lib/route'
+import { type ChapterId } from '../lib/route'
 
 const existing = (level: number, ids: ChapterId[]): ChapterMeta[] =>
   ids.map((id) => ({ id, level, titleEn: STRINGS.en.chapters[id], titleJa: STRINGS.ja.chapters[id], icon: CHAPTER_ICON[id] }))
@@ -69,36 +69,25 @@ export function readingIndex(hash: string): number {
   return LEVELS.flat().findIndex((c) => c.id === id)
 }
 
-/** Map-stop letters: stop A..G = the 7 patrol chapters in map order (CHAPTERS). */
-export const STOP_LETTERS = 'ABCDEFG'
-
-/** One reading chain for ← / →: Level 0 place, 0.1 ... 0.last, Level 1 place, 1.1 ... Level 5 place ... 5.last, EP place, EP1, EP2.
- * Each item is the hash path after '#/': a level place is '?lv=N' (home, scrolled to that level), a chapter is 'N/id'. */
+/** One reading chain for ← / →: 0.1 ... 0.last, 1.1 ... 5.last, EP1, EP2 (his rule 2026-12-05: never back to the home page in between).
+ * Each item is the hash path after '#/' ('N/id', 'ep/id'). */
 export function readingChain(): string[] {
-  const out: string[] = []
-  LEVELS.forEach((chs, n) => { out.push(`?lv=${n}`); for (const c of chs) out.push(`${n}/${c.id}`) })
-  out.push('?lv=ep'); for (const c of EP_CHAPTERS) out.push(`ep/${c.id}`)
-  return out
+  return [...LEVELS.flatMap((chs, n) => chs.map((c) => `${n}/${c.id}`)), ...EP_CHAPTERS.map((c) => `ep/${c.id}`)]
 }
 
-/** Where `hash` sits in readingChain(); home without a level = -1 (→ then opens Level 0), unknown = null. */
+/** Where `hash` sits in readingChain(); the home page = -1 (→ then opens 0.1); unknown = null. */
 export function chainIndex(hash: string): number | null {
-  const [path, q] = hash.replace(/^#\/?/, '').split('?')
-  const chain = readingChain()
-  const lv = new URLSearchParams(q ?? '').get('lv')
-  if (!path) return lv === null ? -1 : (() => { const k = chain.indexOf(`?lv=${lv}`); return k < 0 ? -1 : k })()
-  const segs = path.split('/')
-  const id = segs.find((x) => x && !/^\d+$/.test(x) && x !== 'ep')
-  const k = chain.findIndex((c) => !c.startsWith('?') && c.split('/')[1] === id)
+  const path = hash.replace(/^#\/?/, '').split('?')[0]
+  if (!path) return -1
+  const id = path.split('/').find((x) => x && !/^\d+$/.test(x) && x !== 'ep')
+  const k = readingChain().findIndex((c) => c.split('/')[1] === id)
   return k < 0 ? null : k
 }
 
-/** Page for a key press: H home; 0–5 a level's place; A–G a map stop; ← / → one step along readingChain(); anything else → null. */
+/** Page for a key press: H home; 0–5 that level's first chapter (2 → 2.1); ← / → one step along readingChain(); anything else → null. */
 export function keyPage(key: string, hash: string): string | null {
   if (key === 'h' || key === 'H') return '' // home page from anywhere
-  if (/^[0-9]$/.test(key)) return Number(key) < LEVELS.length ? `?lv=${key}` : null
-  const s = STOP_LETTERS.indexOf(key.toUpperCase())
-  if (key.length === 1 && s >= 0) { const id = CHAPTERS[s]; const c = LEVELS.flat().find((m) => m.id === id); return c ? `${c.level}/${id}` : id }
+  if (/^[0-9]$/.test(key)) { const c = LEVELS[Number(key)]?.[0]; return c ? `${key}/${c.id}` : null }
   const dir = key === 'ArrowLeft' ? -1 : key === 'ArrowRight' ? 1 : 0
   if (!dir) return null
   const k = chainIndex(hash)
