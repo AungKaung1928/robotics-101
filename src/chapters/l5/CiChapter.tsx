@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 import { reducedMotion, useClock } from '../../anim/useClock'
 import Mascot from '../../anim/Mascot'
 import { ciReaction } from '../../scenarios/cimood'
+import LazyRecap from '../../extras/anim/LazyRecap'
+import { ciRecap, type CiRun } from '../../extras/anim/ciRecap'
+import { nextChapterHref } from '../../extras/anim/nextChapter'
 import { stringsFor, type Strings } from '../../i18n'
 import Gloss from '../l1/Gloss'
 import { LINES, PUSHES, REAL, RUN, SECONDS, STEPS, run, secondsToVerdict, type Push, type Step } from './ci'
@@ -26,7 +29,9 @@ export default function CiChapter({ t }: { t: Strings }) {
   const firstRed = STEPS.find((st) => res[st] === 'failure') ?? 'none'
   const end = total(push), done = tA >= end, at = ciAt(push, Math.max(tA, 0))
   const [cheer, setCheer] = useState(0), [oops, setOops] = useState(0)
+  const [log, setLog] = useState<CiRun<Push, Step>[]>([]) // every finished run, for the chapter recap
   useEffect(() => { // a finished run judges the reader's guess once; first solving the challenge always cheers
+    if (tA >= 0 && done) setLog((l) => [...l, { push, guess, firstRed }])
     if (tA >= 0 && done) (ciReaction(guess, firstRed, !zeroTests && res.build === 'failure' && res.test === 'skipped') === 'cheer' ? setCheer : setOops)((n) => n + 1)
   }, [done]) // eslint-disable-line react-hooks/exhaustive-deps
   const look = (st: Step) => (tA < 0 ? 'wait' : at[st].look)
@@ -86,6 +91,7 @@ export default function CiChapter({ t }: { t: Strings }) {
         <p className="note">{s.breakNote}</p>
         <p>{s.challenge}</p>
         <p key={zeroTests ? 'ok' : 'no'} className={`verdict ci-solved ${zeroTests ? 'ok' : 'no'}`} data-k="challenge">{zeroTests ? '✓ ' + s.solved : s.notYet}</p>
+        {zeroTests && <LazyRecap key={log.length} t={t} nextHref={nextChapterHref('ci')} {...ciRecap(log, (p) => s.push[p], (g) => (g === 'none' ? s.none : s.step[g]))} />}
         <p>{s.local}</p>
         <pre className="code port-code"><code>{LOCAL}</code></pre>
         <Gloss items={s.glossary} />

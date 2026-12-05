@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import LazyRecap from '../../extras/anim/LazyRecap'
+import { nextChapterHref } from '../../extras/anim/nextChapter'
+import { qosRecap, type QosTry } from '../../extras/anim/qosRecap'
 import Player from '../../anim/Player'
 import Mascot from '../../anim/Mascot'
 import { qosReaction } from '../../scenarios/qosmood'
@@ -26,9 +29,11 @@ export default function QosChapter({ t }: { t: Strings }) {
   // a changed setting shows its end frame at once; Play replays the scans under it
   const [depth, setDepth0] = useState(DEFAULT_DEPTH)
   const [cheer, setCheer] = useState(0), [oops, setOops] = useState(0)
+  const [log, setLog] = useState<QosTry[]>([]) // every setting tried, for the chapter recap
   const view = (p: Qos, q: Qos, d: number) => ({ ok: challengeOk(p, q, d), linked: connected(p, q) })
   const react = (p: Qos, q: Qos, d: number) => {
     const r = qosReaction(view(pub, sub, depth), view(p, q, d))
+    setLog((l) => [...l, { label: `${s.dur[p.dur]} → ${s.dur[q.dur]} · ${s.depth} ${d}`, ok: challengeOk(p, q, d) }])
     if (r === 'cheer') setCheer((n) => n + 1); else if (r === 'oops') setOops((n) => n + 1)
   }
   const setPub = (q: Qos) => { react(q, sub, depth); setPub0(q); setTS(END) }
@@ -100,6 +105,7 @@ export default function QosChapter({ t }: { t: Strings }) {
         <p><strong>{s.challenge}</strong></p>
         <Mascot cheer={cheer} oops={oops} size={56} label={s.anim.mascot} />
         <p key={ok ? 'ok' : 'no'} className={`verdict qos-done ${ok ? 'ok' : 'no'}`} data-k="challenge">{ok ? '✓ ' + s.solved : s.notYet} {s.dur[pub.dur]} → {s.dur[sub.dur]} · {s.depth} {depth}</p>
+        {ok && log.length > 0 && <LazyRecap key={log.length} t={t} nextHref={nextChapterHref('qos')} {...qosRecap(log, s.solved, s.notYet)} />}
         <p className="note">{s.trap}</p>
         <p className="group-h">{s.words}</p>
         <Gloss items={s.glossary} />
