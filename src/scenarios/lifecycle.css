@@ -11,6 +11,8 @@
 /* 5.5 a late tick: a line from its due slot to where it really ran, drawn left to right once = how late it is */
 .lc-late { stroke: var(--ray); stroke-width: 2; stroke-dasharray: 1; animation: lc-late 0.5s ease-out both; }
 @keyframes lc-late { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.lc-late[data-grow] { animation: none; stroke-dasharray: none; } /* grows with the playhead instead */
+.lc-head { stroke: var(--robot); stroke-width: 1.5; }
 @media (prefers-reduced-motion: reduce) { .lc-late { animation: none; } }
 /* 5.5 the error edge the node just took (scenarios/lctoken errEdge) draws in from where it left, in the token's time */
 .lc-edge { stroke: var(--ray); stroke-width: 2.5; stroke-dasharray: 1; animation: lc-edge 0.5s ease-out both; }
