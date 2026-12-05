@@ -75,6 +75,11 @@ button:disabled, [aria-disabled='true'] { cursor: not-allowed; }
 /* Default look for a button no other rule styles (Hide the robot, Replay, Reset, on/off toggles): the stepper look. :where() = 0 specificity, so any chapter rule still wins. */
 :where(main button, aside button):where(:not(.pick, .break, .btn)) { font: var(--t-small) var(--mono); padding: var(--s1) var(--s3); border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: var(--radius); }
 :where(main button, aside button)[aria-pressed='true']:where(:not(.pick)) { border-color: var(--robot); box-shadow: inset 0 0 0 1px var(--robot); }
+/* Answer chips (button.pick, every check in Level 0 and the FindIt parts): one look, chapter rules still win (0 specificity). */
+:where(button.pick) { font: inherit; font-size: 0.95em; padding: var(--s2) var(--s3); border: 1.5px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: var(--radius); }
+:where(button.pick):where(:hover:not([aria-disabled='true'])) { border-color: var(--robot); }
+:where(button.pick)[aria-pressed='true'] { border-color: var(--free); background: color-mix(in srgb, var(--free) 10%, var(--surface)); }
+:where(button.pick)[aria-disabled='true'] { opacity: 0.55; }
 .steps a:hover, .levelmap a:hover, .crumbs a:hover { text-decoration: underline 2px var(--robot); color: var(--ink); }
 .pick:hover, button:hover:not(:disabled) { filter: brightness(0.96); }
 .pick:focus-visible, button:focus-visible, a:focus-visible, label.pick:focus-within { outline: 3px solid var(--robot); outline-offset: 2px; }
