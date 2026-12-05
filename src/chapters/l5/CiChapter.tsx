@@ -39,9 +39,10 @@ export default function CiChapter({ t }: { t: Strings }) {
   useEffect(() => { if (done && res.build === 'failure' && res.test === 'skipped') setZeroTests(true) }, [done, res.build, res.test])
   const firstSkip = STEPS.findIndex((st) => look(st) === 'skipped') // the red stops the line: later steps go grey left to right
   const go = () => setTA(still() ? end : 0)
-  // before the first run, a commit token glides through the waiting steps (one pass in 3 s, no result shown, nothing judged); reduced motion = none
+  // before the first run, a commit token glides through the waiting steps and the step under it fills (one pass in 3 s, no result shown, nothing judged); reduced motion = none
   const [calm] = useState(reducedMotion)
   const idle = useClock(tA < 0 && !calm)
+  const passX = ((idle % 3) / 3) * STEPS.length * 70, passI = tA < 0 && !calm ? Math.floor(passX / 70) : -1
   const real = REAL[push]
   return (
     <>
@@ -51,13 +52,13 @@ export default function CiChapter({ t }: { t: Strings }) {
             <rect x={i * 70 + 2} y="2" width="64" height="20" rx="3" className={`ci-run ${look(st)}`} style={look(st) === 'skipped' ? { animationDelay: `${(i - firstSkip) * 0.08}s` } : undefined} />
             {look(st) === 'running' && <rect className="ci-fill" x={i * 70 + 2} y="2" width={64 * at[st].frac} height="20" rx="3" />}
           </g>)}
-          {tA < 0 && !calm && <circle className="ci-token ci-idle" aria-hidden="true" cx={((idle % 3) / 3) * STEPS.length * 70} cy="12" r="4.5" />}
+          {passI >= 0 && <g aria-hidden="true"><rect className="ci-pass" x={passI * 70 + 2} y="2" width={Math.min(64, Math.max(0, passX - passI * 70 - 2))} height="20" rx="3" /><circle className="ci-token ci-idle" cx={passX} cy="12" r="4.5" /></g>}
           {tA >= 0 && (() => { const k = ciToken(push, tA); return <circle className={`ci-token ${k.look}`} cx={tokenX(k)} cy="12" r="4.5" /> })()}
         </svg>
         <ol className="ci-pipe" aria-live="polite">
-          {STEPS.map((st) => {
+          {STEPS.map((st, i) => {
             const r = look(st)
-            return <li key={st} className={`ci-step ci-live ${r}`} data-k={`step-${st}`}><span>{s.step[st]}</span> <b>{r === 'wait' ? '·' : r === 'running' ? `${at[st].realS} s` : s.result[r]}</b></li>
+            return <li key={st} className={`ci-step ci-live ${r}`} data-k={`step-${st}`} data-visit={i === passI ? '' : undefined}><span>{s.step[st]}</span> <b>{r === 'wait' ? '·' : r === 'running' ? `${at[st].realS} s` : s.result[r]}</b></li>
           })}
         </ol>
         <p className="note">{s.setup}</p>

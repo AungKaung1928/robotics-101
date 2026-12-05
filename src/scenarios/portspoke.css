@@ -7,6 +7,9 @@
   .port-sweep { display: inline; stroke: var(--ray); stroke-width: 2; stroke-linecap: round; opacity: 0.45; transform-origin: 120px 120px; animation: port-sweep 4s linear infinite; }
 }
 @keyframes port-sweep { from { transform: rotate(var(--from)); } to { transform: rotate(calc(var(--from) - 360deg)); } }
+/* each index mark lights up as the beam passes it (mark i at i/n of the turn, set inline): counting starts at ray 0 and runs the beam's way */
+@media (prefers-reduced-motion: no-preference) { .ray-tick:not(.zero) { animation: port-tick 4s linear infinite; } }
+@keyframes port-tick { 0% { stroke: var(--ray); stroke-width: 4; } 12%, 100% { stroke: var(--ink-2); stroke-width: 1.5; } }
 @media (prefers-reduced-motion: reduce) { .cpp-rot { transition: none; } }
 /* the angle the wrapped index is off by: drawn once the C++ spoke has swung away */
 .port-gap { fill: none; stroke: var(--axis-x); stroke-width: 2; stroke-dasharray: 3 3; stroke-linecap: round; animation: port-gap 0.3s 0.35s both; }
