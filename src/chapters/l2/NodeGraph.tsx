@@ -23,8 +23,10 @@ export default function NodeGraph({ f, label, legend, stopped, onToggle, stateNa
         const [x1, y1, x2, y2] = [px(a.x), py(a.y) + BH / 2, px(n.x), py(n.y) - BH / 2]
         // a link that skips a layer in the same column bends outward so it never runs through the box between
         const bend = a.x === n.x && n.y - a.y > 1 ? (a.x ? 110 : -110) : 0
-        return <path key={`${d}-${n.id}`} className={`edge${live ? ' live' : ''}`}
-          d={`M${x1} ${y1} C${x1 + bend} ${y1 + 40} ${x2 + bend} ${y2 - 40} ${x2} ${y2}`} />
+        const path = `M${x1} ${y1} C${x1 + bend} ${y1 + 40} ${x2 + bend} ${y2 - 40} ${x2} ${y2}`
+        // a live link carries messages: a dot travels from the node that provides to the node that needs it (CSS offset-path; reduced motion hides it)
+        return [<path key={`${d}-${n.id}`} className={`edge${live ? ' live' : ''}`} d={path} />,
+          live && <circle key={`m-${d}-${n.id}`} className="edge-msg" r="4" aria-hidden="true" style={{ offsetPath: `path('${path}')`, animationDelay: `${-((x1 + y1 + x2) % 7) / 5}s` }} />]
       }))}
       {NODES.map((n) => {
         const box = (

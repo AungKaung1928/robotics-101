@@ -37,7 +37,7 @@ export default function ParamsChapter({ t }: { t: Strings }) {
       <div className="figure">
         <svg className="side graph" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={s.title}>
           {steps().map((d, k) => (
-            <rect key={k} className={k < f.done ? (fl[k] ? 'qfull' : 'body') : 'qslot'} x={X0 + k * BAR + 2} y={Y0 - d * PX} width={BAR - 4} height={d * PX} rx={2} />
+            <rect key={`${k}-${k < f.done}`} data-grow={k < f.done ? '' : undefined} className={k < f.done ? (fl[k] ? 'qfull' : 'body') : 'qslot'} x={X0 + k * BAR + 2} y={Y0 - d * PX} width={BAR - 4} height={d * PX} rx={2} />
           ))}
           <line className="stopline lim" x1={X0} x2={W - 10} y1={Y0 - max * PX} y2={Y0 - max * PX} />
           <text className="legend" x={X0 - 4} y={Y0 - max * PX + 5} textAnchor="end">{max.toFixed(2)}</text>

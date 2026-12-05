@@ -36,7 +36,7 @@ export default function CallbackChapter({ t }: { t: Strings }) {
           ))}
           {ms.filter((m) => m.arriveMs <= nowMs).map((m) => (
             <g key={m.k} className={`ray ${m.goneMs !== null && m.goneMs <= nowMs ? 'todo' : 'seen'}`}>
-              <circle cx={x(m.arriveMs)} cy={Y_IN} r={5} />
+              <circle className="cb-msg" cx={x(m.arriveMs)} cy={Y_IN} r={5} />
               {m.startMs !== null && m.startMs <= nowMs && (
                 <rect className="body" x={x(m.startMs)} y={Y_RUN - 10} width={Math.max(2, x(Math.min(m.endMs!, nowMs)) - x(m.startMs) - 1)} height={20} rx={2} />
               )}

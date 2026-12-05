@@ -2,6 +2,9 @@
 .graph .edge { fill: none; stroke: var(--rule); stroke-width: 2; }
 .graph .edge.live { stroke: var(--ray); stroke-dasharray: 6 6; animation: l2-flow 0.8s linear infinite; }
 @keyframes l2-flow { to { stroke-dashoffset: -12; } }
+.graph .edge-msg { display: none; }
+@media (prefers-reduced-motion: no-preference) { .graph .edge-msg { display: inline; fill: var(--ray); offset-rotate: 0deg; animation: l2-msg 1.4s ease-in-out infinite; } }
+@keyframes l2-msg { from { offset-distance: 0%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .graph .edge.live { animation: none; } }
 .graph .nd rect { fill: var(--surface); stroke: var(--rule); stroke-width: 2; rx: 4; }
 .graph .nd { cursor: pointer; }
@@ -26,6 +29,15 @@
 .graph .msg.bad line, .graph .msg.bad path { stroke: var(--ray); stroke-width: 3; }
 .graph .lim { stroke: var(--ray); stroke-width: 2; }
 .tree { min-height: 0; margin-bottom: 0.5rem; }
+/* a folder the build just made pops in with a short highlight (spans are keyed by path, so only new ones animate) */
+@media (prefers-reduced-motion: no-preference) { .tree .ln.val { animation: ws-new 1.2s ease-out; } }
+@keyframes ws-new { 0% { background: var(--free); color: var(--bg); transform: translateX(-6px); } 15% { transform: none; } 100% { background: transparent; } }
+/* 2.3: each LaserScan field the playback reaches slides in from the right (keyed by field name, so only the new one moves) */
+@media (prefers-reduced-motion: no-preference) { .graph .ms-field { animation: ms-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); } }
+@keyframes ms-in { from { opacity: 0; transform: translateX(24px); } }
+/* 2.5: a check lands: its bar grows up from the floor with a small spring (remounted by key when it turns checked) */
+@media (prefers-reduced-motion: no-preference) { .graph rect[data-grow] { transform-box: fill-box; transform-origin: 50% 100%; animation: ps-grow 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); } }
+@keyframes ps-grow { from { transform: scaleY(0); } }
 .graph .goalc { fill: color-mix(in srgb, var(--free) 18%, transparent); stroke: var(--free); stroke-width: 2; }
 .graph .nd.still { cursor: default; }
 /* "From a real project" box (RealProject.tsx) */
