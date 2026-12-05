@@ -9,6 +9,9 @@ import { fixSettle, fixedYaw, staleYaw, toMap, wallResidual } from '../../scenar
 import Slider from '../../components/Slider'
 import './l3.css'
 import { keepFocus } from '../../lib/keepFocus'
+import LazyRecap from '../../extras/anim/LazyRecap'
+import { tflabRecap, type TflabFirst } from '../../extras/anim/tflabRecap'
+import { nextChapterHref } from '../../extras/anim/nextChapter'
 
 const CODE = ['src/tf_anomaly_detector.cpp#L37-L39', 'src/tf_anomaly_detector.cpp#L103-L110', 'test/test_tf_lab_missing_link.cpp#L56-L58']
 const TEST = 'TFLabMissingLink.FixedChainReportsMapToBaseLinkHealthy'
@@ -24,6 +27,7 @@ export default function TfLabChapter({ t }: { t: Strings }) {
   const [ran, setRan] = useState(false)
   const [edges, setEdges] = useState<readonly Edge[]>(BROKEN)
   const [tries, setTries] = useState(0) // fix choices since the last break: only a first pick counts
+  const [first, setFirst] = useState<TflabFirst>({ guess: null, choice: null }) // 3B recap: first checked prediction + first fix since reset
   const diag = diagnose(edges), truth = diagnose(BROKEN)
   const right = PAIRS.every((p) => guess.has(pairKey(p)) === (truth[pairKey(p)] === 'MISSING'))
   // Second failure: the hits drawn through a stale transform; 'fresh' springs the error to 0 (anim's TfLab, FIX spring).
@@ -53,7 +57,7 @@ export default function TfLabChapter({ t }: { t: Strings }) {
         {PAIRS.map((p) => (
           <label key={pairKey(p)} className="pick"><input type="checkbox" checked={guess.has(pairKey(p))} onChange={() => toggle(pairKey(p))} /> <code>{pairKey(p)}</code></label>
         ))}
-        <p><button type="button" data-act="check" onClick={() => setChecked(true)}>{s.check}</button></p>
+        <p><button type="button" data-act="check" onClick={() => { setChecked(true); if (!first.guess) setFirst({ ...first, guess: [...guess] }) }}>{s.check}</button></p>
         {checked && <p className={`verdict ${right ? 'ok' : 'no'}`} data-k="predict">{right ? '✓ ' + s.right : s.wrong}</p>}
         <h2>{s.s2}</h2>
         <p><button type="button" data-act="run" onClick={() => setRan(true)}>{s.run}</button></p>
@@ -62,15 +66,16 @@ export default function TfLabChapter({ t }: { t: Strings }) {
         <ul className="tflab-code">{CODE.map((c, i) => <li key={c}><a href={`${SOURCE_REPO}/blob/main/${c}`}><code>{c.replace('#L', ':').replace('-L', '-')}</code></a>: {s.code[i]}</li>)}</ul>
         <h2>{s.s4}</h2>
         <p className="choices">
-          {CHOICES.map((c) => <button key={c} type="button" className="break" onClick={() => { setEdges(apply(BROKEN, c)); setRan(true); setTries(tries + 1) }}>{s.choice[c]}</button>)}
+          {CHOICES.map((c) => <button key={c} type="button" className="break" onClick={() => { setEdges(apply(BROKEN, c)); setRan(true); setTries(tries + 1); if (tries === 0) setFirst({ ...first, choice: c }) }}>{s.choice[c]}</button>)}
         </p>
         <h2>{s.s5}</h2>
         <p className={`verdict ${healthy(edges) && tries === 1 ? 'ok' : 'no'}`} data-k="challenge">{healthy(edges) ? (tries === 1 ? '✓ ' : '') + s.ok : s.notYet}</p>
         {healthy(edges) && tries > 1 && <p className="note" data-k="notfirst">{s.notFirst}</p>}
         {healthy(edges) && <>
           <pre className="tflab-cmd"><code>{`colcon test --packages-select tf_explorer --ctest-args -R test_tf_lab_missing_link\n# ${TEST}`}</code></pre>
-          <p><button type="button" data-act="reset" onClick={(e) => { keepFocus(e.currentTarget); setEdges(BROKEN); setRan(false); setTries(0) }}>{s.reset}</button></p>
+          <p><button type="button" data-act="reset" onClick={(e) => { keepFocus(e.currentTarget); setEdges(BROKEN); setRan(false); setTries(0); setFirst({ ...first, choice: null }) }}>{s.reset}</button></p>
         </>}
+        {healthy(edges) && <LazyRecap t={t} nextHref={nextChapterHref('tflab')} {...tflabRecap(first, { predict: s.s1, fix: s.s4 }, (c) => s.choice[c])} />}
         <h2>{s.stale.title}</h2>
         <p className="note">{s.stale.note}</p>
         <TfLab hits={HITS} base={BASE} mount={MOUNT} wallX={WALL_X} err0={err0} sinceFix={since} label={s.stale.title} residualText={(m) => `${cm(m)} ${s.stale.off}`} />

@@ -17,7 +17,7 @@ import TfChapter from './components/TfChapter'
 import { LANG_LABEL, STRINGS, initialLang, titleOf, type Lang, type Strings } from './i18n'
 import { CHAPTER_ICON, Icon } from './icons'
 import type { ChapterMeta } from './anim/contract'
-import { LEVEL_BODY, courseNeighbour, keyPage, levelPage, readingIndex, type LevelPage } from './content/levels'
+import { LEVEL_BODY, courseNeighbour, isTyping, keyPage, levelPage, readingIndex, type LevelPage } from './content/levels'
 import { markCompleted, markVisited } from './lib/progress'
 import { CHAPTERS, parseRoute, type ChapterId } from './lib/route'
 import { store } from './lib/store'
@@ -59,10 +59,11 @@ export default function App() {
   }, [lang])
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).tagName === 'INPUT') return // arrows move the slider there
+      if (isTyping(e.target as HTMLElement)) return // arrows move the slider there; letters are typed text
       if (e.ctrlKey || e.metaKey || e.altKey) return // leave browser shortcuts alone
+      if ((e.key === 'h' || e.key === 'H') && e.defaultPrevented) return // a Player / 3D view took the key
       const to = keyPage(e.key, location.hash)
-      if (to) location.hash = `#/${to}`
+      if (to !== null) location.hash = `#/${to}`
     }
     addEventListener('keydown', on)
     return () => removeEventListener('keydown', on)
@@ -77,7 +78,6 @@ export default function App() {
     <>
       <header className="console">
         <a href="#/" className="home">r101</a>
-        {!lvl && <span>/waypoint {idx < 0 ? '–' : idx + 1}/{CHAPTERS.length}</span>}
         {lvl && (
           <nav className="crumbs" aria-label={t.plan}>
             <span aria-hidden="true">›</span>
@@ -86,7 +86,14 @@ export default function App() {
             <a href={location.hash} aria-current="page" className="crumb-here">{lvl.num} {titleOf(lvl.meta, t)}</a>
           </nav>
         )}
-        {!lvl && <span>/{route.page === 'chapter' ? route.id : 'plan'}</span>}
+        {!lvl && route.page === 'chapter' && (
+          <nav className="crumbs" aria-label={t.plan}>
+            <span aria-hidden="true">›</span>
+            <a href="#/">{t.plan}</a>
+            <span aria-hidden="true">›</span>
+            <a href={location.hash} aria-current="page" className="crumb-here">{idx + 1}/{CHAPTERS.length} {t.chapters[route.id]}</a>
+          </nav>
+        )}
         <span className="langs">
           {(['en', 'ja', 'my'] as const).map((l) => (
             <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}>{LANG_LABEL[l]}</button>

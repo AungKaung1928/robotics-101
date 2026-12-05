@@ -7,6 +7,7 @@ import { routeParam, routeStep } from '../lib/route'
 import Player from './Player'
 import Slider from './Slider'
 import { easeInOut } from '../lib/timeline'
+import LazyWorldMap from '../extras/anim/LazyWorldMap'
 
 const SIZE = 10
 const L_MAX = LIDAR.maxRange
@@ -93,6 +94,7 @@ export default function GridChapter({ t }: { t: Strings }) {
         <p className="note">{s.unknown}</p>
         <p className="src">{t.source}: <a href="https://github.com/AungKaung1928/TF-Transform-Explorer/blob/main/config/slam_params.yaml#L11-L49">slam_params.yaml:11-49</a>, <a href="https://github.com/AungKaung1928/TF-Transform-Explorer/blob/main/config/nav2_params.yaml#L81">nav2_params.yaml:81, 119</a>, Thrun, Burgard, Fox, <i>Probabilistic Robotics</i>, ch. 9</p>
       </div>
+      <LazyWorldMap t={t} />
     </>
   )
 }

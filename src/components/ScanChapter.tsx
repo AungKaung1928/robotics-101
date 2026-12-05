@@ -8,6 +8,7 @@ import Arena from './Arena'
 import Grab from './Grab'
 import { routeParam } from '../lib/route'
 import Slider from './Slider'
+import LazyWorldMap from '../extras/anim/LazyWorldMap'
 
 const L = LIDAR
 const ANGLES = beamAngles(L.samples, L.minAngle, L.maxAngle)
@@ -78,6 +79,7 @@ export default function ScanChapter({ t }: { t: Strings }) {
         </dl>
         <p className="src">{t.source}: <a href={`${SOURCE_REPO}/blob/main/description/turtlebot3_burger.urdf.xacro#L168-L188`}>turtlebot3_burger.urdf.xacro:168-188</a>, <a href={`${SOURCE_REPO}/blob/main/worlds/explorer_world.sdf#L47-L140`}>explorer_world.sdf:47-140</a>, <a href={`${SOURCE_REPO}/blob/main/README.md`}>README (measured)</a></p>
       </div>
+      <LazyWorldMap t={t} />
     </>
   )
 }
