@@ -77,7 +77,15 @@ export default function App() {
       <header className="console">
         <a href="#/" className="home">r101</a>
         {!lvl && <span>/waypoint {idx < 0 ? '–' : idx + 1}/{CHAPTERS.length}</span>}
-        <span>/{lvl ? `${lvl.meta.level}/${lvl.meta.id}` : route.page === 'chapter' ? route.id : 'plan'}</span>
+        {lvl && (
+          <nav className="crumbs" aria-label={t.plan}>
+            <span aria-hidden="true">›</span>
+            <a href={`#/?lv=${lvl.meta.level}`}>{lvl.meta.level === 'ep' ? t.levels.ep : `${t.levels.one} ${lvl.meta.level}`}</a>
+            <span aria-hidden="true">›</span>
+            <a href={location.hash} aria-current="page" className="crumb-here">{lvl.num} {titleOf(lvl.meta, t)}</a>
+          </nav>
+        )}
+        {!lvl && <span>/{route.page === 'chapter' ? route.id : 'plan'}</span>}
         <span className="langs">
           {(['en', 'ja', 'my'] as const).map((l) => (
             <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}>{LANG_LABEL[l]}</button>

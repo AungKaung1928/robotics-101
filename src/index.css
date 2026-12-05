@@ -45,6 +45,9 @@ a { color: var(--ink); text-underline-offset: 3px; }
   font: var(--t-small)/1.4 var(--mono); border-bottom: 1px solid var(--rule); background: var(--surface);
 }
 .console .home { font-weight: 700; color: var(--ink); text-decoration: none; }
+.console .crumbs { display: flex; gap: var(--s2); align-items: center; min-width: 0; }
+.console .crumbs a { color: var(--ink-2); white-space: nowrap; }
+.console .crumbs .crumb-here { color: var(--ink); overflow: hidden; text-overflow: ellipsis; min-width: 0; text-decoration: none; }
 .console .langs { margin-left: auto; display: flex; gap: var(--s1); }
 .console button { font: inherit; color: var(--ink-2); background: none; border: 0; padding: var(--s1); cursor: pointer; }
 .console button[aria-pressed='true'] { color: var(--ink); text-decoration: underline 2px var(--robot); text-underline-offset: 4px; }

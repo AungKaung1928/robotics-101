@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { waypointValues } from '../content/waypoints'
 import { SOURCE_REPO, STACK, WAYPOINTS } from '../content/world'
 import { titleOf, type Strings } from '../i18n'
@@ -15,6 +15,10 @@ export default function Overview({ t }: { t: Strings }) {
   const [peek, setPeek] = useState<ChapterId>(CHAPTERS[0])
   const [done] = useState(() => readProgress(store).completed)
   const VALUE = waypointValues(t.wv)
+  useEffect(() => { // '#/?lv=2' (top-bar level crumb) lands on that level's row
+    const lv = new URLSearchParams(location.hash.split('?')[1] ?? '').get('lv')
+    if (lv) document.getElementById(`lv-${lv}`)?.scrollIntoView({ block: 'center' })
+  }, [])
   const path = WAYPOINTS.map(({ x, y }, i) => `${i ? 'L' : 'M'}${x} ${y}`).join('') + 'Z'
   const labels = CHAPTERS.map((c, i) => {
     const { x, y, side } = WAYPOINTS[i]
@@ -48,7 +52,7 @@ export default function Overview({ t }: { t: Strings }) {
       <h2 id="levels-h">{t.levels.heading}</h2>
       <ol>
         {LEVELS.map((chs, n) => (
-          <li key={n} className={chs.length ? undefined : 'is-soon'}>
+          <li key={n} id={`lv-${n}`} className={chs.length ? undefined : 'is-soon'}>
             <span className="lv-n">{n}</span>
             <span className="lv-name">{t.levels.names[n]}</span>
             {chs.length ? (n === 0 ? (
@@ -64,7 +68,7 @@ export default function Overview({ t }: { t: Strings }) {
             ) : <span className="lv-chs note">{t.levels.soon}</span>}
           </li>
         ))}
-        <li className="is-ep">
+        <li id="lv-ep" className="is-ep">
           <span className="lv-n">EP</span>
           <span className="lv-name">{t.levels.ep} <span className="note">{t.levels.epNote}</span></span>
           <span className="lv-chs">
