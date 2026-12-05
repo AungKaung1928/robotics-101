@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
+import { reducedMotion, useClock } from '../../anim/useClock'
 import { treadPhase } from '../../anim/TreadWheel'
 import Mascot from '../../anim/Mascot'
 import Slider from '../../components/Slider'
@@ -21,21 +22,6 @@ type Answer = 'atOnce' | 'later' | 'never'
 const DT = 0.02 // path() sample step, s
 const HOLD = 0.8 // s the robot rests at the end of the drawn path before it drives it again (page choice)
 const PITCH = 5 // tread stripe spacing, svg units
-const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
-
-/** Seconds of driving so far: counts while `run`, keeps its value while paused (stop), so "Go again" carries on. */
-function useDriveClock(run: boolean) {
-  const [sec, setSec] = useState(0)
-  useEffect(() => {
-    if (!run) return
-    let id = 0, last = -1
-    const tick = (n: number) => { if (last >= 0) { const d = Math.min(0.1, (n - last) / 1000); setSec((x) => x + d) } last = n; id = requestAnimationFrame(tick) }
-    id = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(id)
-  }, [run])
-  return sec
-}
-
 /** One wheel seen from above, running along x; its tread stripes slide by the distance it has rolled (svg units). */
 function Wheel({ y, rolled, slip }: { y: number; rolled: number; slip: boolean }) {
   const off = treadPhase(rolled, PITCH)
@@ -57,12 +43,12 @@ export default function ActChapter({ t }: { t: Strings }) {
   const [picked, setPicked] = useState<Answer | null>(null)
   const [cheer, setCheer] = useState(0)
   const [oops, setOops] = useState(0)
-  const [calm] = useState(still)
+  const [calm] = useState(reducedMotion)
   const k = wheels(v, w)
   const fast = tooFast(v, w)
   const poses = useMemo(() => path(k.left, k.right, SECONDS), [k.left, k.right])
   // the robot drives the drawn path, rests, drives it again; reduced motion = the end frame, as before
-  const sec = useDriveClock(!calm && !stopped)
+  const sec = useClock(!calm && !stopped)
   const tau = calm ? SECONDS : Math.min(SECONDS, sec % (SECONDS + HOLD))
   const at = Math.min(poses.length - 1, Math.round(tau / DT))
   const q0 = poses[at]
