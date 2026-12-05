@@ -183,7 +183,7 @@
   ],
   "x": "စက်ရုပ် x (m)",
   "y": "စက်ရုပ် y (m)",
-  "th": "Break threshold (m)",
+  "th": "အရာဝတ္ထု ခွဲမယ့် threshold (m)",
   "found": "တွေ့ရှိတဲ့ အရာဝတ္ထုများ",
   "noise": "ဆင်ဆာ noise ထည့်ရန် (σ 1 cm, Gaussian, URDF)",
   "truth": "မြင်ကွင်းထဲက အရာဝတ္ထုများ (ground truth)",
