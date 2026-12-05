@@ -6,3 +6,10 @@
 .tfc-gap { stroke: var(--occ); stroke-width: 3; stroke-dasharray: 6 6; }
 .tfc-pulse { fill: var(--free); }
 @media (prefers-reduced-motion: reduce) { .tfc-node circle { transition: none; } }
+/* while the chain is broken: the missing broadcaster blinks and the lookup keeps retrying into the gap (stops once fixed) */
+@media (prefers-reduced-motion: no-preference) {
+  .tfc[data-outcome="stuck"] .tfc-gap { animation: tfc-gap 1.2s ease-in-out infinite; }
+  .tfc[data-outcome="stuck"] .tfc-pulse { animation: tfc-retry 1.2s ease-in-out infinite; }
+}
+@keyframes tfc-gap { 50% { opacity: 0.3; } }
+@keyframes tfc-retry { 50% { transform: translateX(18px); } }
