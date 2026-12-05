@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { waypointValues } from '../content/waypoints'
 import { SOURCE_REPO, STACK, WAYPOINTS } from '../content/world'
 import { titleOf, type Strings } from '../i18n'
@@ -18,6 +18,21 @@ export default function Overview({ t }: { t: Strings }) {
   const [peek, setPeek] = useState<ChapterId>(CHAPTERS[0])
   const [done] = useState(() => readProgress(store).completed)
   const VALUE = waypointValues(t.wv)
+  useLayoutEffect(() => { // long titles (Burmese at 390 px) would cross the map frame: shrink that label about its anchor until it fits
+    const fit = () => document.querySelectorAll<SVGGElement>('.arena .wp-label').forEach((g) => {
+      const base = g.dataset.base ?? ''
+      g.setAttribute('transform', base)
+      const svg = g.ownerSVGElement?.getBoundingClientRect(), r = g.getBoundingClientRect()
+      if (!svg || !r.width) return
+      const pad = svg.width * 0.01
+      const room = g.getAttribute('text-anchor') === 'end' ? r.right - svg.left - pad : svg.right - pad - r.left
+      if (room < r.width) g.setAttribute('transform', `${base} scale(${(room / r.width).toFixed(3)})`)
+    })
+    fit()
+    document.fonts?.ready.then(fit)
+    addEventListener('resize', fit)
+    return () => removeEventListener('resize', fit)
+  }, [t])
   useEffect(() => { // '#/?lv=2' (top-bar level crumb) lands on that level's row
     const lv = new URLSearchParams(location.hash.split('?')[1] ?? '').get('lv')
     if (lv) document.getElementById(`lv-${lv}`)?.scrollIntoView({ block: 'center' })
@@ -30,7 +45,7 @@ export default function Overview({ t }: { t: Strings }) {
       <g className="wp" transform={`translate(${x} ${-y})`}>
         <circle r="0.32" />
         <text className="wp-n" y="0.11">{i + 1}</text>
-        <g transform={`translate(${left ? -0.5 : 0.5} 0)`} textAnchor={left ? 'end' : 'start'}>
+        <g className="wp-label" data-base={`translate(${left ? -0.5 : 0.5} 0)`} transform={`translate(${left ? -0.5 : 0.5} 0)`} textAnchor={left ? 'end' : 'start'}>
           <text className="wp-title" y="-0.08">{t.chapters[c]}</text>
           <text className="wp-value" y="0.3">
             {VALUE[c].v}
