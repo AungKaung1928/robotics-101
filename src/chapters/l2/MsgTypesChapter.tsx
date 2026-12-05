@@ -39,7 +39,7 @@ export default function MsgTypesChapter({ t }: { t: Strings }) {
       <div className="figure">
         <svg className="side graph" viewBox="0 0 640 260" role="img" aria-label={s.title}>
           {LASERSCAN.slice(0, f.shown).map((fl, k) => (
-            <text key={fl.name} className="legend" x={210} y={24 + k * 23}>
+            <text key={fl.name} className="legend ms-field" x={210} y={24 + k * 23}>
               <tspan className="ftype">{fl.type} </tspan>{fl.name}<tspan className="fval"> = {fl.value ?? `(${s.unknown})`}</tspan>
             </text>
           ))}
