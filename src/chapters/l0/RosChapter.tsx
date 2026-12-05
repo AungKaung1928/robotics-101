@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type CSSProperties } from 'react'
 import Player from '../../components/Player'
 import Slider from '../../components/Slider'
 import { STRINGS, stringsFor, type Strings } from '../../i18n'
@@ -35,7 +35,7 @@ export default function RosChapter({ t }: { t: Strings }) {
           {DISTROS.map((d, i) => {
             const cls = `bar${live.includes(d.id) ? ' is-on' : ''}${d.ros === 1 ? ' is-ros1' : ''}${onIron && d.id === 'iron' ? ' is-picked' : ''}`
             return (
-              <g key={d.id} className={cls}>
+              <g key={d.id} className={cls} style={{ '--i': i } as CSSProperties}>
                 <text className="name" x={X0 - 8} y={Y0 + i * ROW + 18} textAnchor="end">{d.name}</text>
                 <rect x={x(d.from)} y={Y0 + i * ROW + 4} width={x(d.last + 1) - x(d.from)} height={ROW - 12} rx="5" />
                 <text className="tag" x={x(d.from) + 6} y={Y0 + i * ROW + 19}>{[d.ros === 1 ? s.ros1 : d.lts ? s.lts : '', d.ubuntu].filter(Boolean).join(' · ')}</text>

@@ -16,3 +16,13 @@
 .sp-learn { color: var(--ink-2); font-size: 0.9em; }
 .sp-check { display: flex; gap: 12px; align-items: flex-start; }
 .sp-check .pick { margin: 0 6px 6px 0; }
+/* motion: the ladder builds from the easiest step up, the step to start with glows, its badge pops in when it changes */
+@media (prefers-reduced-motion: no-preference) {
+  .sp-tier { animation: sp-climb 0.45s cubic-bezier(.2, .8, .3, 1) both; animation-delay: calc(var(--climb, 0) * 140ms); }
+  .sp-row.is-lit { animation: sp-glow 1.8s ease-in-out infinite; }
+  .sp-start { display: inline-block; animation: sp-pop 0.4s cubic-bezier(.3, 1.6, .5, 1) both; }
+  .sp-row { transition: border-color 0.3s, transform 0.3s; }
+}
+@keyframes sp-climb { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes sp-glow { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--free) 0%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--free) 28%, transparent); } }
+@keyframes sp-pop { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: none; } }
