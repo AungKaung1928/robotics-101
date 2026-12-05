@@ -29,6 +29,9 @@
 .graph .msg.bad line, .graph .msg.bad path { stroke: var(--ray); stroke-width: 3; }
 .graph .lim { stroke: var(--ray); stroke-width: 2; }
 .tree { min-height: 0; margin-bottom: 0.5rem; }
+/* a folder the build just made pops in with a short highlight (spans are keyed by path, so only new ones animate) */
+@media (prefers-reduced-motion: no-preference) { .tree .ln.val { animation: ws-new 1.2s ease-out; } }
+@keyframes ws-new { 0% { background: var(--free); color: var(--bg); transform: translateX(-6px); } 15% { transform: none; } 100% { background: transparent; } }
 .graph .goalc { fill: color-mix(in srgb, var(--free) 18%, transparent); stroke: var(--free); stroke-width: 2; }
 .graph .nd.still { cursor: default; }
 /* "From a real project" box (RealProject.tsx) */
