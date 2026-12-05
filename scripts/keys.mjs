@@ -75,11 +75,11 @@ try {
       ws.send(JSON.stringify({ id: n, method, params }))
     })
   const js = async (expr) => (await send('Runtime.evaluate', { expression: expr, returnByValue: true })).result.value
-  const KEYS = { ArrowRight: 39, ArrowLeft: 37, Tab: 9, 5: 53 }
+  const KEYS = { ArrowRight: 39, ArrowLeft: 37, Tab: 9, 5: 53, h: 72 }
   const press = async (key) => {
     for (const type of ['rawKeyDown', 'keyUp']) {
-      const code = /^\d$/.test(key) ? `Digit${key}` : key
-      await send('Input.dispatchKeyEvent', { type, key, code, text: /^\d$/.test(key) && type === 'rawKeyDown' ? key : undefined, windowsVirtualKeyCode: KEYS[key], nativeVirtualKeyCode: KEYS[key] })
+      const code = /^\d$/.test(key) ? `Digit${key}` : /^[a-z]$/.test(key) ? `Key${key.toUpperCase()}` : key
+      await send('Input.dispatchKeyEvent', { type, key, code, text: /^(\d|[a-z])$/.test(key) && type === 'rawKeyDown' ? key : undefined, windowsVirtualKeyCode: KEYS[key], nativeVirtualKeyCode: KEYS[key] })
     }
     await sleep(150)
   }
@@ -112,6 +112,10 @@ try {
   await press('5')
   const jumped = await js('location.hash')
   report('key 5 on the overview opens waypoint 5', jumped === '#/grid' ? [] : [`went to ${jumped}`])
+  await open('#/3/tflab')
+  await press('h')
+  const homed = await js('location.hash')
+  report('key h on a chapter opens the home page', homed === '#/' ? [] : [`went to ${homed}`])
 
   // Arrows inside a slider move the slider, not the chapter; the drag hint goes after the first move.
   await open('#/scan')
