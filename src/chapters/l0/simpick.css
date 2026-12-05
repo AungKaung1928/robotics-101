@@ -26,3 +26,18 @@
 @keyframes sp-climb { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes sp-glow { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--free) 0%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--free) 28%, transparent); } }
 @keyframes sp-pop { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: none; } }
+
+.sp-learnbox { margin-top: 18px; padding: 14px 16px; border: 2px dashed var(--rule); border-radius: 10px; background: var(--surface); }
+.sp-learnbox h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.sp-lrows { display: grid; gap: 8px; margin: 10px 0; }
+@media (min-width: 600px) { .sp-lrows { grid-template-columns: 1fr 1fr; } }
+.sp-lrow { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; background: var(--paper); }
+.sp-lrow p { margin: 6px 0; }
+.sp-need { font: 600 12px var(--mono); color: var(--ray); }
+.sp-need.is-ok { color: var(--free); }
+.sp-after { color: var(--ink-2); margin: 4px 0; }
+.sp-notladder summary { cursor: pointer; color: var(--ink-2); }
+@media (prefers-reduced-motion: no-preference) { .sp-learnbox { animation: sp-climb 0.5s cubic-bezier(.2, .8, .3, 1) both; animation-delay: 0.9s; } }
+.sp-runs { display: grid; grid-template-columns: 1fr; gap: 0 10px; margin: 8px 0; padding: 8px 10px; background: var(--paper); border-radius: 6px; font-size: 0.92em; }
+.sp-runs dt { font-weight: 600; }
+.sp-runs dd { margin: 0 0 6px; }
