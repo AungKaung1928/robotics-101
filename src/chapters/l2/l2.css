@@ -32,6 +32,9 @@
 /* a folder the build just made pops in with a short highlight (spans are keyed by path, so only new ones animate) */
 @media (prefers-reduced-motion: no-preference) { .tree .ln.val { animation: ws-new 1.2s ease-out; } }
 @keyframes ws-new { 0% { background: var(--free); color: var(--bg); transform: translateX(-6px); } 15% { transform: none; } 100% { background: transparent; } }
+/* 2.5: a check lands: its bar grows up from the floor with a small spring (remounted by key when it turns checked) */
+@media (prefers-reduced-motion: no-preference) { .graph rect[data-grow] { transform-box: fill-box; transform-origin: 50% 100%; animation: ps-grow 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); } }
+@keyframes ps-grow { from { transform: scaleY(0); } }
 .graph .goalc { fill: color-mix(in srgb, var(--free) 18%, transparent); stroke: var(--free); stroke-width: 2; }
 .graph .nd.still { cursor: default; }
 /* "From a real project" box (RealProject.tsx) */
