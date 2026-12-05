@@ -29,9 +29,3 @@ export function routeParam(hash: string, name: string, fallback: number, min: nu
   const v = q === undefined ? NaN : Number(new URLSearchParams(q).get(name) ?? NaN)
   return Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : fallback
 }
-
-/** Waypoint for a number key: 1–7 open that waypoint from any page; any other key → null. */
-export function keyTarget(key: string): ChapterId | null {
-  const n = Number(key)
-  return Number.isInteger(n) && n >= 1 && n <= CHAPTERS.length ? CHAPTERS[n - 1] : null
-}

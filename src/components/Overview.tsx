@@ -5,6 +5,7 @@ import { titleOf, type Strings } from '../i18n'
 import { CHAPTERS, type ChapterId } from '../lib/route'
 import { CHAPTER_ICON, Icon } from '../icons'
 import { EP_CHAPTERS } from '../chapters/ep'
+import { STOP_LETTERS } from '../content/levels'
 import { LEVEL0_GROUPS } from '../chapters/l0'
 import { LEVELS } from '../content/levels'
 import { readProgress } from '../lib/progress'
@@ -33,9 +34,16 @@ export default function Overview({ t }: { t: Strings }) {
     addEventListener('resize', fit)
     return () => removeEventListener('resize', fit)
   }, [t])
-  useEffect(() => { // '#/?lv=2' (top-bar level crumb) lands on that level's row
-    const lv = new URLSearchParams(location.hash.split('?')[1] ?? '').get('lv')
-    if (lv) document.getElementById(`lv-${lv}`)?.scrollIntoView({ block: 'center' })
+  useEffect(() => { // '#/?lv=2' (top-bar level crumb, key 2, or → into a level) lands on that level's row and marks it
+    const go = () => {
+      const lv = new URLSearchParams(location.hash.split('?')[1] ?? '').get('lv')
+      document.querySelectorAll('.is-here-lv').forEach((el) => el.classList.remove('is-here-lv'))
+      const row = lv ? document.getElementById(`lv-${lv}`) : null
+      if (row) { row.classList.add('is-here-lv'); row.scrollIntoView({ block: 'center' }) }
+    }
+    go()
+    addEventListener('hashchange', go)
+    return () => removeEventListener('hashchange', go)
   }, [])
   const path = WAYPOINTS.map(({ x, y }, i) => `${i ? 'L' : 'M'}${x} ${y}`).join('') + 'Z'
   const labels = CHAPTERS.map((c, i) => {
@@ -44,7 +52,7 @@ export default function Overview({ t }: { t: Strings }) {
     const body = (
       <g className="wp" transform={`translate(${x} ${-y})`}>
         <circle r="0.32" />
-        <text className="wp-n" y="0.11">{i + 1}</text>
+        <text className="wp-n" y="0.11">{STOP_LETTERS[i]}</text>
         <g className="wp-label" data-base={`translate(${left ? -0.5 : 0.5} 0)`} transform={`translate(${left ? -0.5 : 0.5} 0)`} textAnchor={left ? 'end' : 'start'}>
           <text className="wp-title" y="-0.08">{t.chapters[c]}</text>
           <text className="wp-value" y="0.3">
@@ -55,7 +63,7 @@ export default function Overview({ t }: { t: Strings }) {
       </g>
     )
     return (
-      <a key={c} href={`#/${c}`} aria-label={`${i + 1}. ${t.chapters[c]}`} className={c === peek ? 'is-peek' : undefined}
+      <a key={c} href={`#/${c}`} aria-label={`${STOP_LETTERS[i]}. ${t.chapters[c]}`} className={c === peek ? 'is-peek' : undefined}
         onMouseEnter={() => setPeek(c)} onFocus={() => setPeek(c)}>{body}</a>
     )
   })
@@ -112,7 +120,7 @@ export default function Overview({ t }: { t: Strings }) {
         <p className="cta"><a className="btn" href={`#/0/${LEVELS[0][0].id}`}>{t.startR101} →</a> <a className="btn btn-2" href={`#/ep/${EP_CHAPTERS[0].id}`}>{t.levels.ep} →</a></p>
         <p className="note">{t.keys}</p>
         <a className="peek" href={`#/${peek}`}>
-          <span className="peek-n" data-k="peek">{CHAPTERS.indexOf(peek) + 1} / {CHAPTERS.length} · {VALUE[peek].v}</span>
+          <span className="peek-n" data-k="peek">{STOP_LETTERS[CHAPTERS.indexOf(peek)]} · {VALUE[peek].v}</span>
           <strong><Icon name={CHAPTER_ICON[peek]} /> {t.chapters[peek]}</strong>
           <span>{t[peek].lines[0]}</span>
         </a>

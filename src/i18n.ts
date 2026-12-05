@@ -14,7 +14,7 @@ const en = {
   drag: '← drag me →',
   // Words inside the headline values (content/waypoints.ts); the numbers come from the tracked constants.
   wv: { jump: (m: number) => `jump > ${m} m`, obstacles: (n: number) => `${n} obstacles`, cells: (m: number) => `${m} m cells` },
-  keys: 'Tab moves, Enter opens, H goes home, 1–7 jump to a waypoint, ← → step, Home/End = top/bottom.',
+  keys: 'Tab moves, Enter opens, H goes home, 0–5 open a level, A–G open a map stop, ← → step, Home/End = top/bottom.',
   stackOf: 'Example project, its own setup:',
   pathNote: 'Patrol path drawn for this page; obstacles and walls from the Gazebo world file.',
   kind: { config: 'config', formula: 'formula', measured: 'measured' },
@@ -201,7 +201,7 @@ const ja: typeof en = {
   startR101: 'Robotics 101 を始める',
   drag: '← ドラッグ →',
   wv: { jump: (m: number) => `ジャンプ > ${m} m`, obstacles: (n: number) => `障害物 ${n} 個`, cells: (m: number) => `${m} m のセル` },
-  keys: 'Tab で移動、Enter で開く、H でホーム、1–7 でウェイポイントへ、← → で前後、Home/End でページの上/下。',
+  keys: 'Tab で移動、Enter で開く、H でホーム、0–5 でレベル、A–G で地図の地点、← → で前後、Home/End でページの上/下。',
   stackOf: '例のプロジェクト（その環境）：',
   pathNote: '巡回経路はこのページ用の図。障害物と壁は Gazebo のワールドファイルから。',
   kind: { config: '設定値', formula: '式', measured: '実測' },

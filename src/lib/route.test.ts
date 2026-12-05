@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { keyTarget, parseRoute, routeParam, routeStep } from './route'
+import { parseRoute, routeParam, routeStep } from './route'
 
 describe('parseRoute', () => {
   it('opens built chapters, with or without a step suffix', () => {
@@ -29,14 +29,5 @@ describe('routeParam', () => {
     expect(routeParam('#/tf?jump=9', 'jump', 0.1, 0, 1)).toBe(1)
     expect(routeParam('#/tf?jump=x', 'jump', 0.1, 0, 1)).toBe(0.1)
     expect(routeParam('#/tf', 'jump', 0.1, 0, 1)).toBe(0.1)
-  })
-})
-describe('keyTarget', () => {
-  it('number keys jump to that waypoint; other keys do nothing', () => {
-    expect(keyTarget('5')).toBe('grid')
-    expect(keyTarget('1')).toBe('bringup')
-    expect(keyTarget('8')).toBeNull()
-    expect(keyTarget('0')).toBeNull()
-    expect(keyTarget('ArrowRight')).toBeNull()
   })
 })

@@ -95,23 +95,28 @@ try {
   await send('Page.enable')
   await send('Runtime.enable')
 
-  // Arrow keys walk the course in reading order (LEVELS.flat(), same as Next/Back), also on the newer chapters, and stop at the first one.
+  // Arrow keys walk one chain: Level N place (#/?lv=N), N.1 ... N.last, Level N+1 place ... (his rule 2026-12-05).
   await open('#/scan')
   const seen = []
   for (const k of ['ArrowRight', 'ArrowLeft', 'ArrowLeft']) {
     await press(k)
     seen.push(await js('location.hash'))
   }
-  const want = ['#/3/wall', '#/3/scan', '#/2/drive']
+  const want = ['#/3/wall', '#/3/scan', '#/?lv=3']
   report('arrow keys: right, left, left from #/scan', seen.join() === want.join() ? [] : [`went ${seen.join(' → ')}, expected ${want.join(' → ')}`])
   await open('#/0/meet')
   await press('ArrowLeft')
   const first = await js('location.hash')
-  report('arrow left on the first chapter stays there', first === '#/0/meet' ? [] : [`went to ${first}`])
+  report('arrow left on 0.1 opens the Level 0 place', first === '#/?lv=0' ? [] : [`went to ${first}`])
   await open('#/')
-  await press('5')
-  const jumped = await js('location.hash')
-  report('key 5 on the overview opens waypoint 5', jumped === '#/grid' ? [] : [`went to ${jumped}`])
+  await press('1')
+  await press('ArrowRight')
+  const l11 = await js('location.hash'), crumb = await js(`document.querySelector('.crumb-here')?.textContent ?? ''`)
+  report('key 1 then → opens 1.1', l11 === '#/1/decide' && crumb.startsWith('1.1') ? [] : [`went to ${l11}, header '${crumb}'`])
+  await open('#/')
+  await press('b')
+  const stopB = await js('location.hash'), crumbB = await js(`document.querySelector('.crumb-here')?.textContent ?? ''`)
+  report('key b opens map stop B = 3.3 The TF tree, header 3.3', stopB === '#/3/tf' && crumbB.startsWith('3.3') ? [] : [`went to ${stopB}, header '${crumbB}'`])
   await open('#/3/tflab')
   await press('h')
   const homed = await js('location.hash')
@@ -168,13 +173,13 @@ try {
   const k1 = await js(`[${readout('scans')}, parseFloat(${readout('known')})].join(' ')`)
   report('grid Add scan: 1 → 2 scans, more cells known', k1.split(' ')[0] === '2' && +k1.split(' ')[1] > +k0.split(' ')[1] ? [] : [`${k0} → ${k1}`])
 
-  // Overview: hovering waypoint 3 shows its preview.
+  // Overview: hovering map stop C shows its preview.
   await open('#/')
   const box = await js(`(() => { const r = document.querySelectorAll('.overview svg a')[2].querySelector('circle').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] })()`)
   await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: box[0], y: box[1] })
   await sleep(200)
   const peek = await js(readout('peek'))
-  report('hover on waypoint 3 previews it', peek?.startsWith('3 / 7') ? [] : [`preview shows ${peek}`])
+  report('hover on map stop C previews it', peek?.startsWith('C ·') ? [] : [`preview shows ${peek}`])
 
   // Every Tab stop on a chapter page shows focus: a CSS outline, or the stroke the mini plan dots draw instead.
   await open('#/scan')

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { LEVEL_BODY, LEVELS, courseNeighbour, isTyping, keyPage, levelPage, readingIndex } from './levels'
+import { LEVEL_BODY, LEVELS, courseNeighbour, courseNum, isTyping, keyPage, levelPage, readingChain, readingIndex } from './levels'
 import { parseRoute } from '../lib/route'
 
 describe('levelPage', () => {
@@ -80,30 +80,37 @@ describe('keyPage (keyboard in App.tsx)', () => {
     for (const tagName of ['BUTTON', 'A', 'BODY']) expect(isTyping({ tagName })).toBe(false)
     expect(isTyping(null)).toBe(false)
   })
-  it('arrows step through the course on chapter pages, same as the Next/Back links', () => {
-    const n = courseNeighbour('scan', 1)!, p = courseNeighbour('scan', -1)!
-    expect(keyPage('ArrowRight', '#/scan')).toBe(`${n.level}/${n.id}`)
-    expect(keyPage('ArrowLeft', '#/3/scan')).toBe(`${p.level}/${p.id}`)
+  it('his rule: a number opens its level, then → walks into it: 1 → 1.1, 3 → → → 3.3, and Level N last → Level N+1', () => {
+    const walk = (start: string, keys: string[]) => keys.reduce((h, k) => `#/${keyPage(k, h)}`, start)
+    expect(keyPage('1', '#/0/act')).toBe('?lv=1')
+    expect(walk('#/', ['1', 'ArrowRight'])).toBe(`#/1/${LEVELS[1][0].id}`)
+    expect(walk('#/', ['0', 'ArrowRight'])).toBe(`#/0/${LEVELS[0][0].id}`)
+    expect(walk('#/', ['3', 'ArrowRight', 'ArrowRight', 'ArrowRight'])).toBe('#/3/tf') // 3.3 The TF tree
+    expect(courseNum('tf')).toEqual({ level: 3, num: '3.3' })
+    const l1 = LEVELS[1], last = l1[l1.length - 1]
+    expect(keyPage('ArrowRight', `#/1/${last.id}`)).toBe('?lv=2')
+    expect(keyPage('ArrowLeft', `#/1/${l1[0].id}`)).toBe('?lv=1')
+    expect(keyPage('ArrowRight', '#/')).toBe('?lv=0')
+    expect(keyPage('6', '#/')).toBeNull()
   })
-  it('arrows also work on chapters outside the 7 patrol routes (wall, patrol, Level 5)', () => {
-    for (const c of LEVELS.flat().slice(1, -1)) {
-      const n = courseNeighbour(c.id, 1)!, p = courseNeighbour(c.id, -1)!
-      expect(keyPage('ArrowRight', `#/${c.level}/${c.id}`)).toBe(`${n.level}/${n.id}`)
-      expect(keyPage('ArrowLeft', `#/${c.level}/${c.id}`)).toBe(`${p.level}/${p.id}`)
+  it('the chain covers every chapter once, in course order, then Engineering Practice; ends do nothing', () => {
+    const chain = readingChain(), ch = chain.filter((c) => !c.startsWith('?'))
+    expect(ch.slice(0, LEVELS.flat().length)).toEqual(LEVELS.flat().map((c) => `${c.level}/${c.id}`))
+    expect(chain.at(-3)).toBe('?lv=ep')
+    expect(keyPage('ArrowRight', `#/${chain.at(-1)}`)).toBeNull()
+    expect(keyPage('ArrowLeft', '#/?lv=0')).toBeNull()
+    for (let k = 1; k < chain.length - 1; k++) {
+      const h = chain[k].startsWith('?') ? `#/${chain[k]}` : `#/${chain[k]}`
+      expect(keyPage('ArrowRight', h)).toBe(chain[k + 1])
+      expect(keyPage('ArrowLeft', h)).toBe(chain[k - 1])
     }
-    expect(parseRoute('#/3/wall').page).toBe('overview') // why the old Route-based version did nothing there
   })
-  it('arrows do nothing on the overview; other keys do nothing', () => {
-    expect(keyPage('ArrowRight', '#/')).toBeNull()
-    expect(keyPage('ArrowRight', '')).toBeNull()
-    expect(keyPage('a', '#/scan')).toBeNull()
-  })
-  it('arrows do nothing past either end of the course', () => {
-    const all = LEVELS.flat(), a = all[0], z = all[all.length - 1]
-    expect(keyPage('ArrowLeft', `#/${a.level}/${a.id}`)).toBeNull()
-    expect(keyPage('ArrowRight', `#/${z.level}/${z.id}`)).toBeNull()
-  })
-  it('number keys still open a waypoint', () => {
-    expect(keyPage('5', '#/scan')).toBe('grid')
+  it('letters a–g / A–G open map stop A–G (the 7 patrol chapters); → from a stop = the next course chapter', () => {
+    expect(keyPage('a', '#/')).toBe('4/bringup')
+    expect(keyPage('B', '#/0/act')).toBe('3/tf')
+    expect(keyPage('ArrowRight', '#/4/bringup')).toBe('?lv=5') // 4.5 is the last of Level 4: → opens Level 5, → again 5.1
+    expect(keyPage('ArrowRight', '#/3/tf')).toBe('3/tflab')
+    expect(keyPage('x', '#/')).toBeNull()
+    expect(keyPage('Enter', '#/')).toBeNull()
   })
 })

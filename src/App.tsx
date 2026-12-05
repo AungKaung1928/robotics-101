@@ -17,9 +17,9 @@ import TfChapter from './components/TfChapter'
 import { LANG_LABEL, STRINGS, initialLang, titleOf, type Lang, type Strings } from './i18n'
 import { CHAPTER_ICON, Icon } from './icons'
 import type { ChapterMeta } from './anim/contract'
-import { LEVEL_BODY, courseNeighbour, isTyping, keyPage, levelPage, readingIndex, type LevelPage } from './content/levels'
+import { LEVEL_BODY, courseNeighbour, courseNum, isTyping, keyPage, levelPage, readingIndex, type LevelPage } from './content/levels'
 import { markCompleted, markVisited } from './lib/progress'
-import { CHAPTERS, parseRoute, type ChapterId } from './lib/route'
+import { parseRoute, type ChapterId } from './lib/route'
 import { store } from './lib/store'
 import { completesChapter } from './lib/completion'
 
@@ -61,7 +61,7 @@ export default function App() {
     const on = (e: KeyboardEvent) => {
       if (isTyping(e.target as HTMLElement)) return // arrows move the slider there; letters are typed text
       if (e.ctrlKey || e.metaKey || e.altKey) return // leave browser shortcuts alone
-      if ((e.key === 'h' || e.key === 'H') && e.defaultPrevented) return // a Player / 3D view took the key
+      if (e.key.length === 1 && e.defaultPrevented) return // a Player / 3D view took the key (H, letters, digits)
       const to = keyPage(e.key, location.hash)
       if (to !== null) location.hash = `#/${to}`
     }
@@ -69,7 +69,7 @@ export default function App() {
     return () => removeEventListener('keydown', on)
   }, [route])
 
-  const idx = route.page === 'chapter' ? CHAPTERS.indexOf(route.id) : -1
+  const cn = route.page === 'chapter' ? courseNum(route.id) : null
   const spot = route.page === 'chapter' ? waypointValues(t.wv)[route.id] : null
   const Body = route.page === 'chapter' ? BODY[route.id] : null
   const prev = route.page === 'chapter' ? courseNeighbour(route.id, -1) : null
@@ -89,9 +89,9 @@ export default function App() {
         {!lvl && route.page === 'chapter' && (
           <nav className="crumbs" aria-label={t.plan}>
             <span aria-hidden="true">›</span>
-            <a href="#/">{t.plan}</a>
+            <a href={`#/?lv=${cn?.level ?? ''}`}>{t.levels.one} {cn?.level}</a>
             <span aria-hidden="true">›</span>
-            <a href={location.hash} aria-current="page" className="crumb-here">{idx + 1}/{CHAPTERS.length} {t.chapters[route.id]}</a>
+            <a href={location.hash} aria-current="page" className="crumb-here">{cn?.num} {t.chapters[route.id]}</a>
           </nav>
         )}
         <span className="langs">
@@ -104,7 +104,7 @@ export default function App() {
         <main className="chapter">
           <div className="chead">
             <div>
-              <h1><span className="num">{idx + 1}</span> <Icon name={CHAPTER_ICON[route.id]} /> {t.chapters[route.id]}</h1>
+              <h1><span className="num">{cn?.num}</span> <Icon name={CHAPTER_ICON[route.id]} /> {t.chapters[route.id]}</h1>
               <PathLine id={route.id} t={t} />
               {t.levels.grows[route.id] && <p className="grow" data-k="grow">{t.levels.grows[route.id]}</p>}
               <p className="spot" data-k="spot">{spot?.v} <b className="kind">{spot && t.kind[spot.kind]}</b></p>

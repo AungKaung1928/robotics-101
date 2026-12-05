@@ -284,3 +284,6 @@ h1 .icon { width: 0.8em; height: 0.8em; }
   .lv-chs, .lv-groups { grid-column: 1 / -1; }
 }
 .timeline .is-hot .node { r: 6; } .timeline .is-hot text { font-weight: 700; }
+
+/* the level row opened by key 0–5 / → (Overview hashchange) */
+.is-here-lv { outline: 3px solid var(--free); outline-offset: 4px; border-radius: 8px; }
