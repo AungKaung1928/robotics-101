@@ -3,3 +3,12 @@
 .act-check { display: flex; gap: 12px; align-items: flex-start; }
 .act-check .pick { margin: 0 6px 6px 0; }
 .act-check .pick[aria-pressed="true"] { outline: 2px solid var(--free); }
+.act-trail { fill: none; stroke: var(--free); stroke-width: 3; stroke-linecap: round; opacity: 0.55; }
+.act-tread { stroke: var(--surface); stroke-width: 1.4; opacity: 0.55; }
+.act-brake { fill: none; stroke: var(--ray); stroke-width: 2.5; stroke-linecap: round; animation: act-brake 0.9s ease-out both; }
+@keyframes act-brake { from { opacity: 1; transform: translateX(6px); } to { opacity: 0; transform: translateX(-4px); } }
+.act-stop { transform-box: fill-box; transform-origin: center; animation: act-pop 0.35s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes act-pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.act-wheel.is-slip { animation: act-shake 0.25s linear infinite; }
+@keyframes act-shake { 0%, 100% { transform: translateY(0); } 25% { transform: translateY(-1px); } 75% { transform: translateY(1px); } }
+@media (prefers-reduced-motion: reduce) { .act-brake, .act-stop, .act-wheel.is-slip { animation: none; } }
