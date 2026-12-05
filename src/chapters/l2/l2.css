@@ -2,6 +2,9 @@
 .graph .edge { fill: none; stroke: var(--rule); stroke-width: 2; }
 .graph .edge.live { stroke: var(--ray); stroke-dasharray: 6 6; animation: l2-flow 0.8s linear infinite; }
 @keyframes l2-flow { to { stroke-dashoffset: -12; } }
+.graph .edge-msg { display: none; }
+@media (prefers-reduced-motion: no-preference) { .graph .edge-msg { display: inline; fill: var(--ray); offset-rotate: 0deg; animation: l2-msg 1.4s ease-in-out infinite; } }
+@keyframes l2-msg { from { offset-distance: 0%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .graph .edge.live { animation: none; } }
 .graph .nd rect { fill: var(--surface); stroke: var(--rule); stroke-width: 2; rx: 4; }
 .graph .nd { cursor: pointer; }
