@@ -48,6 +48,7 @@ export default function SimpickChapter({ t }: { t: Strings }) {
                       {r.id === lit && <span key={lit} className="sp-start">{s.start}</span>}
                     </div>
                     <p>{row.what}</p>
+                    {r.id === 'gazebo' && <dl className="sp-runs">{s.runs.map(([os, how]) => <div key={os} style={{ display: 'contents' }}><dt>{os}</dt><dd>{how}</dd></div>)}</dl>}
                     <p className="sp-learn">{row.learn}</p>
                   </div>
                 )
@@ -55,7 +56,16 @@ export default function SimpickChapter({ t }: { t: Strings }) {
             </li>
           ))}
         </ol>
-        <p className="note">{s.others} <a href={SOURCES.isaac}>Isaac Sim</a>, <a href={SOURCES.stage}>stage_ros2</a>, <a href={SOURCES.flatland}>Flatland (ROS index)</a></p>
+        <section className="sp-learnbox">
+          <h3>{s.learnBox.title}</h3>
+          <p>{s.learnBox.intro}</p>
+          <div className="sp-lrows">
+            <div className="sp-lrow"><strong><a href={SOURCES.mujoco}>MuJoCo</a></strong><p>{s.learnBox.mujoco}</p><span className="sp-need is-ok">{s.learnBox.cpu}</span></div>
+            <div className="sp-lrow"><strong><a href={SOURCES.isaac}>Isaac Sim</a> + <a href={SOURCES.isaacLab}>Isaac Lab</a></strong><p>{s.learnBox.isaac}</p><span className="sp-need">{s.learnBox.gpu}</span></div>
+          </div>
+          <p className="sp-after">{s.learnBox.after}</p>
+          <details className="sp-notladder"><summary>{s.learnBox.notLadder}</summary><p>{s.learnBox.why} <a href={SOURCES.stage}>stage_ros2</a>, <a href={SOURCES.flatland}>Flatland</a>.</p></details>
+        </section>
       </div>
       <div className="panel">
         <p className="learn">{s.learn}</p>
