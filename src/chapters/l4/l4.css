@@ -1,5 +1,5 @@
 /* 4.4 patrol map (PatrolChapter.tsx) */
-.patrolmap { max-width: 420px; }
+.patrolmap { max-width: 580px; } /* square map: 580 px still fits a 1280x800 screen */
 .patrolmap .arena { fill: none; stroke: var(--rule); }
 .patrolmap .route { fill: none; stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 4; }
 .patrolmap .wp circle { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
