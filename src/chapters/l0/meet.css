@@ -1,5 +1,5 @@
 /* Level 0 "meet": side-view drawing of the Burger with tappable parts. Colours from the tokens in index.css. */
-.meet { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
+.meet { width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto; }
 .meet-frame { fill: none; stroke: var(--rule); stroke-width: 3; }
 .meet-post { stroke: var(--rule); stroke-width: 4; }
 .meet-part { cursor: pointer; }

@@ -1,4 +1,4 @@
-.ep-bfs { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; }
+.ep-bfs { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; }
 .ep-bfs .c { fill: var(--surface); stroke: var(--rule); stroke-width: 1; cursor: pointer; transition: fill var(--motion, 160ms) ease; }
 .ep-bfs .c.wall { fill: var(--occ); }
 .ep-bfs .c.queued { fill: var(--ray); fill-opacity: 0.35; }
