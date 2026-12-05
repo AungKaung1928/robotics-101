@@ -12,4 +12,4 @@
 .act-wheel.is-slip { animation: act-shake 0.25s linear infinite; }
 @keyframes act-shake { 0%, 100% { transform: translateY(0); } 25% { transform: translateY(-1px); } 75% { transform: translateY(1px); } }
 @media (prefers-reduced-motion: reduce) { .act-brake, .act-stop, .act-wheel.is-slip { animation: none; } }
-.act-fig { max-height: min(72vh, 620px); } /* tall frame (300x340): fill the column width, but stay inside one screen */
+.act-fig { max-height: min(86vh, 700px); } /* tall frame (300x340): about 600 px wide = fills the figure column at 1280 */
