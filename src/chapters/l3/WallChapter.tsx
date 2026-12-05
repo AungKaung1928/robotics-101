@@ -44,6 +44,8 @@ export default function WallChapter({ t }: { t: Strings }) {
           <line className="stopline" x1={X0} x2={W - X0} y1={WALL_Y - P.wallMin * PX} y2={WALL_Y - P.wallMin * PX} strokeDasharray="4 4" />
           <text className="legend" x={X0} y={WALL_Y - P.wallMin * PX - 6}>0.28 m</text>
           <polyline className="trail" points={path} />
+          {/* the side LiDAR beam: the distance d the controller reads this tick (model value, same PX scale) */}
+          <line className="wall-beam" x1={rx} y1={ry} x2={rx} y2={WALL_Y} />
           {/* what the PD law sees this tick: the look-ahead point and its error to the 0.5 m line */}
           <line className="wall-err" x1={ax} x2={ax} y1={ay} y2={WALL_Y - P.desired * PX} stroke="var(--ray)" strokeWidth={3} strokeLinecap="round" />
           {la && <circle className="wall-ahead" cx={ax} cy={ay} r={4} fill="none" stroke="var(--ray)" strokeWidth={2} />}
