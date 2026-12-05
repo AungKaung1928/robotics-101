@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import Mascot from '../../anim/Mascot'
 import { stringsFor, type Strings } from '../../i18n'
 import { SOURCES, STEPS, pick, type Answers } from './simpick'
@@ -36,8 +36,8 @@ export default function SimpickChapter({ t }: { t: Strings }) {
           ))}
         </div>
         <ol className="sp-ladder" data-k="lit" data-lit={lit}>
-          {STEPS.map((cards) => (
-            <li key={cards[0].id} className={`sp-tier${cards.length > 1 ? ' has-alt' : ''}`}>
+          {STEPS.map((cards, i) => (
+            <li key={cards[0].id} className={`sp-tier${cards.length > 1 ? ' has-alt' : ''}`} style={{ '--climb': STEPS.length - 1 - i } as CSSProperties}>
               {cards.map((r) => {
                 const row = s.rows[r.id]
                 return (
@@ -45,7 +45,7 @@ export default function SimpickChapter({ t }: { t: Strings }) {
                     <div className="sp-head">
                       <strong>{r.url ? <a href={r.url}>{row.name}</a> : row.name}</strong>
                       <span className="sp-dim">{s.dim[r.dim]}{r.alt ? ` · ${s.alt}` : ''}</span>
-                      {r.id === lit && <span className="sp-start">{s.start}</span>}
+                      {r.id === lit && <span key={lit} className="sp-start">{s.start}</span>}
                     </div>
                     <p>{row.what}</p>
                     <p className="sp-learn">{row.learn}</p>

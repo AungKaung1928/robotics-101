@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react'
+import { reducedMotion, useClock } from '../../anim/useClock'
+import { treadPhase } from '../../anim/TreadWheel'
 import Mascot from '../../anim/Mascot'
 import Slider from '../../components/Slider'
 import { SOURCE_REPO } from '../../content/world'
@@ -17,6 +19,19 @@ const { px: PX, ox: OX, oy: OY } = VIEW
 const sx = (x: number) => OX + x * PX
 const sy = (y: number) => OY - y * PX
 type Answer = 'atOnce' | 'later' | 'never'
+const DT = 0.02 // path() sample step, s
+const HOLD = 0.8 // s the robot rests at the end of the drawn path before it drives it again (page choice)
+const PITCH = 5 // tread stripe spacing, svg units
+/** One wheel seen from above, running along x; its tread stripes slide by the distance it has rolled (svg units). */
+function Wheel({ y, rolled, slip }: { y: number; rolled: number; slip: boolean }) {
+  const off = treadPhase(rolled, PITCH)
+  return (
+    <g className={`act-wheel${slip ? ' is-slip' : ''}`}>
+      <rect className="move-wheel" x="-10" y={y} width="20" height="8" rx="2" />
+      {[0, 1, 2, 3, 4].map((j) => { const x = -10 + ((j * PITCH + off) % 20); return <line key={j} className="act-tread" x1={x} y1={y + 1} x2={x} y2={y + 7} /> })}
+    </g>
+  )
+}
 const ANSWERS: Answer[] = ['atOnce', 'later', 'never']
 
 /** Level 0 "act": forward + turn speed -> wheel speeds -> the move path; "stop" shows the roll-on from the brake limit. */
@@ -28,11 +43,21 @@ export default function ActChapter({ t }: { t: Strings }) {
   const [picked, setPicked] = useState<Answer | null>(null)
   const [cheer, setCheer] = useState(0)
   const [oops, setOops] = useState(0)
+  const [calm] = useState(reducedMotion)
   const k = wheels(v, w)
   const fast = tooFast(v, w)
   const poses = useMemo(() => path(k.left, k.right, SECONDS), [k.left, k.right])
-  const p = poses[poses.length - 1]
-  const d = poses.map((q, i) => `${i ? 'L' : 'M'} ${sx(q.x).toFixed(1)} ${sy(q.y).toFixed(1)}`).join(' ')
+  // the robot drives the drawn path, rests, drives it again; reduced motion = the end frame, as before
+  const sec = useClock(!calm && !stopped)
+  const tau = calm ? SECONDS : Math.min(SECONDS, sec % (SECONDS + HOLD))
+  const at = Math.min(poses.length - 1, Math.round(tau / DT))
+  const q0 = poses[at]
+  // after "stop" the robot rolls on rollOnM(v) along its heading before it stands
+  const roll = stopped ? rollOnM(v) : 0
+  const p = { x: q0.x + roll * Math.cos(q0.yaw), y: q0.y + roll * Math.sin(q0.yaw), yaw: q0.yaw }
+  const line = (qs: typeof poses) => qs.map((q, i) => `${i ? 'L' : 'M'} ${sx(q.x).toFixed(1)} ${sy(q.y).toFixed(1)}`).join(' ')
+  const d = line(poses)
+  const trail = line(poses.slice(0, at + 1))
   const answer = (a: Answer) => { setPicked(a); if (a === 'later') setCheer(cheer + 1); else setOops(oops + 1) }
   const wheel = (x: number) => `${x.toFixed(2)} m/s${Math.abs(x) > TOP_SPEED + 1e-9 ? ` · ${s.tooFast}` : ''}`
   return (
@@ -40,14 +65,17 @@ export default function ActChapter({ t }: { t: Strings }) {
       <div className="figure">
         <svg className="move" viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} role="img" aria-label={`${s.title}: ${s.left} ${k.left.toFixed(2)}, ${s.right} ${k.right.toFixed(2)} m/s`}>
           <path className="move-path" d={d} />
+          {!calm && at > 0 && <path className="act-trail" d={trail} />}
           <circle className="move-start" cx={OX} cy={OY} r="4" />
           <g transform={`translate(${sx(p.x)} ${sy(p.y)}) rotate(${(-p.yaw * 180) / Math.PI})`}>
-            <rect className={`move-wheel${Math.abs(k.right) > TOP_SPEED + 1e-9 ? ' is-slip' : ''}`} x="-10" y="-26" width="20" height="8" rx="2" />
-            <rect className={`move-wheel${Math.abs(k.left) > TOP_SPEED + 1e-9 ? ' is-slip' : ''}`} x="-10" y="18" width="20" height="8" rx="2" />
+            {/* robot faces +x here; screen-up (-y) is the robot's left side */}
+            <Wheel y={-26} rolled={k.left * tau * PX} slip={Math.abs(k.left) > TOP_SPEED + 1e-9} />
+            <Wheel y={18} rolled={k.right * tau * PX} slip={Math.abs(k.right) > TOP_SPEED + 1e-9} />
+            {stopped && !calm && <path key={`brake-${at}`} className="act-brake" d="M -24 -22 h -12 M -24 22 h -12 M -26 0 h -14" />}
             <circle className="move-body" r="19" />
             <Face mood={mood({ broken: fast, solved: picked === 'later' })} />
           </g>
-          {stopped && <text className="act-stop" x={sx(p.x)} y={sy(p.y) - 34} textAnchor="middle">+{(rollOnM(v) * 100).toFixed(1)} cm</text>}
+          {stopped && <text key={`stop-${at}`} className="act-stop" x={sx(p.x)} y={sy(p.y) - 34} textAnchor="middle">+{(rollOnM(v) * 100).toFixed(1)} cm</text>}
         </svg>
       </div>
       <div className="panel">

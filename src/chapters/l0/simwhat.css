@@ -12,3 +12,8 @@
 .sw-check { display: flex; gap: 12px; align-items: flex-start; }
 .sw-check .pick { margin: 0 6px 6px 0; }
 .sw-check .pick[aria-pressed="true"] { outline: 2px solid var(--free); }
+.sw-beam { stroke: var(--ray); stroke-width: 2; stroke-linecap: round; opacity: 0.8; }
+.sw-hit { fill: var(--ray); }
+.sw-empty { animation: sw-fade 0.4s ease-out both; }
+@keyframes sw-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sw-empty { animation: none; } }
