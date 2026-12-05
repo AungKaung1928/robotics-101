@@ -9,6 +9,9 @@ import { CMD, DOC, DOCS, FAULTS, TOOLS, look, remaining, type Fault, type Tool }
 import { DEBUG_STRINGS } from './debug.strings'
 import './l5.css'
 import DbgChain from '../../scenarios/DbgChain'
+import LazyRecap from '../../extras/anim/LazyRecap'
+import { debugDone, debugRecap } from '../../extras/anim/debugRecap'
+import { nextChapterHref } from '../../extras/anim/nextChapter'
 
 /** 5.3: pick a hidden fault, run tools, each clue narrows the faults still possible. */
 export default function DebugChapter({ t }: { t: Strings }) {
@@ -49,6 +52,7 @@ export default function DebugChapter({ t }: { t: Strings }) {
         <p className="choices">{TOOLS.map((tool) => <button key={tool} type="button" data-act={`tool-${tool}`} onClick={() => runTool(tool)}><code>{CMD[tool].split('  ')[0]}</code></button>)}</p>
         <p className="note">{s.simplified}</p>
         <pre role="log" className="code port-code" data-k="clues">{seen.map(({ tool, clue }, k) => <span key={again?.tool === tool ? `${tool}-${again.n}` : tool} className={again?.tool === tool ? 'dbg-again' : undefined}>{`${k ? '\n' : ''}$ ${CMD[tool]}\n  ${clue.ok ? '✓' : '✗'} ${s.clues[clue.key as keyof typeof s.clues]}`}</span>)}</pre>
+        {debugDone(fault, used) && <LazyRecap key={fault} t={t} nextHref={nextChapterHref('debug')} {...debugRecap(fault, used, (x) => `$ ${CMD[x].split('  ')[0]}`, (k) => s.clues[k as keyof typeof s.clues])} />}
         <p data-k="used">{s.used}: {used.length}</p>
         <Mascot cheer={cheer} oops={oops} thinking={used.length > 0 && left.length > 1} size={56} label={s.anim.mascot} />
         <p key={left.length === 1 ? 'found' : 'searching'} className={`verdict dbg-solved ${left.length === 1 ? 'ok' : 'no'}`} data-k="named">{left.length === 1 ? '✓ ' + s.named : `${s.left}: ${left.length}`}</p>
