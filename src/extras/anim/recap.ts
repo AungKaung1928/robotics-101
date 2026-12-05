@@ -22,3 +22,6 @@ export function beatAt(beats: RecapBeat[], ms: number): number {
   const i = beats.findIndex((b) => ms < b.endMs)
   return i === -1 ? beats.length - 1 : Math.max(0, i)
 }
+
+/** Learner's first pick with its mark; a wrong pick also names the right one (symbols only: same in EN/JA/MY, no new strings). */
+export const markAnswer = (pick: string, right: string) => (pick === right ? `${pick} ✓` : `${pick} ✗ → ${right} ✓`)
