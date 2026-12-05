@@ -6,8 +6,7 @@
 .patrolmap .wp.target circle { stroke: var(--robot); stroke-width: 3; }
 .patrolmap .wp.blocked circle { stroke: var(--ray); }
 .patrolmap .wp.blocked path { stroke: var(--ray); stroke-width: 2.5; stroke-linecap: round; }
-.patrolmap .bot { fill: var(--robot); transition: cx 400ms cubic-bezier(.34,1.56,.64,1), cy 400ms cubic-bezier(.34,1.56,.64,1); }
-@media (prefers-reduced-motion: reduce) { .patrolmap .bot { transition: none; } }
+.patrolmap .bot { fill: var(--robot); }
 .patrolmap .legend { font-size: 11px; }
 .pathfollow .box { fill: var(--occ); }
 .pathfollow .route { stroke: var(--robot); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
