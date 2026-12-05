@@ -3,6 +3,9 @@ import { gapArc, nearestTurn, rayTicks, spokeDeg } from '../../scenarios/portspo
 import { portReaction } from '../../scenarios/portmood'
 import Mascot from '../../anim/Mascot'
 import '../../scenarios/portspoke.css'
+import LazyRecap from '../../extras/anim/LazyRecap'
+import { nextChapterHref } from '../../extras/anim/nextChapter'
+import { portRecap, type PortPrediction } from '../../extras/anim/portRecap'
 import { stringsFor, type Strings } from '../../i18n'
 import Slider from '../../components/Slider'
 import Gloss from '../l1/Gloss'
@@ -24,6 +27,7 @@ export default function PortChapter({ t }: { t: Strings }) {
   const [half, setHalf] = useState(false)
   const [broken, setBroken] = useState(false)
   const [seen, setSeen] = useState({ agree: false, disagree: false })
+  const [log, setLog] = useState<PortPrediction[]>([]) // every prediction, for the chapter recap
   const [cheer, setCheer] = useState(0), [oops, setOops] = useState(0)
   const [said, setSaid] = useState<{ at: string; agree: boolean; fresh: boolean } | null>(null) // fresh: not yet left; only a fresh check animates
   const scan = half ? HALF : LDS
@@ -35,6 +39,7 @@ export default function PortChapter({ t }: { t: Strings }) {
   const predict = (agree: boolean) => {
     requestAnimationFrame(() => sameRef.current?.focus()) // the pressed button unmounts: keep keyboard focus on the answer
     setSaid({ at, agree, fresh: true })
+    setLog((l) => [...l, { deg, half, agree, same }])
     if (portReaction(agree, same) === 'cheer') setCheer((n) => n + 1); else setOops((n) => n + 1)
     // A wrong prediction clears progress, so trying both buttons on one bearing never solves it.
     setSeen((x) => (agree === same ? { ...x, [same ? 'agree' : 'disagree']: true } : { agree: false, disagree: false }))
@@ -100,6 +105,7 @@ export default function PortChapter({ t }: { t: Strings }) {
         <p key={seen.agree && seen.disagree ? 'ok' : 'no'} className={`verdict port-solved ${seen.agree && seen.disagree ? 'ok' : 'no'}`} data-k="challenge">
           {seen.agree && seen.disagree ? '✓ ' + s.solved : `${s.notYet} (${s.agreeFound} ${seen.agree ? '✓' : '—'}, ${s.disagreeFound} ${seen.disagree ? '✓' : '—'})`}
         </p>
+        {seen.agree && seen.disagree && <LazyRecap key={log.length} t={t} nextHref={nextChapterHref('port')} {...portRecap(log, (a) => (a ? s.agreeFound : s.disagreeFound))} />}
         <Gloss items={s.glossary} />
       </div>
     </>
