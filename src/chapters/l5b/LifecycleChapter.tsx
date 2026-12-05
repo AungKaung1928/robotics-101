@@ -7,6 +7,9 @@ import '../../scenarios/lifecycle.css'
 import { stringsFor, type Strings } from '../../i18n'
 import { HORIZON, SLOW_AT, SLOW_MS, TRANSITIONS, late, onError, processes, raiseError, starts, step, ticks, worstDelay, type Exec, type State } from './lifecycle'
 import { LIFECYCLE_STRINGS } from './lifecycle.strings'
+import LazyRecap from '../../extras/anim/LazyRecap'
+import { lifecycleRecap } from '../../extras/anim/lifecycleRecap'
+import { nextChapterHref } from '../../extras/anim/nextChapter'
 import '../l1/l1.css'
 import '../l2/l2.css'
 import Gloss from '../l1/Gloss'
@@ -25,6 +28,7 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
   const [st, setSt] = useState<State>('unconfigured')
   const [msg, setMsg] = useState('')
   const [ex, setEx0] = useState<Exec>('single')
+  const [tried, setTried] = useState<Exec[]>(['single']) // executors in the order tried, for the chapter recap
   const [cheer, setCheer] = useState(0), [oops, setOops] = useState(0)
   const [wob, setWob] = useState(0) // rejected transitions so far: a new key replays the wobble
   const [hops, setHops] = useState(0) // accepted transitions so far: a new key replays the hop
@@ -52,7 +56,7 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
   const setEx = (k: Exec) => {
     const r = exReaction(nLate, late(k))
     if (r === 'cheer') setCheer((c) => c + 1); else if (r === 'oops') setOops((c) => c + 1)
-    setEx0(k)
+    setEx0(k); setTried((l) => [...l, k])
   }
   return (
     <>
@@ -122,6 +126,7 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
         <p className="runs">{s.timingNote}</p>
         <p><strong>{s.challenge}</strong></p>
         <p className={`verdict ${ok ? 'ok' : 'no'}`} data-k="challenge">{ok ? '✓ ' + s.solved : s.notYet} {s.execs[ex]}</p>
+        {ok && <LazyRecap key={tried.length} t={t} nextHref={nextChapterHref('lifecycle')} {...lifecycleRecap(tried, late, (e) => s.execs[e], s.caption)} />}
         <p className="note">{s.trap}</p>
         <div className="real-project"><p>{s.real}</p></div>
         <p className="group-h">{s.words}</p>
