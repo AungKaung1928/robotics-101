@@ -17,5 +17,5 @@ export const rollOnM = (v: number) => (v * v) / (2 * BRAKE)
 export const rollOnS = (v: number) => Math.abs(v) / BRAKE
 /** Driven blind between two sensor checks (think): v / SCAN_HZ. */
 export const blindM = (v: number) => Math.abs(v) / SCAN_HZ
-/** Figure frame: wider turns than in move (turn up to 1.5 rad/s both ways), so a smaller scale; act.page.test checks the fit. */
-export const VIEW = { w: 600, h: 300, px: 200, ox: 200, oy: 150 }
+/** Figure frame: tight around every slider path (x -0.19..0.88 m, y ±0.64 m at 200 px/m) so the robot is drawn large; act.page.test checks the fit. */
+export const VIEW = { w: 300, h: 340, px: 200, ox: 80, oy: 170 }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { waypointValues } from '../content/waypoints'
 import { SOURCE_REPO, STACK, WAYPOINTS } from '../content/world'
 import { titleOf, type Strings } from '../i18n'
@@ -11,10 +11,17 @@ import { readProgress } from '../lib/progress'
 import Arena from './Arena'
 import { store } from '../lib/store'
 
+/** Chapters with an optional extra (3D view, map, recap) get a small "new" mark on the level map; add an id when its extra is mounted. */
+const HAS_EXTRA = new Set(['meet'])
+
 export default function Overview({ t }: { t: Strings }) {
   const [peek, setPeek] = useState<ChapterId>(CHAPTERS[0])
   const [done] = useState(() => readProgress(store).completed)
   const VALUE = waypointValues(t.wv)
+  useEffect(() => { // '#/?lv=2' (top-bar level crumb) lands on that level's row
+    const lv = new URLSearchParams(location.hash.split('?')[1] ?? '').get('lv')
+    if (lv) document.getElementById(`lv-${lv}`)?.scrollIntoView({ block: 'center' })
+  }, [])
   const path = WAYPOINTS.map(({ x, y }, i) => `${i ? 'L' : 'M'}${x} ${y}`).join('') + 'Z'
   const labels = CHAPTERS.map((c, i) => {
     const { x, y, side } = WAYPOINTS[i]
@@ -40,6 +47,7 @@ export default function Overview({ t }: { t: Strings }) {
   const chip = (c: (typeof LEVELS)[number][number], n: number, i: number) => (
     <a key={c.id} href={`#/${n}/${c.id}`} className={done.has(c.id) ? 'is-done' : undefined}>
       <Icon name={c.icon} /> <span>{n}.{i + 1} {titleOf(c, t)}</span>
+      {HAS_EXTRA.has(c.id) && <span className="new-mark">{t.levels.extraNew}</span>}
       {done.has(c.id) && <span className="tick" aria-label={t.levels.completed}>✓</span>}
     </a>
   )
@@ -48,7 +56,7 @@ export default function Overview({ t }: { t: Strings }) {
       <h2 id="levels-h">{t.levels.heading}</h2>
       <ol>
         {LEVELS.map((chs, n) => (
-          <li key={n} className={chs.length ? undefined : 'is-soon'}>
+          <li key={n} id={`lv-${n}`} className={chs.length ? undefined : 'is-soon'}>
             <span className="lv-n">{n}</span>
             <span className="lv-name">{t.levels.names[n]}</span>
             {chs.length ? (n === 0 ? (
@@ -64,7 +72,7 @@ export default function Overview({ t }: { t: Strings }) {
             ) : <span className="lv-chs note">{t.levels.soon}</span>}
           </li>
         ))}
-        <li className="is-ep">
+        <li id="lv-ep" className="is-ep">
           <span className="lv-n">EP</span>
           <span className="lv-name">{t.levels.ep} <span className="note">{t.levels.epNote}</span></span>
           <span className="lv-chs">

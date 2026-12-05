@@ -63,7 +63,7 @@ export default function ActChapter({ t }: { t: Strings }) {
   return (
     <>
       <div className="figure">
-        <svg className="move" viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} role="img" aria-label={`${s.title}: ${s.left} ${k.left.toFixed(2)}, ${s.right} ${k.right.toFixed(2)} m/s`}>
+        <svg className="move act-fig" viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} role="img" aria-label={`${s.title}: ${s.left} ${k.left.toFixed(2)}, ${s.right} ${k.right.toFixed(2)} m/s`}>
           <path className="move-path" d={d} />
           {!calm && at > 0 && <path className="act-trail" d={trail} />}
           <circle className="move-start" cx={OX} cy={OY} r="4" />
