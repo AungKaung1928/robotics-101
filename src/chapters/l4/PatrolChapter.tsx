@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import Player from '../../anim/Player'
+import { patrolPose } from '../../scenarios/patrolpose'
 import Mascot from '../../anim/Mascot'
 import { patrolMood } from '../../scenarios/patrolmood'
 import { stringsFor, type Strings } from '../../i18n'
@@ -32,7 +33,6 @@ export default function PatrolChapter({ t }: { t: Strings }) {
   const k = Math.max(1, Math.min(end, Math.floor(Math.min(tS, end)) + 1)) // events shown so far
   const shown = ev.slice(0, k)
   const cur = shown[shown.length - 1]
-  const at = [...shown].reverse().find((e) => e.kind === 'reached')?.i ?? 0
   const text = (e: Ev) => {
     const n = POINTS[e.i].name
     if (e.kind === 'send') return `${s.ev.send} ${n}`
@@ -47,6 +47,7 @@ export default function PatrolChapter({ t }: { t: Strings }) {
   const ok = pick !== null && pick === answer
   const reset = () => setTS(still() ? Infinity : 0)
   const target = cur.kind === 'send' ? cur.i : null
+  const pose = patrolPose(ev, Math.min(tS, end)) // drives along the route during a send, from the same event list
   return (
     <>
       <div className="figure">
@@ -60,7 +61,7 @@ export default function PatrolChapter({ t }: { t: Strings }) {
               <text className="legend" x={px(p.x)} y={py(p.y) + (p.name === 'origin_station' ? 20 : -11)} textAnchor="middle">{p.name.replace('_station', '').replace('central_', '')}</text>
             </g>
           ))}
-          <circle className="bot" cx={px(POINTS[at].x)} cy={py(POINTS[at].y)} r={10} />
+          <circle className="bot" cx={px(pose.x)} cy={py(pose.y)} r={10} />
         </svg>
         <Player t={Math.min(tS, end)} setT={setTS} end={end} events={Array.from({ length: end + 1 }, (_, j) => j)} speed={1.5} autoplay={!still()} s={t}
           caption={s.caption(k, end, text(cur))} />
