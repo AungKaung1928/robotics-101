@@ -17,6 +17,8 @@ export const STEPS: Row[][] = LADDER.reduce<Row[][]>((acc, r) => (r.alt ? (acc[a
 
 /** Other sources the page cites (facts file rows + the footnote). */
 export const SOURCES = {
+  mujoco: 'https://mujoco.org/',
+  isaacLab: 'https://isaac-sim.github.io/IsaacLab/',
   gazeboHumble: 'https://github.com/ROBOTIS-GIT/turtlebot3_simulations/blob/humble/turtlebot3_gazebo/package.xml',
   gazeboJazzy: 'https://github.com/ROBOTIS-GIT/turtlebot3_simulations/blob/jazzy/turtlebot3_gazebo/package.xml',
   classicEol: 'https://classic.gazebosim.org/',
