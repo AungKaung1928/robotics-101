@@ -37,7 +37,7 @@ export default function App() {
       const to = location.hash, dir = chapterDir(readingIndex(shown), readingIndex(to))
       shown = to
       swap(() => flushSync(() => { setRoute(parseRoute(to)); setLvl(levelPage(to)) }), dir)
-      window.scrollTo(0, 0)
+      if (!/[?&]lv=/.test(to)) window.scrollTo(0, 0) // '#/?lv=N' (key 0–5, → into a level): Overview scrolls to that level's row
     }
     addEventListener('hashchange', on)
     return () => removeEventListener('hashchange', on)

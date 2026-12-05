@@ -39,7 +39,7 @@ export default function Overview({ t }: { t: Strings }) {
       const lv = new URLSearchParams(location.hash.split('?')[1] ?? '').get('lv')
       document.querySelectorAll('.is-here-lv').forEach((el) => el.classList.remove('is-here-lv'))
       const row = lv ? document.getElementById(`lv-${lv}`) : null
-      if (row) { row.classList.add('is-here-lv'); row.scrollIntoView({ block: 'center' }) }
+      if (row) { row.classList.add('is-here-lv'); requestAnimationFrame(() => row.scrollIntoView({ block: 'center' })) } // after the page swap settles
     }
     go()
     addEventListener('hashchange', go)
