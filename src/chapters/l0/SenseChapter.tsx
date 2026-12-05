@@ -39,7 +39,7 @@ export default function SenseChapter({ t }: { t: Strings }) {
           <rect className="sense-wall" x={sx(wall)} y={sy(ROOM.side) - 3} width="8" height={2 * ROOM.side * PX + 6} />
           <circle className="sense-limit" cx={OX} cy={OY} r={MAX_M * PX} />
           {ranges.map((r, i) => valid(r) && (
-            <circle key={i} className="sense-dot" r="2" cx={sx(r * Math.cos((2 * Math.PI * i) / BEAMS))} cy={sy(r * Math.sin((2 * Math.PI * i) / BEAMS))} />
+            <circle key={i} className="sense-dot" r="2" style={{ animationDelay: `${(i / BEAMS) * 2 - 2}s` }} cx={sx(r * Math.cos((2 * Math.PI * i) / BEAMS))} cy={sy(r * Math.sin((2 * Math.PI * i) / BEAMS))} />
           ))}
           <line className={`sense-beam${f === null ? ' is-none' : ''}`} x1={OX} y1={OY} x2={sx(f ?? Math.min(wall, MAX_M))} y2={OY} />
           {!covered && <line className="sense-sweep" x1={OX} y1={OY} x2={OX + 60} y2={OY} />}
