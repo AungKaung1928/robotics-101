@@ -29,6 +29,7 @@ const en = {
     ep: 'Engineering Practice',
     epNote: 'optional, outside the levels',
     completed: 'check solved',
+    extraNew: 'new',
     difficulty: 'Difficulty',
     knows: 'You already know',
     /** One beginner line per older Level 3-4 chapter: the Level 0 picture it grows from (path.ts GROWS_FROM links it). */
@@ -215,6 +216,7 @@ const ja: typeof en = {
     ep: 'エンジニアリング実践',
     epNote: '任意、レベルの外',
     completed: 'チェック正解',
+    extraNew: '新着',
     difficulty: '難しさ',
     knows: 'もう知っていること',
     grows: {
