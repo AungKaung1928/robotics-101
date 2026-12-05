@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { reducedMotion, useClock } from '../anim/useClock'
 import { MEASURED, NAV2, SOURCE_REPO } from '../content/world'
 import type { Strings } from '../i18n'
 import { driveDistance, minTime, minTimeAccel, ticksToGoal } from '../lib/goal'
@@ -9,6 +10,7 @@ import Slider from './Slider'
 const START: [number, number] = [-3.5, -0.8]
 const { goalTolerance: TOL, maxVelX: V, controllerHz: HZ } = NAV2
 const STEP = V / HZ
+const HOLD_S = 1.5 // pause at the goal before the drive starts again
 
 export default function GoalChapter({ t }: { t: Strings }) {
   const s = t.goal
@@ -17,15 +19,22 @@ export default function GoalChapter({ t }: { t: Strings }) {
   const ticks = ticksToGoal(d, TOL, V, HZ)
   const [sx, sy] = START
   const dots = Array.from({ length: Math.floor(ticks / 10) }, (_, i) => sx + (i + 1) * 10 * STEP)
+  // the robot drives to the goal at max_vel_x in real time, leaving a dot every 10 controller ticks, then waits and starts over; reduced motion = parked at the goal
+  const [calm] = useState(reducedMotion)
+  const sec = useClock(!calm)
+  const runS = drive / V
+  const tS = calm ? runS : sec % (runS + HOLD_S)
+  const at = Math.min(drive, tS * V)
+  const arrived = at >= drive
   return (
     <>
       <div className="figure">
         <Arena label={t.chapters.goal}>
-          <circle className="tol" cx={sx + d} cy={sy} r={TOL} />
+          <circle className={arrived ? 'tol tol-in' : 'tol'} cx={sx + d} cy={sy} r={TOL} />
           <path className="goal-x" d={`M${sx + d - 0.1} ${sy - 0.1}l0.2 0.2M${sx + d - 0.1} ${sy + 0.1}l0.2 -0.2`} />
-          <path className="track" d={`M${sx} ${sy}H${sx + drive}`} />
-          {dots.map((x) => <circle key={x} className="tickdot" cx={x} cy={sy} r="0.025" />)}
-          <circle className="robot" cx={sx + drive} cy={sy} r={NAV2.robotRadius} />
+          <path className="track" d={`M${sx} ${sy}H${sx + at}`} />
+          {dots.filter((x) => x <= sx + at + 1e-9).map((x) => <circle key={x} className="tickdot" cx={x} cy={sy} r="0.025" />)}
+          <circle className="robot" cx={sx + at} cy={sy} r={NAV2.robotRadius} />
         </Arena>
       </div>
       <div className="panel">
