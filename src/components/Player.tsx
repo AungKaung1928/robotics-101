@@ -33,18 +33,21 @@ export default function Player({ t, setT, end, events, speed, autoplay = false, 
   // Reaching the first/last event disables the focused Back/Next: keepFocus holds focus in the group so ← / → stay here.
   const step = (dir: -1 | 1, el: HTMLElement) => { setPlaying(false); setT(stepEvent(events, t, dir)); keepFocus(el) }
   const atEnd = t >= end - 1e-9
+  // aria-disabled, not disabled: Firefox drops focus from a disabled button to <body>, and the next arrow key then flips the chapter
+  const atFirst = t <= Math.min(...events) + 1e-9, atLast = t >= Math.max(...events) - 1e-9
   return (
     <div className="stepper" role="group" aria-label={s.player.label} onKeyDown={(e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
       e.stopPropagation() // inside the Player, ← / → belong to the scenario; the page's chapter arrows must not also fire
       if ((e.target as HTMLElement).classList.contains('scrub')) return // the range input moves itself
       e.preventDefault()
-      step(e.key === 'ArrowLeft' ? -1 : 1, e.target as HTMLElement)
+      const dir = e.key === 'ArrowLeft' ? -1 : 1
+      if (dir < 0 ? !atFirst : !atLast) step(dir, e.target as HTMLElement)
     }}>
-      <button type="button" onClick={(e) => step(-1, e.currentTarget)} disabled={t <= Math.min(...events) + 1e-9}>← {s.back}</button>
+      <button type="button" onClick={(e) => { if (!atFirst) step(-1, e.currentTarget) }} aria-disabled={atFirst}>← {s.back}</button>
       <button type="button" disabled={still} aria-pressed={playing}
         onClick={() => { if (!playing && atEnd) setT(0); setPlaying(!playing) }}>{playing ? s.player.pause : s.player.play}</button>
-      <button type="button" onClick={(e) => step(1, e.currentTarget)} disabled={t >= Math.max(...events) - 1e-9}>{s.next} →</button>
+      <button type="button" onClick={(e) => { if (!atLast) step(1, e.currentTarget) }} aria-disabled={atLast}>{s.next} →</button>
       <input className="scrub" type="range" min={0} max={end} step={end / 200} value={t} aria-label={s.player.scrub}
         onChange={(e) => { setPlaying(false); setT(Number(e.target.value)) }} />
       <span className="caption" data-k="step">{caption}</span>

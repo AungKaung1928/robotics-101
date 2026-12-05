@@ -113,7 +113,7 @@ export default function Player({ t, setT, end, events, speed, autoplay = false, 
         </button>
       )}
       <button type="button" onClick={(e) => { if (!atLast) step(1, still || fromKeyboard(e)) }} aria-disabled={atLast}>
-        {s.next}{nextLabel && <span className="wide">: {nextLabel}</span>} →
+        {`${s.next}`}<span className="wide">{nextLabel ? `: ${nextLabel}` : ''}</span>{' →'}
       </button>
       <span className="scrub-wrap">
         <input className="scrub squish-range" type="range" min={0} max={SCRUB_STEPS} step={1} value={end ? (t / end) * SCRUB_STEPS : 0} aria-label={s.player.scrub}
