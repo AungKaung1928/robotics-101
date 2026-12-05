@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { reducedMotion, useClock } from '../../anim/useClock'
 import Mascot from '../../anim/Mascot'
 import { ciReaction } from '../../scenarios/cimood'
 import { stringsFor, type Strings } from '../../i18n'
@@ -38,6 +39,9 @@ export default function CiChapter({ t }: { t: Strings }) {
   useEffect(() => { if (done && res.build === 'failure' && res.test === 'skipped') setZeroTests(true) }, [done, res.build, res.test])
   const firstSkip = STEPS.findIndex((st) => look(st) === 'skipped') // the red stops the line: later steps go grey left to right
   const go = () => setTA(still() ? end : 0)
+  // before the first run, a commit token glides through the waiting steps (one pass in 3 s, no result shown, nothing judged); reduced motion = none
+  const [calm] = useState(reducedMotion)
+  const idle = useClock(tA < 0 && !calm)
   const real = REAL[push]
   return (
     <>
@@ -47,6 +51,7 @@ export default function CiChapter({ t }: { t: Strings }) {
             <rect x={i * 70 + 2} y="2" width="64" height="20" rx="3" className={`ci-run ${look(st)}`} style={look(st) === 'skipped' ? { animationDelay: `${(i - firstSkip) * 0.08}s` } : undefined} />
             {look(st) === 'running' && <rect className="ci-fill" x={i * 70 + 2} y="2" width={64 * at[st].frac} height="20" rx="3" />}
           </g>)}
+          {tA < 0 && !calm && <circle className="ci-token ci-idle" aria-hidden="true" cx={((idle % 3) / 3) * STEPS.length * 70} cy="12" r="4.5" />}
           {tA >= 0 && (() => { const k = ciToken(push, tA); return <circle className={`ci-token ${k.look}`} cx={tokenX(k)} cy="12" r="4.5" /> })()}
         </svg>
         <ol className="ci-pipe" aria-live="polite">
