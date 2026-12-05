@@ -3,6 +3,9 @@
 .ff-pop { animation: ff-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); transform-box: fill-box; transform-origin: center; }
 @keyframes ff-pop { 0% { transform: scale(0.92); } }
 .ff-row { display: flex; align-items: flex-start; gap: var(--s2); }
+/* the case on screen still waits for a diagnosis: its marker breathes until the first answer, then stays still */
+@media (prefers-reduced-motion: no-preference) { .ff-marker[data-open] { animation: ff-wait 1.6s ease-in-out infinite; } }
+@keyframes ff-wait { 0%, 100% { stroke-width: 3; stroke-opacity: 1; } 50% { stroke-width: 6; stroke-opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) { .ff-marker { transition: none; } .ff-pop { animation: none; } }
 /* solved: the answer reads in its own order, cause -> fix -> the repo line it comes from */
 .ff-card [data-k="cause"], .ff-card [data-k="fix"], .ff-card .src { animation: ff-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
