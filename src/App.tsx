@@ -1,3 +1,4 @@
+import VerdictMascot from './extras/mascot/VerdictMascot'
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { chapterDir, swap } from './anim/transition'
@@ -103,6 +104,8 @@ export default function App() {
             </div>
             <MiniPlan current={route.id} t={t} />
           </div>
+          {/* key = route: a fresh mascot per chapter, so the verdict baseline and its timers never carry over */}
+<VerdictMascot key={location.hash} t={t} />
           <Body t={t} />
           <nav className="steps" aria-label={t.plan}>
             {prev ? <a href={`#/${prev.level}/${prev.id}`}>← {t.back}: {titleOf(prev, t)}</a> : <a href="#/">← {t.plan}</a>}
@@ -127,6 +130,8 @@ function LevelChapter({ p, t }: { p: LevelPage; t: Strings }) {
           <PathLine id={p.meta.id} t={t} />
         </div>
       </div>
+      {/* key = route: a fresh mascot per chapter, so the verdict baseline and its timers never carry over */}
+<VerdictMascot key={location.hash} t={t} />
       <Body t={t} />
       <nav className="steps" aria-label={t.plan}>
         {p.prev ? <a href={link(p.prev)}>← {t.back}: {title(p.prev)}</a> : <a href="#/">← {t.plan}</a>}

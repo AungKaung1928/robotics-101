@@ -26,3 +26,11 @@
 .ci-bar rect.success { fill: var(--free); stroke: var(--free); }
 .ci-bar rect.failure { fill: var(--ray); stroke: var(--ray); }
 .ci-bar rect.skipped { stroke-dasharray: 4 3; }
+/* the suspects still in are checked one after another (a light passes down the list) until one is left */
+@media (prefers-reduced-motion: no-preference) {
+  .dbg-left li { position: relative; isolation: isolate; }
+  .dbg-left li.in::before { content: ''; position: absolute; inset: 0; border-radius: 2px; background: var(--ray); opacity: 0; pointer-events: none; z-index: -1; animation: dbg-check 3s ease-in-out infinite; }
+  .dbg-left li.in:nth-child(2)::before { animation-delay: 1s; }
+  .dbg-left li.in:nth-child(3)::before { animation-delay: 2s; }
+}
+@keyframes dbg-check { 0%, 100% { opacity: 0; } 15% { opacity: 0.18; } 35% { opacity: 0; } }

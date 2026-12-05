@@ -8,6 +8,7 @@ import { PATROL_STRINGS } from './patrol.strings'
 import '../l1/l1.css'
 import './l4.css'
 import Gloss from '../l1/Gloss'
+import PathFollow from './PathFollow'
 
 const S = 300, PAD = 44, M = (S - 2 * PAD) / 4 // turtlebot3_world: -2..2 m
 const px = (x: number) => PAD + (x + 2) * M
@@ -92,6 +93,7 @@ export default function PatrolChapter({ t }: { t: Strings }) {
           <div><dt>{s.state}</dt><dd data-k="state">{cur.kind === 'stop' ? s.stopped : s.running}</dd></div>
         </dl>
         <p className="note">{s.sleepNote}</p>
+        <PathFollow t={t} />
         <p><strong>{s.challenge}</strong></p>
         <div className="stepper" role="group" aria-label={s.challenge}>
           {ANSWERS.map((a) => <button key={a} type="button" aria-pressed={pick === a} onClick={() => setPick(a)}>{a}</button>)}
