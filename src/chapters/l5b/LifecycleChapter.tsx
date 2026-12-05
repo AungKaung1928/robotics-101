@@ -68,6 +68,11 @@ export default function LifecycleChapter({ t }: { t: Strings }) {
               </g>
             )
           })}
+          {!calm && [...new Set(TRANSITIONS.map((tr) => step(st, tr)).filter((n): n is State => !!n && n !== st))].map((n) => {
+            // where the node may go from here: a faint token drifts to every state one legal transition reaches (the same step() the buttons use)
+            const a = tokenAt(st, narrow), b = tokenAt(n, narrow), p = (sec % 2) / 2, e = p * p * (3 - 2 * p)
+            return <circle key={`g-${n}`} className="lc-ghost" aria-hidden="true" r={6} cx={a.x + (b.x - a.x) * e} cy={a.y + (b.y - a.y) * e} opacity={0.5 * Math.sin(Math.PI * p)} />
+          })}
           <g className="lc-token" data-at={st} aria-hidden="true" style={{ transform: `translate(${tokenAt(st, narrow).x}px, ${tokenAt(st, narrow).y}px)` }}><circle key={hops} className={hops ? 'lc-hop' : undefined} r={8} /></g>
         </svg>
         <svg className="side graph lc-fig" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={s.execH}>
