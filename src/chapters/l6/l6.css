@@ -4,3 +4,9 @@
 .pid-speed { fill: none; stroke: var(--accent, #2a7de1); stroke-width: 2.5; }
 .pid-gain { display: block; margin: .3rem 0; }
 .pid-gain input { width: 100%; max-width: 280px; display: block; }
+.arm-fig { width: 100%; max-width: 420px; }
+.arm-reach { fill: none; stroke: currentColor; stroke-dasharray: 4 4; opacity: .35; }
+.arm-link { stroke: var(--accent, #2a7de1); stroke-width: 8; stroke-linecap: round; }
+.arm-joint { fill: currentColor; }
+.arm-target { fill: #2a9d55; }
+.arm-target.out { fill: #d64545; }
