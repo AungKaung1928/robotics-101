@@ -45,12 +45,12 @@
   },
   "gazebo": {
    "name": "Gazebo",
-   "what": "ROS 2 အတွက် ပုံမှန်သုံးနေကျ 3D ဆင်မျူလေတာပါ- TurtleBot3 ကမ္ဘာတွေ၊ LiDAR၊ ကင်မရာ၊ Nav2။ Jazzy က Gazebo Harmonic ကို သုံးပြီး Humble က Gazebo Classic ကို သုံးပါတယ် (January 2025 မှာ ပံ့ပိုးမှု ရပ်သွားပါပြီ)။",
+   "what": "ROS 2 အတွက် ပုံမှန်သုံးနေကျ 3D ဆင်မျူလေတာပါ- TurtleBot3 ကမ္ဘာတွေ၊ LiDAR၊ ကင်မရာ၊ Nav2။ Jazzy ကို Gazebo Harmonic နဲ့၊ Humble ကို Gazebo Fortress နဲ့ တွဲသုံးပါတယ်။ Humble အကြောင်း သင်ခန်းစာဟောင်းတွေက Gazebo Classic ကို သုံးပါတယ် (January 2025 မှာ ပံ့ပိုးမှု ရပ်သွားပါပြီ)။",
    "learn": "Physics၊ 3D ဆင်ဆာ များ၊ စက်ရုပ် တစ်ခုလုံး။"
   },
   "webots": {
    "name": "Webots",
-   "what": "ရုပ်ပိုင်းဆိုင်ရာ သဘောတရားများနဲ့ TurtleBot3 မော်ဒယ် ပါဝင်တဲ့ နောက်ထပ် အခမဲ့ 3D ဆင်မျူလေတာ တစ်ခု ဖြစ်ပါတယ်။ Windows၊ macOS နဲ့ Linux တို့မှာ တိုက်ရိုက် အလုပ်လုပ်ပြီး webots_ros2 ကနေတစ်ဆင့် ROS 2 နဲ့ ဆက်သွယ်ပါတယ်။",
+   "what": "ရူပဗေဒ (physics) နဲ့ TurtleBot3 မော်ဒယ် ပါဝင်တဲ့ နောက်ထပ် အခမဲ့ 3D ဆင်မျူလေတာ တစ်ခု ဖြစ်ပါတယ်။ Windows၊ macOS နဲ့ Linux တို့မှာ တိုက်ရိုက် အလုပ်လုပ်ပြီး webots_ros2 ကနေတစ်ဆင့် ROS 2 နဲ့ ဆက်သွယ်ပါတယ်။",
    "learn": "Physics၊ 3D ဆင်ဆာ များ၊ စက်ရုပ် တစ်ခုလုံး။"
   }
  },
