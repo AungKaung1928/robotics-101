@@ -1,0 +1,41 @@
+/** Chapter 4.2 text, EN + JA. Same keys in both. */
+export const ODOM_STRINGS = {
+  en: {
+    title: 'Odometry drift and sensor fusion (EKF)',
+    learn: 'You will learn: why "how far did I move?" from the wheels drifts, and how an IMU plus a filter keeps it closer.',
+    lines: [
+      'Odometry: count wheel turns, multiply by the wheel size, add up the steps. That gives a position estimate.',
+      'Every step carries a tiny error (wheel slip, a wheel slightly smaller than in the config). Added up over many steps, the estimate drifts away from the truth.',
+      'An IMU measures turning directly. A Kalman filter blends wheels and IMU, trusting each in proportion to how noisy it is.',
+      'Fused odometry still drifts slowly in position, because nothing here looks at the walls. That is the job of the next chapter (AMCL).',
+    ],
+    truth: 'true path', wheels: 'wheels only', fused: 'wheels + IMU',
+    slip: 'wheel slip (heading noise per step, rad)',
+    errWheels: 'wheels-only error', errFused: 'fused error', lap: 'lap',
+    real: 'On a real robot: the robot_localization package runs ekf_node; it publishes the fused estimate on odometry/filtered and the odom → base_link transform (TF tree, chapter 3.3).',
+    question: 'The robot drives 10 laps on wheels only. What happens to the position error?',
+    options: { same: 'stays the same', shrinks: 'shrinks', grows: 'grows' },
+    right: 'Right: each step adds a small error and nothing removes it, so it grows (here about 2.7× from lap 1 to lap 10, averaged over 20 runs).',
+    wrong: 'Not quite: watch the orange track move further from the grey square each lap.',
+    caption: (t: string) => `t = ${t} s`,
+  },
+  ja: {
+    title: 'オドメトリのずれとセンサフュージョン(EKF)',
+    learn: '学ぶこと:車輪だけで「どれだけ動いたか」を求めるとずれていく理由と、IMUとフィルタでずれを小さくする方法。',
+    lines: [
+      'オドメトリ:車輪の回転数を数え、車輪の大きさを掛けて、一歩ずつ足し合わせる。これで位置を推定する。',
+      '一歩ごとに小さな誤差がある(車輪の滑り、設定より少し小さい車輪)。多くの歩数を足すと、推定は本当の位置からずれていく。',
+      'IMUは回転を直接測る。カルマンフィルタは車輪とIMUを、それぞれのノイズの大きさに応じて信頼して混ぜる。',
+      '融合したオドメトリも位置は少しずつずれる。ここでは壁を見ていないから。それは次の章(AMCL)の仕事。',
+    ],
+    truth: '本当の経路', wheels: '車輪のみ', fused: '車輪 + IMU',
+    slip: '車輪の滑り(一歩ごとの向きのノイズ、rad)',
+    errWheels: '車輪のみの誤差', errFused: '融合の誤差', lap: '周',
+    real: '実機では:robot_localization パッケージの ekf_node が、融合した推定を odometry/filtered に配信し、odom → base_link の変換(TFツリー、3.3章)も配信する。',
+    question: 'ロボットが車輪だけで10周走る。位置の誤差はどうなる?',
+    options: { same: '変わらない', shrinks: '小さくなる', grows: '大きくなる' },
+    right: '正解:一歩ごとに小さな誤差が加わり、それを消すものがないので大きくなる(ここでは20回の平均で1周目から10周目まで約2.7倍)。',
+    wrong: '惜しい:オレンジの線が周ごとに灰色の四角から離れていく様子を見てみよう。',
+    caption: (t: string) => `t = ${t} 秒`,
+  },
+}

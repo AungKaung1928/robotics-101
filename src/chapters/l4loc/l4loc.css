@@ -1,0 +1,17 @@
+.odom .sq { fill: none; stroke: var(--muted, #888); stroke-width: 3; }
+.odom .trk { fill: none; stroke-width: 2; }
+.odom .trk.wheels { stroke: #e07a1f; }
+.odom .trk.fused { stroke: #2a7de1; }
+.odom .bot { fill: var(--fg, #222); }
+.odom .l-truth { fill: var(--muted, #888); }
+.odom .l-wheels { fill: #e07a1f; }
+.odom .l-fused { fill: #2a7de1; }
+.odom .legend text { font-size: 11px; }
+.amcl .wall { fill: var(--muted, #888); }
+.amcl .pt { fill: #2a7de1; opacity: 0.6; }
+.amcl .bot { fill: #e07a1f; }
+.amcl .cap { font-size: 12px; }
+.calib .img { fill: #eef1f4; }
+.calib .box { fill: #c9b48a; }
+.calib .dot { fill: #e07a1f; }
+.calib .cap { font-size: 14px; }

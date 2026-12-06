@@ -1,0 +1,43 @@
+/** Chapter 4.3 text, EN + JA. Same keys in both. */
+export const AMCL_STRINGS = {
+  en: {
+    title: 'Localization (AMCL): where am I on the map?',
+    learn: 'You will learn: how a robot finds itself on a known map with many guesses, and how that removes odometry drift.',
+    lines: [
+      'AMCL = Adaptive Monte Carlo Localization. Each dot is one guess of where the robot is (a particle).',
+      'At the start the robot does not know, so the guesses are spread over every free cell.',
+      'After each move the robot takes a laser scan. A guess whose own expected scan matches the real one scores high; the others score low.',
+      'Resampling keeps the high scorers and drops the rest, so the cloud shrinks onto the robot. In this figure a few random guesses are added every step, so a robot that is picked up and moved is found again. In nav2_amcl the same recovery is set by recovery_alpha_slow and recovery_alpha_fast; both default to 0.0, which turns it off.',
+      'In ROS 2, nav2_amcl publishes the map → odom transform: it corrects the drift of the odometry from chapter 4.2. Nav2 needs a first guess (RViz "2D Pose Estimate").',
+      'This course uses a ready map. SLAM (for example slam_toolbox) builds the map and localizes at the same time.',
+    ],
+    play: 'Play', pause: 'Pause', step: 'Step', kidnap: 'Kidnap the robot', reset: 'Start again',
+    robot: 'robot (truth)', particles: 'particles (guesses)',
+    spread: 'cloud spread', offBy: 'cloud centre off by', cycle: 'cycle',
+    question: 'Right after start the particles are spread all over the map. What makes them gather?',
+    options: { time: 'waiting long enough', scans: 'laser scans matching the map while the robot moves', gps: 'a GPS fix' },
+    right: 'Right: each scan scores every guess against the map; resampling keeps the good ones.',
+    wrong: 'Not quite: press Step a few times and watch what changes after each scan.',
+    caption: (c: number) => `cycle ${c}: move → scan → weigh → resample`,
+  },
+  ja: {
+    title: '自己位置推定(AMCL):地図のどこにいる?',
+    learn: '学ぶこと:たくさんの推測で既知の地図上の自分の位置を見つける方法と、それがオドメトリのずれを消す仕組み。',
+    lines: [
+      'AMCL = 適応的モンテカルロ自己位置推定。一つひとつの点が、ロボットの位置の推測(パーティクル)。',
+      '最初はロボットにも分からないので、推測は空いているマス全体に散らばる。',
+      '動くたびにロボットはレーザーで周りを測る。その推測の場所で見えるはずの距離が実際の測定と合えば点数が高く、合わなければ低い。',
+      'リサンプリングで点数の高い推測を残し、残りを捨てるので、雲はロボットの上に縮む。この図では毎回少しだけランダムな推測を加えるので、持ち上げて動かされたロボットも再び見つかる。nav2_amcl では同じ回復を recovery_alpha_slow と recovery_alpha_fast で設定し、どちらも既定値は 0.0(回復しない)。',
+      'ROS 2 では nav2_amcl が map → odom の変換を配信し、4.2章のオドメトリのずれを補正する。Nav2 には最初の推測が必要(RViz の「2D Pose Estimate」)。',
+      'このコースでは完成した地図を使う。SLAM(例:slam_toolbox)は地図作りと自己位置推定を同時に行う。',
+    ],
+    play: '再生', pause: '一時停止', step: '1ステップ', kidnap: 'ロボットを誘拐する', reset: 'はじめから',
+    robot: 'ロボット(本当の位置)', particles: 'パーティクル(推測)',
+    spread: '雲の広がり', offBy: '雲の中心のずれ', cycle: 'サイクル',
+    question: '開始直後、パーティクルは地図全体に散らばっている。何がそれらを集めるのか?',
+    options: { time: '十分に待つこと', scans: 'ロボットが動きながら測ったレーザーが地図と合うこと', gps: 'GPSの測位' },
+    right: '正解:スキャンのたびに全ての推測を地図と比べて採点し、リサンプリングで良い推測を残す。',
+    wrong: '惜しい:「1ステップ」を何回か押して、スキャンのたびに何が変わるか見てみよう。',
+    caption: (c: number) => `サイクル ${c}:移動 → スキャン → 採点 → リサンプリング`,
+  },
+}
