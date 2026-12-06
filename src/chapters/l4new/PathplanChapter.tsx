@@ -7,6 +7,7 @@ import { PATHPLAN_STRINGS } from './pathplan.strings'
 import '../l1/l1.css'
 import '../l4/l4.css'
 import './l4new.css'
+import { Ends, RouteLine } from './RouteLine'
 
 const W = 12, H = 8, C = 24, PAD = 10
 export const START: Cell = { x: 1, y: 6 }
@@ -48,9 +49,8 @@ export default function PathplanChapter({ t }: { t: Strings }) {
             const cls = wall(c) ? ' lethal' : seen.has(`${c.x},${c.y}`) ? ' seen' : inflation(c) ? ' inflated' : ''
             return <rect key={i} className={`kocell${cls}`} x={PAD + c.x * C} y={PAD + c.y * C} width={C - 2} height={C - 2} rx={3} />
           })}
-          {done && r.path && <polyline className="route" points={r.path.map((c) => `${cx(c.x)},${cx(c.y)}`).join(' ')} />}
-          <text className="legend" x={cx(START.x)} y={cx(START.y) + 5} textAnchor="middle">A</text>
-          <text className="legend" x={cx(GOAL.x)} y={cx(GOAL.y) + 5} textAnchor="middle">B</text>
+          {done && r.path && <RouteLine pts={r.path.map((c) => `${cx(c.x)},${cx(c.y)}`).join(' ')} />}
+          <Ends a={[cx(START.x), cx(START.y)]} b={[cx(GOAL.x), cx(GOAL.y)]} />
         </svg>
         <p>
           <button type="button" onClick={() => (done ? restart() : setRun(!run))}>{done ? s.again : run ? s.pause : s.play}</button>{' '}

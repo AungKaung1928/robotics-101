@@ -19,3 +19,17 @@
 .btbox.running rect { fill: #fef08a; stroke: #a16207; }
 .btbox.now rect { stroke-width: 3; }
 @media (prefers-reduced-motion: reduce) { .btbox rect { transition: none; } }
+/* planned path: orange is used nowhere else on these maps (lethal red, seen blue, inflated yellow, cursor blue) */
+.plan { pointer-events: none; }
+.plan-halo { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.plan-line { fill: none; stroke: #f97316; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) { .plan-line { animation: plan-draw 0.6s ease-out; } .plan { animation: plan-in 0.2s ease-out; } }
+@keyframes plan-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes plan-in { from { opacity: 0.3; } to { opacity: 1; } }
+.end { pointer-events: none; }
+.end circle { stroke: #fff; stroke-width: 2; }
+.end.start circle { fill: #15803d; }
+.end.goal circle { fill: #7c3aed; }
+.end text { fill: #fff; font-size: 11px; font-weight: 700; }
+.kolegend { display: flex; align-items: center; gap: 0.4em; margin: 0.3em 0; }
+.kolegend .swatch { display: inline-block; width: 22px; height: 6px; border-radius: 3px; background: #f97316; box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px #cbd5e1; }

@@ -7,6 +7,7 @@ import { KEEPOUT_STRINGS } from './keepout.strings'
 import '../l1/l1.css'
 import '../l4/l4.css'
 import './l4new.css'
+import { Ends, RouteLine } from './RouteLine'
 
 const W = 10, H = 6, C = 28, PAD = 10
 export const START: Cell = { x: 0, y: 2 }
@@ -60,11 +61,11 @@ export default function KeepoutChapter({ t }: { t: Strings }) {
               onClick={() => { setCur(c); toggle(c) }} />
           })}
           <rect className="kocursor" x={PAD + cur.x * C - 1} y={PAD + cur.y * C - 1} width={C} height={C} rx={4} />
-          {path && <polyline className="route" points={path.map((c) => `${cx(c.x)},${cx(c.y)}`).join(' ')} />}
-          <text className="legend" x={cx(START.x)} y={cx(START.y) + 5} textAnchor="middle">A</text>
-          <text className="legend" x={cx(GOAL.x)} y={cx(GOAL.y) + 5} textAnchor="middle">B</text>
+          {path && <RouteLine pts={path.map((c) => `${cx(c.x)},${cx(c.y)}`).join(' ')} />}
+          <Ends a={[cx(START.x), cx(START.y)]} b={[cx(GOAL.x), cx(GOAL.y)]} />
           <circle className="bot" cx={cx(at.x)} cy={cx(at.y)} r={8} />
         </svg>
+        <p className="kolegend"><span className="swatch" aria-hidden="true" /> {s.legend}</p>
         <p className="caption" data-k="kocaption">{path ? s.captionOk : s.captionNo}</p>
       </div>
       <div className="panel">
