@@ -14,7 +14,7 @@
  "errWheels": "ဘီးချည်းပဲ အမှား",
  "errFused": "ပေါင်းစပ်ထားတဲ့ အမှား",
  "lap": "ပတ်",
- "real": "စက်ရုပ်အစစ်မှာ- robot_localization package က ekf_node ကို run ပါတယ်၊ ပေါင်းစပ်ထားတဲ့ ခန့်မှန်းချက်ကို odometry/filtered ပေါ်မှာ publish လုပ်ပြီး odom → base_link transform ကိုလည်း ထုတ်ပါတယ် (TF tree၊ အခန်း 3.3)။",
+ "real": "စက်ရုပ်အစစ်မှာ- robot_localization package က ekf_node ကို run ပါတယ်၊ ပေါင်းစပ်ထားတဲ့ ခန့်မှန်းချက်ကို odometry/filtered ပေါ်မှာ publish လုပ်ပြီး odom → base_link transform ကိုလည်း ထုတ်ပါတယ် (TF Tree၊ အခန်း 3.3)။",
  "question": "စက်ရုပ်က ဘီးချည်းပဲနဲ့ 10 ပတ် မောင်းပါတယ်။ တည်နေရာ အမှားက ဘာဖြစ်မလဲ။",
  "options": {
   "same": "အတူတူပဲ ရှိနေမယ်",

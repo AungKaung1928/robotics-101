@@ -58,7 +58,7 @@
  "source": "မူရင်း ရင်းမြစ်",
  "chapters": {
   "bringup": "စက်နှိုးတဲ့ အစီအစဉ်",
-  "tf": "TF သစ်ပင်ပုံ",
+  "tf": "TF Tree ပုံ",
   "scan": "LiDAR scan 1 ကြိမ်",
   "detect": "ရိုးရှင်းတဲ့ ထောက်လှမ်းကိရိယာ",
   "grid": "Occupancy grid မြေပုံ",

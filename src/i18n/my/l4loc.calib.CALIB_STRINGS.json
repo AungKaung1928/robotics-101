@@ -3,7 +3,7 @@
  "learn": "သင်ယူရမှာက- calibration 2 မျိုး၊ စင်တီမီတာ အနည်းငယ် အမှားက ရှာတွေ့တာတွေကို ဘာကြောင့် နေရာမှားမှာ ထားလဲ။",
  "lines": [
   "Intrinsic- ကင်မရာရဲ့ ကိုယ်ပိုင် မှန်ဘီလူး တန်ဖိုးတွေ (focal length၊ ပုံ အလယ်ဗဟို၊ distortion)။ checkerboard နဲ့ တစ်ကြိမ် ရှာပါတယ် (ROS 2 camera_calibration၊ OpenCV calibrateCamera)၊ ပြီးရင် ကင်မရာ driver က camera_info ပေါ်မှာ publish လုပ်ပါတယ်။",
-  "Extrinsic- ကင်မရာက laser နဲ့ base_link ကို နှိုင်းယှဉ်ရင် ဘယ်မှာ တပ်ထားလဲ။ TF tree (အခန်း 3.3) ထဲက ပုံသေ transform တစ်ခုပါ၊ ဥပမာ static_transform_publisher ကနေ။",
+  "Extrinsic- ကင်မရာက laser နဲ့ base_link ကို နှိုင်းယှဉ်ရင် ဘယ်မှာ တပ်ထားလဲ။ TF Tree (အခန်း 3.3) ထဲက ပုံသေ transform တစ်ခုပါ၊ ဥပမာ static_transform_publisher ကနေ။",
   "လိမ္မော်ရောင် အစက်တွေက သေတ္တာပေါ် laser ထိတဲ့ နေရာတွေပါ၊ သင့် extrinsic ခန့်မှန်းချက်နဲ့ ကင်မရာ ပုံထဲ ဆွဲထားပါတယ်။ သေတ္တာပေါ် ရောက်တဲ့အထိ slider တွေကို ရွှေ့ပါ။"
  ],
  "offset": "ကင်မရာ offset y (m)",
