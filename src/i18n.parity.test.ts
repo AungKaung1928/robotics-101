@@ -33,8 +33,9 @@ describe('numbers and code survive translation', () => {
 
 // Burmese overlays (src/i18n/my/*.json): each key must exist in its English source; a missing key is fine (English fallback).
 const myFiles = import.meta.glob('./i18n/my/*.json', { eager: true, import: 'default' }) as Record<string, unknown>
+// Chapter metas: exported arrays (LEVEL1_CHAPTERS) and single *_META objects (KEEPOUT_META).
 const METAS = Object.values(import.meta.glob('./chapters/*/index.ts', { eager: true }) as Record<string, Record<string, unknown>>)
-  .flatMap((m) => Object.values(m).filter(Array.isArray).flat() as { id?: string; titleEn?: string }[]).filter((c) => typeof c?.id === 'string' && typeof c.titleEn === 'string')
+  .flatMap((m) => Object.values(m).flatMap((v) => (Array.isArray(v) ? v : [v])) as { id?: string; titleEn?: string }[]).filter((c) => typeof c?.id === 'string' && typeof c.titleEn === 'string')
 function englishFor(id: string): unknown {
   if (id === 'core') return STRINGS.en
   if (id === 'titles') return Object.fromEntries(METAS.map((c) => [c.id, c.titleEn])) // real titles: number checks see '0.2 ... two' etc.
