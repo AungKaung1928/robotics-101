@@ -74,7 +74,7 @@ export const LAUNCH_NODES_S = 9 // launch/tf_explorer.launch.py:101-113: his 4 n
 export const PATROL_WAIT_S = 15 // include/tf_explorer/patrol_node.hpp:24 startup_delay, counted from patrol_node start
 export const TF_MAX_JUMP = 0.5 // src/tf_anomaly_detector.cpp:13 (origin/main 1a50372)
 export const TF_MAX_AGE = 1.0 // src/tf_anomaly_detector.cpp:12 (origin/main 1a50372)
-export const TF_CHECK_PERIOD = 0.5 // src/tf_anomaly_detector.cpp:26, 500 ms timer
+export const TF_CHECK_PERIOD = 0.5 // src/tf_anomaly_detector.cpp:32, 500 ms timer
 export const BASE_TO_SCAN = { x: -0.032, y: 0, z: 0.172, yaw: 0 } // description/turtlebot3_burger.urdf.xacro:118
 // Odometry publishes odom → base_footprint (xacro:153-154); base_footprint → base_link only lifts 1 cm (xacro:12-16),
 // so in the plane it is the identity.

@@ -18,15 +18,15 @@ export const REAL: Record<string, RealBox> = {
     cites: [{ file: 'include/tf_explorer/patrol_node.hpp', line: 26, needle: 'create_client<NavigateToPose>(this, "navigate_to_pose")' }],
   },
   params: {
-    cites: [{ file: 'src/tf_anomaly_detector.cpp', line: 11, needle: 'declare_parameter("max_position_jump", 0.5)' }],
+    cites: [{ file: 'src/tf_anomaly_detector.cpp', line: 13, needle: 'declare_parameter("max_position_jump", 0.5)' }],
   },
   ws: {
     cites: [{ file: 'CMakeLists.txt', line: 69, needle: 'add_executable(tf_anomaly_detector src/tf_anomaly_detector.cpp)' }],
   },
   drive: {
     cites: [
-      { file: 'src/simple_wiggle_recovery.cpp', line: 19, needle: 'create_publisher<geometry_msgs::msg::Twist>("/cmd_vel", 10)' },
-      { file: 'src/simple_wiggle_recovery.cpp', line: 64, needle: 'cmd.angular.z = wiggle_left_ ? wiggle_speed_ : -wiggle_speed_;' },
+      { file: 'src/simple_wiggle_recovery.cpp', line: 24, needle: 'create_publisher<geometry_msgs::msg::Twist>("/cmd_vel", 10)' },
+      { file: 'src/simple_wiggle_recovery.cpp', line: 69, needle: 'cmd.angular.z = wiggle_left_ ? wiggle_speed_ : -wiggle_speed_;' },
     ],
   },
 }

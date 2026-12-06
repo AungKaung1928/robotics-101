@@ -106,7 +106,7 @@ export default function LateChapter({ t }: { t: Strings }) {
         </dl>
         <p className="group-h">{s.words}</p>
         <Gloss items={s.glossary} />
-        <p className="src">{t.source}: <a href="https://github.com/ros2/common_interfaces/blob/humble/std_msgs/msg/Header.msg">std_msgs/Header.msg (Humble)</a> · <a href={`${SOURCE_REPO}/blob/main/src/tf_anomaly_detector.cpp#L10-L14`}>tf_anomaly_detector.cpp:10-14</a>. {s.repoNote} {s.exampleNote}</p>
+        <p className="src">{t.source}: <a href="https://github.com/ros2/common_interfaces/blob/humble/std_msgs/msg/Header.msg">std_msgs/Header.msg (Humble)</a> · <a href={`${SOURCE_REPO}/blob/main/src/tf_anomaly_detector.cpp#L12-L16`}>tf_anomaly_detector.cpp:12-16</a>. {s.repoNote} {s.exampleNote}</p>
       </div>
     </>
   )

@@ -53,10 +53,10 @@ describe('EP1 text numbers == grid model', () => {
 })
 
 const REPO = process.env.TFE_REPO
-describe.skipIf(!REPO)('EP2 repo note == TF-Transform-Explorer tf_anomaly_detector.cpp:10 (origin/main)', () => {
+describe.skipIf(!REPO)('EP2 repo note == TF-Transform-Explorer tf_anomaly_detector.cpp:12 (origin/main)', () => {
   it('declares max_transform_age 1.0, and both languages say 1.0', () => {
     const cpp = spawnSync('git', ['-C', REPO!, 'show', 'origin/main:src/tf_anomaly_detector.cpp'], { encoding: 'utf8' }).stdout.split('\n')
-    expect(cpp[9]).toMatch(/declare_parameter\("max_transform_age", 1\.0\);/)
+    expect(cpp[11]).toMatch(/declare_parameter\("max_transform_age", 1\.0\);/)
     expect(LATE_STRINGS.en.repoNote).toContain('max_transform_age = 1.0 s')
     expect(LATE_STRINGS.ja.repoNote).toContain('max_transform_age = 1.0 秒')
   })

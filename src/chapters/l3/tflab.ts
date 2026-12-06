@@ -1,6 +1,6 @@
 /**
  * TF debugging lab (Level 3), built from TF-Transform-Explorer:
- * - the detector checks three pairs every 0.5 s (src/tf_anomaly_detector.cpp:37-39) and reports
+ * - the detector checks three pairs every 0.5 s (src/tf_anomaly_detector.cpp:43-45) and reports
  *   "MISSING: ..." when tf2 cannot look a pair up (:103-110);
  * - the lab test breaks the chain by never sending odom -> base_link (test/test_tf_lab_missing_link.cpp:56-58).
  * tf2 can look up any two frames joined in the tree, in either direction, so a pair is OK when both frames are connected.
@@ -36,7 +36,7 @@ export function apply(edges: readonly Edge[], c: Choice): readonly Edge[] {
 export const healthy = (edges: readonly Edge[]) => Object.values(diagnose(edges)).every((s) => s === 'OK')
 
 /**
- * Second failure, STALE: the detector's default max age is 1.0 s (src/tf_anomaly_detector.cpp:10) and a pair is STALE
+ * Second failure, STALE: the detector's default max age is 1.0 s (src/tf_anomaly_detector.cpp:12) and a pair is STALE
  * only when its age is above it (:63). While the robot turns, a transform that is `age` s old puts every laser hit
  * TURN * age rad off (staleYaw), so the scan is already wrong long before the detector says STALE.
  */
