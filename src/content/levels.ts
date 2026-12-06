@@ -4,7 +4,7 @@ import { ActChapter, LEVEL0_CHAPTERS, LoopChapter, MeetChapter, MoveChapter, Pip
 import { CallbackChapter, ClosestChapter, CppChapter, DecideChapter, LEVEL1_CHAPTERS, ShellChapter } from '../chapters/l1'
 import { TFLAB_META, TfLabChapter, WALL_META, WallChapter } from '../chapters/l3'
 import { PATROL_META, PatrolChapter } from '../chapters/l4'
-import { AMCL_META, AmclChapter, ODOM_META, OdomChapter } from '../chapters/l4loc'
+import { AMCL_META, AmclChapter, CALIB_META, CalibChapter, ODOM_META, OdomChapter } from '../chapters/l4loc'
 import { BfsChapter, EP_CHAPTERS, LateChapter } from '../chapters/ep'
 import { CiChapter, DebugChapter, LEVEL5_CHAPTERS, PortChapter } from '../chapters/l5'
 import { ActionsChapter, DriveChapter, LEVEL2_CHAPTERS, MsgTypesChapter, NodesChapter, ParamsChapter, TopicsChapter, WsChapter } from '../chapters/l2'
@@ -24,7 +24,7 @@ export const LEVELS: ChapterMeta[][] = [
   LEVEL0_CHAPTERS,
   LEVEL1_CHAPTERS,
   LEVEL2_CHAPTERS,
-  [...existing(3, ['scan']), { ...WALL_META }, ...existing(3, ['tf']), { ...TFLAB_META }, ...existing(3, ['detect'])],
+  [...existing(3, ['scan']), { ...WALL_META }, ...existing(3, ['tf']), { ...TFLAB_META }, ...existing(3, ['detect']), { ...CALIB_META }],
   [...existing(4, ['grid']), { ...ODOM_META }, { ...AMCL_META }, ...existing(4, ['costmap', 'goal']), { ...PATROL_META }, ...existing(4, ['bringup'])],
   [...LEVEL5_CHAPTERS, ...LEVEL5B_CHAPTERS],
 ]
@@ -33,7 +33,7 @@ export const LEVELS: ChapterMeta[][] = [
 export const LEVEL_BODY: Record<string, ComponentType<{ t: Strings }>> = {
   meet: MeetChapter, move: MoveChapter, sense: SenseChapter, think: ThinkChapter, act: ActChapter, simwhat: SimwhatChapter, simpick: SimpickChapter,
   loop: LoopChapter, pipe: PipeChapter, tools: ToolsChapter, ros: RosChapter, scope: ScopeChapter, decide: DecideChapter, closest: ClosestChapter, callback: CallbackChapter, cpp: CppChapter, shell: ShellChapter,
-  bfs: BfsChapter, late: LateChapter, tflab: TfLabChapter, wall: WallChapter, patrol: PatrolChapter, odom: OdomChapter, amcl: AmclChapter,
+  bfs: BfsChapter, late: LateChapter, tflab: TfLabChapter, wall: WallChapter, patrol: PatrolChapter, odom: OdomChapter, amcl: AmclChapter, calib: CalibChapter,
   nodes: NodesChapter, topics: TopicsChapter, msgtypes: MsgTypesChapter, actions: ActionsChapter, params: ParamsChapter, ws: WsChapter, drive: DriveChapter,
   port: PortChapter, ci: CiChapter, debug: DebugChapter,
   qos: QosChapter, lifecycle: LifecycleChapter, fieldfail: FieldfailChapter,

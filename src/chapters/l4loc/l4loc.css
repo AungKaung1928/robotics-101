@@ -11,3 +11,7 @@
 .amcl .pt { fill: #2a7de1; opacity: 0.6; }
 .amcl .bot { fill: #e07a1f; }
 .amcl .cap { font-size: 12px; }
+.calib .img { fill: #eef1f4; }
+.calib .box { fill: #c9b48a; }
+.calib .dot { fill: #e07a1f; }
+.calib .cap { font-size: 14px; }
