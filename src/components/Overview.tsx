@@ -8,6 +8,7 @@ import { EP_CHAPTERS } from '../chapters/ep'
 import { courseNum } from '../content/levels'
 import { LEVEL0_GROUPS } from '../chapters/l0'
 import { LEVELS } from '../content/levels'
+import { TOUR } from '../content/homeTour'
 import { readProgress } from '../lib/progress'
 import Arena from './Arena'
 import { store } from '../lib/store'
@@ -16,7 +17,7 @@ import { store } from '../lib/store'
 const HAS_EXTRA = new Set(['meet', 'scan', 'grid', 'tflab', 'patrol', 'port', 'debug', 'fieldfail'])
 
 export default function Overview({ t }: { t: Strings }) {
-  const [peek, setPeek] = useState<ChapterId>(CHAPTERS[0])
+  const [peek, setPeek] = useState<ChapterId>(TOUR[0])
   const [done] = useState(() => readProgress(store).completed)
   const VALUE = waypointValues(t.wv)
   useLayoutEffect(() => { // long titles (Burmese at 390 px) would cross the map frame: shrink that label about its anchor until it fits
@@ -45,7 +46,7 @@ export default function Overview({ t }: { t: Strings }) {
     addEventListener('hashchange', go)
     return () => removeEventListener('hashchange', go)
   }, [])
-  const path = WAYPOINTS.map(({ x, y }, i) => `${i ? 'L' : 'M'}${x} ${y}`).join('') + 'Z'
+  const path = TOUR.map((c) => WAYPOINTS[CHAPTERS.indexOf(c)]).map(({ x, y }, i) => `${i ? 'L' : 'M'}${x} ${y}`).join('') + 'Z'
   const labels = CHAPTERS.map((c, i) => {
     const { x, y, side } = WAYPOINTS[i]
     const left = side === 'left'
