@@ -22,5 +22,5 @@
  },
  "right": "ဟုတ်ပါတယ်- အပြည့် ဆန့်ထားရင်တောင် လက်မောင်းက တိုလွန်းလို့ ဘယ်ထောင့်မှ အလုပ်မဖြစ်ပါ။",
  "wrong": "မမှန်သေးပါဘူး- target ကို မျဉ်းပြတ် စက်ဝိုင်း အပြင်ဘက် ရွှေ့ပြီး ထောင့်တွေကို ကြည့်ပါ။",
- "real": "တကယ့် ROS 2 စက်လက်မှာ driver က joint ထောင့်တစ်ခုချင်းစီကို /joint_states (sensor_msgs/msg/JointState) ပေါ်မှာ publish လုပ်ပြီး robot_state_publisher က URDF ကို သုံးပြီး forward kinematics တွက်ကာ link တိုင်းကို TF frame အဖြစ် publish လုပ်ပါတယ်။ Inverse kinematics အတွက် MoveIt က kinematics.yaml မှာ ပေးထားတဲ့ solver plugin (ဥပမာ KDL) ကို load လုပ်ပါတယ်။ KDL က ဒီ joint 2 ခု လက်လို ပုံသေနည်း မသုံးဘဲ ထောင့်တွေကို ဂဏန်းနည်းနဲ့ ရှာပါတယ်။"
+ "real": "တကယ့် ROS 2 စက်ရုပ် လက်မောင်းမှာ driver က joint ထောင့်တစ်ခုချင်းစီကို /joint_states (sensor_msgs/msg/JointState) ပေါ်မှာ publish လုပ်ပြီး robot_state_publisher က URDF ကို သုံးပြီး forward kinematics တွက်ကာ link တိုင်းကို TF frame အဖြစ် publish လုပ်ပါတယ်။ Inverse kinematics အတွက် MoveIt က kinematics.yaml မှာ ပေးထားတဲ့ solver plugin (ဥပမာ KDL) ကို load လုပ်ပါတယ်။ KDL က ဒီ joint 2 ခု လက်မောင်းလို ပုံသေနည်း မသုံးဘဲ ထောင့်တွေကို ဂဏန်းနည်းနဲ့ ရှာပါတယ်။"
 }
