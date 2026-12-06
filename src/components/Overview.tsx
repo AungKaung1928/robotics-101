@@ -59,7 +59,7 @@ export default function Overview({ t }: { t: Strings }) {
     const body = (
       <g className="wp" transform={`translate(${x} ${-y})`}>
         <circle r="0.32" />
-        <text className="wp-n" y="0.11">{courseNum(c)?.num}</text>
+        <text className={(courseNum(c)?.num.length ?? 0) > 3 ? "wp-n wp-n-long" : "wp-n"} y="0.1">{courseNum(c)?.num}</text>
         <g className="wp-label" data-base={`translate(${left ? -0.5 : 0.5} 0)`} transform={`translate(${left ? -0.5 : 0.5} 0)`} textAnchor={left ? 'end' : 'start'}>
           <text className="wp-title" y="-0.08">{t.chapters[c]}</text>
           <text className="wp-value" y="0.3">

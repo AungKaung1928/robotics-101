@@ -116,6 +116,7 @@ a.is-peek .wp circle { r: 0.4; }
 @keyframes skill-in { from { opacity: 0; transform: scale(0.3); } }
 .wp circle { fill: var(--surface); stroke: var(--free); stroke-width: 0.06; }
 .wp .wp-n { text-anchor: middle; font-weight: 700; font-size: 0.3px; }
+.wp .wp-n-long { font-size: 0.25px; } /* "4.10" fits its dot */
 .wp .wp-title { font-family: var(--font); font-weight: 600; font-size: 0.3px; paint-order: stroke; stroke: var(--surface); stroke-width: 0.08px; }
 .wp .wp-value { font-size: 0.24px; fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 0.08px; }
 a .wp circle { fill: var(--free); transition: r var(--motion); }
