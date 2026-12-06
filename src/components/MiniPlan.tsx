@@ -1,3 +1,4 @@
+import { courseNum } from '../content/levels'
 import { OBSTACLES, WAYPOINTS } from '../content/world'
 import type { Strings } from '../i18n'
 import { CHAPTERS, type ChapterId } from '../lib/route'
@@ -14,7 +15,7 @@ export default function MiniPlan({ current, t }: { current: ChapterId; t: String
             : <rect key={o.name} className="mp-occ" x={-o.w / 2} y={-o.h / 2} width={o.w} height={o.h} transform={`translate(${o.x} ${-o.y}) rotate(${(-o.yaw * 180) / Math.PI})`} />)}
         <path className="mp-path" d={path} />
         {CHAPTERS.map((c, i) => (
-          <a key={c} href={`#/${c}`} aria-label={`${i + 1}. ${t.chapters[c]}`} aria-current={c === current ? 'step' : undefined}>
+          <a key={c} href={`#/${c}`} aria-label={`${courseNum(c)?.num}. ${t.chapters[c]}`} aria-current={c === current ? 'step' : undefined}>
             <circle className={c === current ? 'mp-wp mp-here' : 'mp-wp'} cx={WAYPOINTS[i].x} cy={-WAYPOINTS[i].y} r={c === current ? 0.7 : 0.45} />
           </a>
         ))}

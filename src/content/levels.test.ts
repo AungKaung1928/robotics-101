@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { LEVEL_BODY, LEVELS, courseNeighbour, isTyping, keyPage, levelPage, readingIndex } from './levels'
+import { LEVEL_BODY, LEVELS, courseNeighbour, courseNum, isTyping, keyPage, levelPage, readingChain, readingIndex } from './levels'
 import { parseRoute } from '../lib/route'
 
 describe('levelPage', () => {
@@ -80,30 +80,28 @@ describe('keyPage (keyboard in App.tsx)', () => {
     for (const tagName of ['BUTTON', 'A', 'BODY']) expect(isTyping({ tagName })).toBe(false)
     expect(isTyping(null)).toBe(false)
   })
-  it('arrows step through the course on chapter pages, same as the Next/Back links', () => {
-    const n = courseNeighbour('scan', 1)!, p = courseNeighbour('scan', -1)!
-    expect(keyPage('ArrowRight', '#/scan')).toBe(`${n.level}/${n.id}`)
-    expect(keyPage('ArrowLeft', '#/3/scan')).toBe(`${p.level}/${p.id}`)
+  it('his rule: a number opens that level\'s first chapter, → keeps going across levels, never the home page', () => {
+    const walk = (start: string, keys: string[]) => keys.reduce((h, k) => `#/${keyPage(k, h)}`, start)
+    expect(keyPage('1', '#/')).toBe(`1/${LEVELS[1][0].id}`)
+    expect(keyPage('0', '#/3/tf')).toBe(`0/${LEVELS[0][0].id}`)
+    expect(walk('#/', ['2', 'ArrowRight'])).toBe(`#/2/${LEVELS[2][1].id}`) // 2.1 → 2.2
+    expect(walk('#/', ['3', 'ArrowRight', 'ArrowRight'])).toBe('#/3/tf') // 3.1 → 3.2 → 3.3 The TF tree
+    const l2 = LEVELS[2], last = l2[l2.length - 1]
+    expect(keyPage('ArrowRight', `#/2/${last.id}`)).toBe(`3/${LEVELS[3][0].id}`) // 2.last → 3.1
+    expect(keyPage('ArrowLeft', `#/3/${LEVELS[3][0].id}`)).toBe(`2/${last.id}`)
+    expect(courseNum('tf')).toEqual({ level: 3, num: '3.3' })
+    expect(keyPage('6', '#/')).toBeNull()
+    expect(keyPage('a', '#/')).toBeNull()
   })
-  it('arrows also work on chapters outside the 7 patrol routes (wall, patrol, Level 5)', () => {
-    for (const c of LEVELS.flat().slice(1, -1)) {
-      const n = courseNeighbour(c.id, 1)!, p = courseNeighbour(c.id, -1)!
-      expect(keyPage('ArrowRight', `#/${c.level}/${c.id}`)).toBe(`${n.level}/${n.id}`)
-      expect(keyPage('ArrowLeft', `#/${c.level}/${c.id}`)).toBe(`${p.level}/${p.id}`)
+  it('the chain is every chapter once in course order, then Engineering Practice; it never contains the home page; ends do nothing', () => {
+    const chain = readingChain()
+    expect(chain.slice(0, LEVELS.flat().length)).toEqual(LEVELS.flat().map((c) => `${c.level}/${c.id}`))
+    expect(chain.every((c) => c.includes('/'))).toBe(true)
+    expect(keyPage('ArrowRight', `#/${chain.at(-1)}`)).toBeNull()
+    expect(keyPage('ArrowLeft', `#/${chain[0]}`)).toBeNull()
+    for (let k = 1; k < chain.length - 1; k++) {
+      expect(keyPage('ArrowRight', `#/${chain[k]}`)).toBe(chain[k + 1])
+      expect(keyPage('ArrowLeft', `#/${chain[k]}`)).toBe(chain[k - 1])
     }
-    expect(parseRoute('#/3/wall').page).toBe('overview') // why the old Route-based version did nothing there
-  })
-  it('arrows do nothing on the overview; other keys do nothing', () => {
-    expect(keyPage('ArrowRight', '#/')).toBeNull()
-    expect(keyPage('ArrowRight', '')).toBeNull()
-    expect(keyPage('a', '#/scan')).toBeNull()
-  })
-  it('arrows do nothing past either end of the course', () => {
-    const all = LEVELS.flat(), a = all[0], z = all[all.length - 1]
-    expect(keyPage('ArrowLeft', `#/${a.level}/${a.id}`)).toBeNull()
-    expect(keyPage('ArrowRight', `#/${z.level}/${z.id}`)).toBeNull()
-  })
-  it('number keys still open a waypoint', () => {
-    expect(keyPage('5', '#/scan')).toBe('grid')
   })
 })

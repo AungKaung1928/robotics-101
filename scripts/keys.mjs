@@ -91,11 +91,21 @@ try {
     await until(`page ${hash}`, () => js(`!!document.querySelector('h1') && location.hash === '${hash}'`))
     await sleep(300)
   }
+  // A key's effect lands a frame or two later on a loaded laptop: poll the result (up to 3 s) instead of reading it once.
+  const settle = async (expr, ok) => {
+    let v
+    for (let i = 0; i < 15; i++) {
+      v = await js(expr)
+      if (ok(v)) break
+      await sleep(200)
+    }
+    return v
+  }
   const readout = (k) => `document.querySelector('[data-k="${k}"]')?.textContent`
   await send('Page.enable')
   await send('Runtime.enable')
 
-  // Arrow keys walk the course in reading order (LEVELS.flat(), same as Next/Back), also on the newer chapters, and stop at the first one.
+  // Arrow keys walk the chapters in course order across levels, never back to the home page (his rule 2026-12-05).
   await open('#/scan')
   const seen = []
   for (const k of ['ArrowRight', 'ArrowLeft', 'ArrowLeft']) {
@@ -107,14 +117,17 @@ try {
   await open('#/0/meet')
   await press('ArrowLeft')
   const first = await js('location.hash')
-  report('arrow left on the first chapter stays there', first === '#/0/meet' ? [] : [`went to ${first}`])
+  report('arrow left on 0.1 stays there', first === '#/0/meet' ? [] : [`went to ${first}`])
   await open('#/')
-  await press('5')
-  const jumped = await js('location.hash')
-  report('key 5 on the overview opens waypoint 5', jumped === '#/grid' ? [] : [`went to ${jumped}`])
+  await press('1')
+  const l11 = await js('location.hash'), crumb = await js(`document.querySelector('.crumb-here')?.textContent ?? ''`)
+  report('key 1 opens 1.1 (no home-page stop)', l11 === '#/1/decide' && crumb.startsWith('1.1') ? [] : [`went to ${l11}, header '${crumb}'`])
+  await press('ArrowRight')
+  const l12 = await js('location.hash')
+  report('then → opens 1.2', /^#\/1\/(?!decide)/.test(l12) ? [] : [`went to ${l12}`])
   await open('#/3/tflab')
   await press('h')
-  const homed = await js('location.hash')
+  const homed = await settle('location.hash', (h) => h === '#/')
   report('key h on a chapter opens the home page', homed === '#/' ? [] : [`went to ${homed}`])
 
   // Arrows inside a slider move the slider, not the chapter; the drag hint goes after the first move.
@@ -122,8 +135,8 @@ try {
   const slider = `document.querySelector('.panel input[type=range]')`
   const before = await js(`(${slider}.focus(), [${slider}.value, document.querySelectorAll('.hint').length].join(' '))`)
   await press('ArrowRight')
-  const after = await js(`[location.hash, ${slider}.value, document.querySelectorAll('.hint').length].join(' ')`)
   const [v0, h0] = before.split(' ')
+  const after = await settle(`[location.hash, ${slider}.value, document.querySelectorAll('.hint').length].join(' ')`, (a) => a.split(' ')[1] !== v0 && a.split(' ')[2] === '0')
   const [hash1, v1, h1] = after.split(' ')
   report('arrow in a slider moves it, keeps the chapter, removes the drag hint', [
     ...(hash1 === '#/scan' ? [] : [`chapter changed to ${hash1}`]),
@@ -168,13 +181,13 @@ try {
   const k1 = await js(`[${readout('scans')}, parseFloat(${readout('known')})].join(' ')`)
   report('grid Add scan: 1 → 2 scans, more cells known', k1.split(' ')[0] === '2' && +k1.split(' ')[1] > +k0.split(' ')[1] ? [] : [`${k0} → ${k1}`])
 
-  // Overview: hovering waypoint 3 shows its preview.
+  // Overview: hovering the map dot of 3.1 shows its preview.
   await open('#/')
   const box = await js(`(() => { const r = document.querySelectorAll('.overview svg a')[2].querySelector('circle').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] })()`)
   await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: box[0], y: box[1] })
   await sleep(200)
   const peek = await js(readout('peek'))
-  report('hover on waypoint 3 previews it', peek?.startsWith('3 / 7') ? [] : [`preview shows ${peek}`])
+  report('hover on map dot 3.1 previews it', peek?.startsWith('3.1 ·') ? [] : [`preview shows ${peek}`])
 
   // Every Tab stop on a chapter page shows focus: a CSS outline, or the stroke the mini plan dots draw instead.
   await open('#/scan')

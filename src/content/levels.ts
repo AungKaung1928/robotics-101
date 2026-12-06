@@ -10,7 +10,7 @@ import { ActionsChapter, DriveChapter, LEVEL2_CHAPTERS, MsgTypesChapter, NodesCh
 import { FieldfailChapter, LEVEL5B_CHAPTERS, LifecycleChapter, QosChapter } from '../chapters/l5b'
 import { STRINGS, type Strings } from '../i18n'
 import { CHAPTER_ICON } from '../icons'
-import { keyTarget, type ChapterId } from '../lib/route'
+import { type ChapterId } from '../lib/route'
 
 const existing = (level: number, ids: ChapterId[]): ChapterMeta[] =>
   ids.map((id) => ({ id, level, titleEn: STRINGS.en.chapters[id], titleJa: STRINGS.ja.chapters[id], icon: CHAPTER_ICON[id] }))
@@ -69,13 +69,36 @@ export function readingIndex(hash: string): number {
   return LEVELS.flat().findIndex((c) => c.id === id)
 }
 
-/** Page for a key press: ← / → step through the course on chapter pages, number keys open a waypoint; anything else → null. */
+/** One reading chain for ← / →: 0.1 ... 0.last, 1.1 ... 5.last, EP1, EP2 (his rule 2026-12-05: never back to the home page in between).
+ * Each item is the hash path after '#/' ('N/id', 'ep/id'). */
+export function readingChain(): string[] {
+  return [...LEVELS.flatMap((chs, n) => chs.map((c) => `${n}/${c.id}`)), ...EP_CHAPTERS.map((c) => `ep/${c.id}`)]
+}
+
+/** Where `hash` sits in readingChain(); the home page = -1 (→ then opens 0.1); unknown = null. */
+export function chainIndex(hash: string): number | null {
+  const path = hash.replace(/^#\/?/, '').split('?')[0]
+  if (!path) return -1
+  const id = path.split('/').find((x) => x && !/^\d+$/.test(x) && x !== 'ep')
+  const k = readingChain().findIndex((c) => c.split('/')[1] === id)
+  return k < 0 ? null : k
+}
+
+/** Page for a key press: H home; 0–5 that level's first chapter (2 → 2.1); ← / → one step along readingChain(); anything else → null. */
 export function keyPage(key: string, hash: string): string | null {
   if (key === 'h' || key === 'H') return '' // home page from anywhere
+  if (/^[0-9]$/.test(key)) { const c = LEVELS[Number(key)]?.[0]; return c ? `${key}/${c.id}` : null }
   const dir = key === 'ArrowLeft' ? -1 : key === 'ArrowRight' ? 1 : 0
-  const k = readingIndex(hash) // every course chapter, not only the 7 patrol routes parseRoute knows
-  const step = dir && k >= 0 ? LEVELS.flat()[k + dir] ?? null : null
-  return step ? `${step.level}/${step.id}` : keyTarget(key)
+  if (!dir) return null
+  const k = chainIndex(hash)
+  if (k === null) return null
+  return readingChain()[k + dir] ?? null
+}
+
+/** 'tf' → { level: 3, num: '3.3' }: the course number of any chapter id (patrol chapters included); unknown → null. */
+export function courseNum(id: string): { level: number; num: string } | null {
+  for (let n = 0; n < LEVELS.length; n++) { const i = LEVELS[n].findIndex((c) => c.id === id); if (i >= 0) return { level: n, num: `${n}.${i + 1}` } }
+  return null
 }
 
 /** True while the learner types (or picks) in a form field: page keys must not fire there. */
