@@ -1,6 +1,6 @@
 {
  "title": "Robotics 101",
- "lede": "10 × 10 m Gazebo ကွင်းထဲမှာ simulation လုပ်ထားတဲ့ TurtleBot3 စက်ရုပ် 1 စီး ရှိပါတယ်။ waypoint တစ်ခုစီဟာ ရွေ့လျားစက်ရုပ်ရဲ့ အယူအဆ တစ်ခုစီ ဖြစ်ပြီး တန်ဖိုးတွေကိုတော့ အဲဒီ setup ရဲ့ ROS 2 Nav2 config ကနေ ယူထားတာ ဖြစ်ပါတယ်။",
+ "lede": "10 × 10 m Gazebo ကွင်းထဲမှာ simulation လုပ်ထားတဲ့ TurtleBot3 စက်ရုပ် 1 စီး ရှိပါတယ်။ waypoint တစ်ခုစီဟာ ရွေ့လျားစက်ရုပ်ရဲ့ အယူအဆ တစ်ခုစီ ဖြစ်ပြီး တန်ဖိုးတွေကိုတော့ အဲဒီ setup ရဲ့ ကိုယ်ပိုင် ဖိုင်တွေ (ROS 2 launch၊ Nav2 နဲ့ SLAM config၊ robot description၊ ကုဒ်) ကနေ ယူထားတာ ဖြစ်ပါတယ်။",
  "open": "waypoint ဖွင့်ပါ",
  "startR101": "Robotics 101 စတင်ပါ",
  "drag": "← ဆွဲရွှေ့ပါ →",
