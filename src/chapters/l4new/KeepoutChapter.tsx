@@ -39,8 +39,9 @@ export default function KeepoutChapter({ t }: { t: Strings }) {
   }
   const onKey = (e: KeyboardEvent) => {
     const d: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
-    if (d[e.key]) { e.preventDefault(); setCur((c) => ({ x: Math.max(0, Math.min(W - 1, c.x + d[e.key][0])), y: Math.max(0, Math.min(H - 1, c.y + d[e.key][1])) })) }
-    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(cur) }
+    if (d[e.key]) { e.preventDefault(); e.stopPropagation() // the map's arrows move the cursor, not the chapter
+      setCur((c) => ({ x: Math.max(0, Math.min(W - 1, c.x + d[e.key][0])), y: Math.max(0, Math.min(H - 1, c.y + d[e.key][1])) })) }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggle(cur) }
   }
   // robot drives the path at 3 cells/s, waits 1 s at the goal, repeats; reduced motion = parked at the goal
   const n = path ? path.length : 0
