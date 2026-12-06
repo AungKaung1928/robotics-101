@@ -39,7 +39,7 @@ export default function BringupChapter({ t }: { t: Strings }) {
       <div className="figure">
         <svg className="timeline" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.chapters.bringup}>
           {[0, 5, 10, 15, 20, 25, 30].map((v) => (
-            <g key={v}><line className="lane" x1={x(v)} x2={x(v)} y1={10} y2={H - 24} /><text x={x(v)} y={H - 8} textAnchor="middle">{v} s</text></g>
+            <g key={v}><line className="lane" x1={x(v)} x2={x(v)} y1={10} y2={H - 24} /><text x={x(v)} y={H - 8} textAnchor={v === T ? "end" : "middle"}>{v} s</text></g>
           ))}
           {STAGES.flatMap((st) => st.needs.map((n) => (
             <path key={`${n}-${st.id}`} className={`dep${bad.has(st.id) ? ' is-early' : ''}${started.has(st.id) ? '' : ' dep-off'}`}

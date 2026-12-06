@@ -7,7 +7,7 @@ import { ODOM_STRINGS } from './odom.strings'
 import '../l1/l1.css'
 import './l4loc.css'
 
-const LAPS = 6, W = 360, H = 300, PX = 90, O = 70
+const LAPS = 6, W = 376, H = 300, PX = 90, O = 70
 const X = (p: Pose) => O + p.x * PX, Y = (p: Pose) => H - O - p.y * PX
 const STEPS_PER_S = 60
 const path = (ps: Pose[]) => `M${ps.map((p) => `${X(p).toFixed(1)} ${Y(p).toFixed(1)}`).join(' L')}`
