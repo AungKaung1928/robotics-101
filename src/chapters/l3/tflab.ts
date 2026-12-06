@@ -36,7 +36,7 @@ export function apply(edges: readonly Edge[], c: Choice): readonly Edge[] {
 export const healthy = (edges: readonly Edge[]) => Object.values(diagnose(edges)).every((s) => s === 'OK')
 
 /**
- * Second failure, STALE: the detector's default max age is 1.0 s (src/tf_anomaly_detector.cpp:10) and a pair is STALE
+ * Second failure, STALE: the detector's default max age is 1.0 s (src/tf_anomaly_detector.cpp:12) and a pair is STALE
  * only when its age is above it (:63). While the robot turns, a transform that is `age` s old puts every laser hit
  * TURN * age rad off (staleYaw), so the scan is already wrong long before the detector says STALE.
  */

@@ -16,7 +16,7 @@ describe('TF lab model (same setups as test_tf_lab_missing_link.cpp)', () => {
   })
 })
 
-describe('second failure: STALE (tf_anomaly_detector.cpp:10, :63)', async () => {
+describe('second failure: STALE (tf_anomaly_detector.cpp:12, :69)', async () => {
   const { MAX_AGE, TURN, HITS, MOUNT, WALL_X, ageStatus } = await import('./tflab')
   const { staleYaw, toMap, wallResidual } = await import('../../scenarios/tflab')
   it('STALE only above 1.0 s (strict >, as the C++)', () => {

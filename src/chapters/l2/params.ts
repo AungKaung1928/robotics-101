@@ -3,7 +3,7 @@ import { NAV2 } from '../../content/world'
 
 /**
  * Chapter 2.5 model: tf_anomaly_detector's max_position_jump parameter (TF-Transform-Explorer
- * src/tf_anomaly_detector.cpp:10-14 declares it, default 0.5 m; :25-26 checks every 500 ms; :74-77 jump > max -> WARN).
+ * src/tf_anomaly_detector.cpp:12-16 declares it, default 0.5 m; :31-32 checks every 500 ms; :80-83 jump > max -> WARN).
  * The drive: the robot moves at Nav2's max speed, so one check sees 0.26 * 0.5 = 0.13 m of normal motion.
  * One illustrative position jump (a relocalization) of JUMP_M at check JUMP_AT; not a logged event.
  */
