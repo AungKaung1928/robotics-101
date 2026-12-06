@@ -22,3 +22,14 @@
 .findit-list { display: flex; flex-wrap: wrap; gap: .5rem; }
 .findit-3d { max-width: 320px; cursor: grab; }
 .findit-3d canvas { display: block; width: 100%; height: auto; }
+/* Idle motion (0.1 has no Player): the distance sensor sends a ping ring outward, the wheel spokes turn. Reduced motion: rings hidden, spokes still. */
+.meet-idle { pointer-events: none; }
+.meet-ping { fill: none; stroke: var(--ray); stroke-width: 2; opacity: 0; transform-box: view-box; transform-origin: 150px 103px; }
+.meet-spoke { fill: none; stroke: var(--ink-2); stroke-width: 3; stroke-linecap: round; transform-box: view-box; }
+@media (prefers-reduced-motion: no-preference) {
+  .meet-ping { animation: meet-ping 2.4s ease-out infinite; }
+  .meet-ping.is-late { animation-delay: 1.2s; }
+  .meet-spoke { animation: meet-spin 2s linear infinite; }
+}
+@keyframes meet-ping { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes meet-spin { to { transform: rotate(360deg); } }
