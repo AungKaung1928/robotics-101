@@ -22,11 +22,11 @@ export function runTree(blocked: boolean): [string, Status][] {
 }
 
 const BOX: { id: string; x: number; y: number }[] = [
-  { id: 'NavigateRecovery', x: 160, y: 24 },
-  { id: 'NavigateWithReplanning', x: 80, y: 90 },
-  { id: 'ClearEntireCostmap', x: 250, y: 90 },
-  { id: 'ComputePathToPose', x: 40, y: 156 },
-  { id: 'FollowPath', x: 140, y: 156 },
+  { id: 'NavigateRecovery', x: 200, y: 24 },
+  { id: 'NavigateWithReplanning', x: 130, y: 90 },
+  { id: 'ClearEntireCostmap', x: 320, y: 90 },
+  { id: 'ComputePathToPose', x: 66, y: 156 },
+  { id: 'FollowPath', x: 192, y: 156 },
 ]
 const EDGES = [[0, 1], [0, 2], [1, 3], [1, 4]]
 const RATE = 1.5 // trace steps per second
@@ -58,14 +58,14 @@ export default function BtChapter({ t }: { t: Strings }) {
   return (
     <>
       <div className="figure">
-        <svg className="side graph btmap" viewBox="0 0 340 190" role="application" tabIndex={0} onKeyDown={onKey}
+        <svg className="side graph btmap" viewBox="0 0 400 190" role="application" tabIndex={0} onKeyDown={onKey}
           aria-label={`${s.title}: ${cur ?? '-'} ${cur ? last.get(cur) : ''}`}>
           {EDGES.map(([a, b]) => <line key={`${a}-${b}`} className="btedge" x1={BOX[a].x} y1={BOX[a].y + 12} x2={BOX[b].x} y2={BOX[b].y - 12} />)}
           {BOX.map((b) => {
             const st = last.get(b.id)
             return (
               <g key={b.id} className={`btbox ${st ? st.toLowerCase() : 'idle'}${b.id === cur ? ' now' : ''}`}>
-                <rect x={b.x - 48} y={b.y - 12} width={96} height={24} rx={5} />
+                <rect x={b.x - 58} y={b.y - 12} width={116} height={24} rx={5} />
                 <text x={b.x} y={b.y + 4} textAnchor="middle">{b.id.replace('NavigateWith', '')}</text>
               </g>
             )
