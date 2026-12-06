@@ -6,7 +6,7 @@ export const ODOM_STRINGS = {
     lines: [
       'Odometry: count wheel turns, multiply by the wheel size, add up the steps. That gives a position estimate.',
       'Every step carries a tiny error (wheel slip, a wheel slightly smaller than in the config). Added up over many steps, the estimate drifts away from the truth.',
-      'An IMU measures turning directly. A Kalman filter blends wheels and IMU, trusting each in proportion to how noisy it is.',
+      'An IMU measures turning directly. A Kalman filter blends wheels and IMU, trusting the less noisy sensor more.',
       'Fused odometry still drifts slowly in position, because nothing here looks at the walls. That is the job of the next chapter (AMCL).',
     ],
     truth: 'true path', wheels: 'wheels only', fused: 'wheels + IMU',
@@ -25,7 +25,7 @@ export const ODOM_STRINGS = {
     lines: [
       'オドメトリ:車輪の回転数を数え、車輪の大きさを掛けて、一歩ずつ足し合わせる。これで位置を推定する。',
       '一歩ごとに小さな誤差がある(車輪の滑り、設定より少し小さい車輪)。多くの歩数を足すと、推定は本当の位置からずれていく。',
-      'IMUは回転を直接測る。カルマンフィルタは車輪とIMUを、それぞれのノイズの大きさに応じて信頼して混ぜる。',
+      'IMUは回転を直接測る。カルマンフィルタは車輪とIMUを、ノイズの小さいセンサーほど強く信頼して混ぜる。',
       '融合したオドメトリも位置は少しずつずれる。ここでは壁を見ていないから。それは次の章(AMCL)の仕事。',
     ],
     truth: '本当の経路', wheels: '車輪のみ', fused: '車輪 + IMU',

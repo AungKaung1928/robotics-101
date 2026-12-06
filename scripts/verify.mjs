@@ -76,7 +76,7 @@ const ROUTES = [
   { hash: '#/4/keepout', has: ['class="side graph komap"', 'data-k="zone">6<', 'data-k="pathlen"', 'keepout_layer.cpp:56-87'] },
   { hash: '#/4/pathplan', has: ['class="side graph ppmap"', 'data-k="visited"', 'nav2_params.yaml:153-156'] },
   { hash: '#/4/bt', has: ['class="side graph btmap"', 'data-k="btresult"', 'nav2_params.yaml:11-13'] },
-  { hash: '#/4/patrol', has: ['class="num">4.7<', 'class="side graph patrolmap"', 'data-k="skipped"', 'data-k="sleep"', 'data-k="pathfollow-readout"', 'data-k="pathfollow-3d-toggle"'] }, // counts depend on the play position; patrol.test pins them
+  { hash: '#/4/patrol', has: ['class="num">4.9<', 'class="side graph patrolmap"', 'data-k="skipped"', 'data-k="sleep"', 'data-k="pathfollow-readout"', 'data-k="pathfollow-3d-toggle"'] }, // counts depend on the play position; patrol.test pins them
   { hash: '#/goal', readouts: ['tick', 'drive', 'time', 'ticks', 'cmdhz'], equals: { time: '14.4 s', timeaccel: '14.5 s', yaw: '0.25 rad = 14.3°', progress: '1.9 s', planner: 'NavFn · Dijkstra', recover: 'spin · backup · wait' } },
 ]
 const JA_TEXT = /[぀-ヿ一-龯]/
