@@ -1,5 +1,5 @@
 /**
- * Chapter 4.4 model: the patrol loop of ros2-patrol-project as a state machine (no geometry, no timing beyond the code's own sleeps).
+ * Patrol chapter model: the patrol loop of ros2-patrol-project as a state machine (no geometry, no timing beyond the code's own sleeps).
  * Points + patrol_config: config/patrol_points.yaml:2-49. Next point: waypoint_manager.py:121-133 ((i + 1) % n, None at the end when loop is off).
  * Result handling: patrol_controller.py:260-308 (SUCCEEDED -> wait 2.0 s -> next; ABORTED -> _on_failure). Rejected goal -> _on_failure (:204-211).
  * _on_failure (:220-253): retry the same point up to max_retries, then skip to the next; retry off -> patrol stops.
