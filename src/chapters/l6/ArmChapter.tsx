@@ -37,6 +37,7 @@ export default function ArmChapter({ t }: { t: Strings }) {
         <p data-k="angles">{s.angles}: q1 = {deg(q.q1)}°, q2 = {deg(q.q2)}°</p>
         {!j && <p className="verdict no" data-k="out" aria-live="polite">{s.out}</p>}
         <p className="note">{s.simplified}</p>
+        <p>{s.real}</p>
       </div>
       <div className="panel">
         <p className="learn">{s.learn}</p>

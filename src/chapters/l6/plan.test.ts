@@ -17,6 +17,13 @@ describe('6.3 RRT-Connect', () => {
     expect(path![path!.length - 1]).toEqual(goal)
     for (const q of path!) expect(armFree(1, 1, q, box)).toBe(true)
   })
+  it('every move between waypoints is collision-free too (checked every 0.005 rad)', () => {
+    const path = rrtConnect(1, 1, start, goal, box, 7).path!
+    for (let i = 1; i < path.length; i++) {
+      const [a, b] = [path[i - 1], path[i]], n = Math.ceil(Math.hypot(b.q1 - a.q1, b.q2 - a.q2) / 0.005)
+      for (let k = 0; k <= n; k++) expect(armFree(1, 1, { q1: a.q1 + ((b.q1 - a.q1) * k) / n, q2: a.q2 + ((b.q2 - a.q2) * k) / n }, box)).toBe(true)
+    }
+  })
   it('same seed gives the same path (repeatable Step/Play)', () => {
     expect(rrtConnect(1, 1, start, goal, box, 3).path).toEqual(rrtConnect(1, 1, start, goal, box, 3).path)
   })

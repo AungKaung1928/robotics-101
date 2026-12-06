@@ -2,9 +2,10 @@
 export type Gains = { kp: number; ki: number; kd: number }
 export type Step = { t: number; target: number; speed: number; u: number }
 
-export const PRESETS: Record<'ponly' | 'toomuchp' | 'tuned', Gains> = {
+export const PRESETS: Record<'ponly' | 'toomuchp' | 'overshoot' | 'tuned', Gains> = {
   ponly: { kp: 2, ki: 0, kd: 0 },
   toomuchp: { kp: 40, ki: 0, kd: 0 },
+  overshoot: { kp: 8, ki: 4, kd: 0 }, // kd 0.1 cuts overshoot 0.51 -> 0.23; kd 0.2 goes unstable (pid.test.ts)
   tuned: { kp: 2, ki: 4, kd: 0.05 },
 }
 
