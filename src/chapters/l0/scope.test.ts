@@ -17,8 +17,8 @@ const OLD: Record<string, string> = { scan: 'Scan', tf: 'Tf', detect: 'Detect', 
 const DIR: Record<string, string> = { '1': 'l1', '2': 'l2', '3': 'l3', '4': 'l4', EP: 'ep' }
 function filesOf(row: string, id: string): string[] {
   if (OLD[id]) return [join(SRC, 'components', `${OLD[id]}Chapter.tsx`)]
-  const d = join(SRC, 'chapters', DIR[row])
-  return readdirSync(d).filter((f) => !f.includes('.test.') && (f.toLowerCase().startsWith(id + '.') || f.toLowerCase().startsWith(id + '_') || f.toLowerCase() === `${id}chapter.tsx`)).map((f) => join(d, f))
+  const dirs = row === '4' ? ['l4', 'l4new'] : [DIR[row]] // round-14 Level 4 chapters live in l4new
+  return dirs.flatMap((dd) => { const d = join(SRC, 'chapters', dd); return readdirSync(d).filter((f) => !f.includes('.test.') && (f.toLowerCase().startsWith(id + '.') || f.toLowerCase().startsWith(id + '_') || f.toLowerCase() === `${id}chapter.tsx`)).map((f) => join(d, f)) })
 }
 
 describe('0.12 skill map', () => {
@@ -33,10 +33,10 @@ describe('0.12 skill map', () => {
     expect([...TAGS[id]]).toEqual(SKILLS.filter((k) => EVIDENCE[k].test(text)))
   })
   it('counts, the challenge answer and the break-it list come from the tags', () => {
-    expect(ALL_IDS).toHaveLength(24)
-    expect(counts()).toEqual({ py: 12, cpp: 8, ros2: 21, shell: 6 })
+    expect(ALL_IDS).toHaveLength(27)
+    expect(counts()).toEqual({ py: 12, cpp: 9, ros2: 24, shell: 6 })
     expect(most()).toBe('ros2')
-    expect(lockedBy('cpp')).toEqual(['cpp', 'shell', 'params', 'ws', 'tf', 'tflab', 'bfs', 'late'])
+    expect(lockedBy('cpp')).toEqual(['cpp', 'shell', 'params', 'ws', 'tf', 'tflab', 'keepout', 'bfs', 'late'])
     expect(lockedBy(null)).toEqual([])
   })
   it('scenario lights one row per step, all rows at the end', () => {
