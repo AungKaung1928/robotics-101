@@ -172,7 +172,7 @@ try {
   await open('#/costmap')
   const l4 = []
   for (let n = 0; n < 4; n++) { await press('ArrowRight'); l4.push(await js('location.hash')) }
-  const l4want = ['#/4/keepout', '#/4/pathplan', '#/4/bt', '#/goal']
+  const l4want = ['#/4/keepout', '#/4/pathplan', '#/4/bt', '#/4/goal']
   report('arrow right from #/costmap walks the new 4.x chapters', l4.join() === l4want.join() ? [] : [`went ${l4.join(' → ')}, expected ${l4want.join(' → ')}`])
   // Keepout: focus the map, Enter paints the cursor cell (4,0) → 6 → 7 keepout cells, chapter unchanged.
   await open('#/4/keepout')
