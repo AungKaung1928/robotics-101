@@ -9,3 +9,13 @@
 .kocell.inflated { fill: #fde68a; }
 .ppmap { max-width: 100%; }
 .ppmap .route { fill: none; stroke: var(--accent, #2563eb); stroke-width: 3; }
+.btmap { max-width: 100%; }
+.btmap:focus-visible { outline: 3px solid var(--accent, #2563eb); outline-offset: 2px; }
+.btedge { stroke: #94a3b8; stroke-width: 2; }
+.btbox rect { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.5; transition: fill 0.2s; }
+.btbox text { font-size: 9px; fill: #0f172a; }
+.btbox.success rect { fill: #bbf7d0; stroke: #15803d; }
+.btbox.failure rect { fill: #fecaca; stroke: #b91c1c; }
+.btbox.running rect { fill: #fef08a; stroke: #a16207; }
+.btbox.now rect { stroke-width: 3; }
+@media (prefers-reduced-motion: reduce) { .btbox rect { transition: none; } }
