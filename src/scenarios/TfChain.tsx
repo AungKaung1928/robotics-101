@@ -10,7 +10,7 @@ const RETRY_HOLD = 1.2 // s the stuck pulse rests at the gap before the next loo
 const STEP = 170, X = (s: number) => 56 + s * STEP, Y = 114, R = 46
 
 /**
- * TF lab chain (3.3): frames as nodes, broadcasters as edges. The robot carries the map -> base_link lookup along the
+ * TF lab chain: frames as nodes, broadcasters as edges. The robot carries the map -> base_link lookup along the
  * chain: on the broken chain it bumps into the gap and goes dizzy; after the fix the missing edge springs in and the
  * robot rolls through to base_link and jumps. Everything comes from chainAt() (diagnose() underneath).
  * `still` = reduced motion: the end frame with the reaction held.
