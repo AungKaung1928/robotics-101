@@ -1,0 +1,7 @@
+.komap { max-width: 100%; touch-action: manipulation; }
+.komap:focus-visible { outline: 3px solid var(--accent, #2563eb); outline-offset: 2px; }
+.kocell { fill: var(--surface-2, #eef2f7); cursor: pointer; }
+.kocell.lethal { fill: #b91c1c; }
+.kocursor { fill: none; stroke: var(--accent, #2563eb); stroke-width: 2; pointer-events: none; }
+.komap .route { fill: none; stroke: var(--accent, #2563eb); stroke-width: 3; pointer-events: none; }
+.komap .bot, .komap .legend { pointer-events: none; }
