@@ -87,8 +87,8 @@ export function FieldChatter() {
       <line x1={0} y1={y(ENTER)} x2={320} y2={y(ENTER)} className="ff-wall" />
       <line x1={0} y1={y(LEAVE)} x2={320} y2={y(LEAVE)} className="ff-wall" strokeDasharray="4 4" />
       <circle cx={160} cy={y(s.d)} r={6} className="ff-bot" />
-      <text x={4} y={12} className={s.one ? 'ff-lost' : 'ff-read'}>{`1 threshold: ${s.flipsOne} flips`}</text>
-      <text x={316} y={12} textAnchor="end" className="ff-read">{`1.3x margin: ${s.flipsHyst} flip`}</text>
+      <text x={4} y={106} className={s.one ? 'ff-lost' : 'ff-read'}>{`1 threshold: ${s.flipsOne} flips`}</text>
+      <text x={4} y={12} className="ff-read">{`1.3x margin: ${s.flipsHyst} flip`}</text>
     </svg>
   )
 }
