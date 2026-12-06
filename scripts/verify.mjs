@@ -14,7 +14,7 @@ const DIST = process.env.VERIFY_DIST ?? 'dist'
 const OUT = join(ROOT, 'verify-out')
 // Route, then the readouts (data-k) its page must show with a number in them.
 const ROUTES = [
-  { hash: '', h1: { en: 'Robotics 101', ja: 'ロボティクス 101' }, links: ['#/bringup', '#/tf', '#/scan', '#/detect', '#/grid', '#/costmap', '#/goal', '#/0/loop', '#/3/scan', '#/3/tf', '#/3/detect', '#/4/grid', '#/4/costmap', '#/4/goal', '#/4/bringup', '#/0/meet', '#/ep/bfs', '#/ep/late'], has: 'class="levelmap"', words: { peek: /^4\.7 · Nav2 @ 10 s$/ } },
+  { hash: '', h1: { en: 'Robotics 101', ja: 'ロボティクス 101' }, links: ['#/bringup', '#/tf', '#/scan', '#/detect', '#/grid', '#/costmap', '#/goal', '#/0/loop', '#/3/scan', '#/3/tf', '#/3/detect', '#/4/grid', '#/4/costmap', '#/4/goal', '#/4/bringup', '#/0/meet', '#/ep/bfs', '#/ep/late'], has: 'class="levelmap"', words: { peek: /^3\.1 · 6\.1 cm @ 3\.5 m$/ } },
   { hash: '#/bringup', readouts: ['patrol', 'step'], words: { early: /none|なし/ } },
   { hash: '#/bringup/3', readouts: ['step'], off: 4 },
   { hash: '#/tf', readouts: ['hit-map', 'hit-base_footprint', 'hit-base_scan', 'odomhz'], equals: { drive: '0.13 m', mapodom: '0.02 s (50 Hz)' }, words: { verdict: /healthy|正常/ } },
@@ -40,7 +40,7 @@ const ROUTES = [
   { hash: '#/0/simpick', has: 'class="num">0.8<' },
   { hash: '#/0/think', has: ['class="pathline"', 'class="think-scene"'] },
   { hash: '#/0/pipe', has: 'class="num">0.9<' },
-  { hash: '#/0/scope', has: ['class="num">0.12<', 'class="scope"'], equals: { ros2: '24 / 27', cpp: '8 / 27' } },
+  { hash: '#/0/scope', has: ['class="num">0.12<', 'class="scope"'], equals: { ros2: '27 / 30', cpp: '9 / 30' } },
   { hash: '#/3/wall', has: ['class="num">3.2<', 'class="trail"', 'data-k="tooclose"'], equals: { closest: '0.39 m' } }, // start kp 0.5 overshoots (wall.test); settle + spun readouts are translated, so not compared here
   { hash: '#/3/tflab', has: ['class="num">3.4<', 'class="tfc"', 'class="inset tflab"', 'data-k="stalelesson"'], equals: { stale: 'OK', staleyaw: '17.2°', staleoff: '12.1 cm' } }, // tfc = the animated chain scene; tflab = the STALE scene, 0.3 s old at 1 rad/s
   { hash: '#/ep/bfs', has: 'class="num">EP1<' },
