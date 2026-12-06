@@ -38,6 +38,11 @@ export default function MeetChapter({ t }: { t: Strings }) {
                 : <rect key={i} x={x} y={y} width={w} height={h} rx="6" />)}
             </g>
           ))}
+          <g className="meet-idle" aria-hidden="true">{/* idle: the sensor pings, the wheels turn; reduced motion: still frame (meet.css) */}
+            <circle className="meet-ping" cx="150" cy="103" r="44" />
+            <circle className="meet-ping is-late" cx="150" cy="103" r="44" />
+            {[78, 222].map((cx) => <path key={cx} className="meet-spoke" d={`M${cx - 18} 256H${cx + 18}M${cx} 238V274`} style={{ transformOrigin: `${cx}px 256px` }} />)}
+          </g>
           <text className="meet-hint" x={FIG.w / 2} y="40" textAnchor="middle">{part ? '' : s.tapHint}</text>
         </svg>
         <p className="note" data-k="part">{part ? s.parts[part] : s.drawing}</p>
