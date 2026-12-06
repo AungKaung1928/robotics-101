@@ -1,4 +1,4 @@
-/** Chapter 4.4 text, EN + JA. Same keys in both (patrol.test checks). Burmese: English per string until the pipeline runs. */
+/** Patrol chapter text, EN + JA. Same keys in both (patrol.test checks). Burmese: English per string until the pipeline runs. */
 export const PATROL_STRINGS = {
   en: {
     title: 'Waypoints and patrol',
