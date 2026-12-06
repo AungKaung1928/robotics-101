@@ -34,7 +34,7 @@ export default function PidChapter({ t }: { t: Strings }) {
           <polyline points={pts} className="pid-speed" data-k="speed" />
         </svg>
         <p className="note">{s.plot}</p>
-        <p data-k="err">{s.error}: {finalError(run).toFixed(3)}</p>
+        <p>{s.error}: <span data-k="err">{finalError(run).toFixed(3)}</span></p>
         <p className="note">{s.simplified}</p>
       </div>
       <div className="panel">

@@ -65,7 +65,7 @@ const ROUTES = [
   { hash: '#/5/port', has: ['class="num">5.1<', 'class="port-ring"'], equals: { py: '270', cpp: '270' } }, // −90° on the LDS-01 layout, wrap fix in
   { hash: '#/5/ci', has: ['class="num">5.2<', 'class="ci-pipe"', 'data-k="step-build"'] },
   { hash: '#/5/debug', has: ['class="num">5.3<', 'class="dbg-left"', 'data-act="tool-graph"'] },
-  { hash: '#/6/pid', has: ['class="num">6.1<', 'class="pid-plot"', 'data-act="preset-tuned"'] },
+  { hash: '#/6/pid', has: ['class="num">6.1<', 'class="pid-plot"', 'data-act="preset-tuned"'], equals: { err: '0.500' } }, // P only on the slope: speed settles at 0.5, error 0.5 (pid.ts)
   { hash: '#/6/arm', has: ['class="num">6.2<', 'class="arm-fig"', 'data-act="elbow"'] },
   { hash: '#/6/moveit', has: ['class="num">6.3<', 'class="mv-panel"', 'data-act="box"'] },
   { hash: '#/4/grid', readouts: ['cells'], equals: { cells: '40,000' } }, // level route opens the same chapter
