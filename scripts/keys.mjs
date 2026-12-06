@@ -122,6 +122,7 @@ try {
   const slider = `document.querySelector('.panel input[type=range]')`
   const before = await js(`(${slider}.focus(), [${slider}.value, document.querySelectorAll('.hint').length].join(' '))`)
   await press('ArrowRight')
+  await sleep(200) // let React apply the input event before reading (failed once under load at 6b67bed, passed at 6a60abb)
   const after = await js(`[location.hash, ${slider}.value, document.querySelectorAll('.hint').length].join(' ')`)
   const [v0, h0] = before.split(' ')
   const [hash1, v1, h1] = after.split(' ')
@@ -172,7 +173,7 @@ try {
   await open('#/costmap')
   const l4 = []
   for (let n = 0; n < 4; n++) { await press('ArrowRight'); l4.push(await js('location.hash')) }
-  const l4want = ['#/4/keepout', '#/4/pathplan', '#/4/bt', '#/goal']
+  const l4want = ['#/4/keepout', '#/4/pathplan', '#/4/bt', '#/4/goal']
   report('arrow right from #/costmap walks the new 4.x chapters', l4.join() === l4want.join() ? [] : [`went ${l4.join(' → ')}, expected ${l4want.join(' → ')}`])
   // Keepout: focus the map, Enter paints the cursor cell (4,0) → 6 → 7 keepout cells, chapter unchanged.
   await open('#/4/keepout')

@@ -19,7 +19,7 @@ const ALGOS: Algo[] = ['bfs', 'dijkstra', 'astar']
 const NAME: Record<Algo, string> = { bfs: 'BFS', dijkstra: 'Dijkstra', astar: 'A*' }
 const RATE = 12 // cells expanded per second
 const SRC = 'https://github.com/AungKaung1928/TF-Transform-Explorer/blob/main/config/nav2_params.yaml#L153-L156'
-const SMAC = 'https://docs.nav2.org/configuration/packages/configuring-smac-planner.html'
+const SMAC = 'https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/planners_plugins/smac/smac_2d/configuring_smac_2d/'
 
 /** 4.6: watch BFS / Dijkstra / A* expand the frontier on the same room; the path appears when the goal is reached. */
 export default function PathplanChapter({ t }: { t: Strings }) {
@@ -74,7 +74,7 @@ export default function PathplanChapter({ t }: { t: Strings }) {
         </div>
         <p className={`verdict ${ok ? 'ok' : 'no'}`} data-k="challenge">{ok ? '✓ ' + s.solved : s.notYet} {pick === null ? '?' : s.choices[pick]}</p>
         <p className="note">{s.modelNote}</p>
-        <p className="src">{t.source}: <a href={SRC}>nav2_params.yaml:153-156</a>, <a href={SMAC}>Nav2: Smac Planner</a></p>
+        <p className="src">{t.source}: <a href={SRC}>nav2_params.yaml:153-156</a>, <a href={SMAC}>Nav2: Smac 2D Planner</a></p>
       </div>
     </>
   )
