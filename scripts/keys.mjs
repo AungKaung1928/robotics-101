@@ -75,7 +75,7 @@ try {
       ws.send(JSON.stringify({ id: n, method, params }))
     })
   const js = async (expr) => (await send('Runtime.evaluate', { expression: expr, returnByValue: true })).result.value
-  const KEYS = { ArrowRight: 39, ArrowLeft: 37, Tab: 9, 5: 53, h: 72 }
+  const KEYS = { ArrowRight: 39, ArrowLeft: 37, Tab: 9, Enter: 13, 5: 53, h: 72 }
   const press = async (key) => {
     for (const type of ['rawKeyDown', 'keyUp']) {
       const code = /^\d$/.test(key) ? `Digit${key}` : /^[a-z]$/.test(key) ? `Key${key.toUpperCase()}` : key
@@ -180,6 +180,22 @@ try {
   await sleep(300)
   const k1 = await js(`[${readout('scans')}, parseFloat(${readout('known')})].join(' ')`)
   report('grid Add scan: 1 → 2 scans, more cells known', k1.split(' ')[0] === '2' && +k1.split(' ')[1] > +k0.split(' ')[1] ? [] : [`${k0} → ${k1}`])
+
+  // Level 4 new chapters: arrow right walks costmap → keepout → pathplan → bt → goal (reading order from LEVELS).
+  await open('#/costmap')
+  const l4 = []
+  for (let n = 0; n < 4; n++) { await press('ArrowRight'); l4.push(await js('location.hash')) }
+  const l4want = ['#/4/keepout', '#/4/pathplan', '#/4/bt', '#/4/goal']
+  report('arrow right from #/costmap walks the new 4.x chapters', l4.join() === l4want.join() ? [] : [`went ${l4.join(' → ')}, expected ${l4want.join(' → ')}`])
+  // Keepout: focus the map, Enter paints the cursor cell (4,0) → 6 → 7 keepout cells, chapter unchanged.
+  await open('#/4/keepout')
+  await js(`document.querySelector('.komap').focus()`)
+  await press('Enter')
+  await press('ArrowRight') // moves the map cursor only; the page must stay on keepout
+  await sleep(200)
+  const zone = await js(`document.querySelector('[data-k="zone"]').textContent`)
+  const koHash = await js('location.hash')
+  report('keepout: Enter on the focused map paints one cell (6 → 7), arrow there keeps the chapter', zone === '7' && koHash === '#/4/keepout' ? [] : [`zone ${zone}, hash ${koHash}`])
 
   // Overview: hovering the map dot of 3.1 shows its preview.
   await open('#/')

@@ -1,0 +1,35 @@
+.komap { max-width: 100%; touch-action: manipulation; }
+.komap:focus-visible { outline: 3px solid var(--accent, #2563eb); outline-offset: 2px; }
+.kocell { fill: var(--surface-2, #eef2f7); cursor: pointer; }
+.kocell.lethal { fill: #b91c1c; }
+.kocursor { fill: none; stroke: var(--accent, #2563eb); stroke-width: 2; pointer-events: none; }
+.komap .route { fill: none; stroke: var(--accent, #2563eb); stroke-width: 3; pointer-events: none; }
+.komap .bot, .komap .legend { pointer-events: none; }
+.kocell.seen { fill: #93c5fd; }
+.kocell.inflated { fill: #fde68a; }
+.ppmap { max-width: 100%; }
+.ppmap .route { fill: none; stroke: var(--accent, #2563eb); stroke-width: 3; }
+.btmap { max-width: 100%; }
+.btmap:focus-visible { outline: 3px solid var(--accent, #2563eb); outline-offset: 2px; }
+.btedge { stroke: #94a3b8; stroke-width: 2; }
+.btbox rect { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.5; transition: fill 0.2s; }
+.btbox text { font-size: 9px; fill: #0f172a; }
+.btbox.success rect { fill: #bbf7d0; stroke: #15803d; }
+.btbox.failure rect { fill: #fecaca; stroke: #b91c1c; }
+.btbox.running rect { fill: #fef08a; stroke: #a16207; }
+.btbox.now rect { stroke-width: 3; }
+@media (prefers-reduced-motion: reduce) { .btbox rect { transition: none; } }
+/* planned path: orange is used nowhere else on these maps (lethal red, seen blue, inflated yellow, cursor blue) */
+.plan { pointer-events: none; }
+.plan-halo { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.plan-line { fill: none; stroke: #f97316; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) { .plan-line { animation: plan-draw 0.6s ease-out; } .plan { animation: plan-in 0.2s ease-out; } }
+@keyframes plan-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes plan-in { from { opacity: 0.3; } to { opacity: 1; } }
+.end { pointer-events: none; }
+.end circle { stroke: #fff; stroke-width: 2; }
+.end.start circle { fill: #15803d; }
+.end.goal circle { fill: #7c3aed; }
+.end text { fill: #fff; font-size: 11px; font-weight: 700; }
+.kolegend { display: flex; align-items: center; gap: 0.4em; margin: 0.3em 0; }
+.kolegend .swatch { display: inline-block; width: 22px; height: 6px; border-radius: 3px; background: #f97316; box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px #cbd5e1; }

@@ -1,0 +1,27 @@
+{
+ "title": "Behavior tree များ",
+ "learn": "သင်ယူရမှာက- Nav2 ရဲ့ bt_navigator က နောက် ဘာလုပ်မလဲကို behavior tree (BehaviorTree.CPP) နဲ့ ဆုံးဖြတ်ပါတယ်။ tree ကို တစ်စက္ကန့်မှာ အကြိမ်များစွာ tick လုပ်ပြီး box တိုင်းက SUCCESS၊ FAILURE ဒါမှမဟုတ် RUNNING နဲ့ ဖြေပါတယ်။",
+ "lines": [
+  "Sequence- child တွေကို အစဉ်လိုက် run ပြီး ပထမဆုံး FAILURE မှာ ရပ်ပါတယ်။",
+  "Fallback- child တစ်ခု ကျရင် နောက်တစ်ခုကို စမ်းပြီး ပထမဆုံး SUCCESS မှာ ရပ်ပါတယ်။",
+  "RecoveryNode- အဓိက branch ကျရင် recovery branch ကို run ပြီး အဓိက branch ကို ထပ်စမ်းပါတယ်။ Nav2 ရဲ့ default tree မှာ NavigateRecovery က 6 ကြိမ် ပြန်စမ်းခွင့် ပေးပါတယ်။",
+  "ဒီသင်တန်းရဲ့ စက်ရုပ်- bt_navigator က NavigateToPoseNavigator နဲ့ NavigateThroughPosesNavigator ကို load လုပ်ပြီး behavior_server က spin၊ backup နဲ့ wait ကို ပေးပါတယ်။"
+ ],
+ "block": "လမ်းကြောင်းကို ပိတ်ပါ",
+ "unblock": "လမ်းကြောင်းကို ရှင်းပါ",
+ "play": "ဖွင့်",
+ "pause": "ခဏရပ်",
+ "step": "Tick တစ်ဆင့်ချင်း",
+ "keys": "tree ပေါ်က ကီးဘုတ်- Space = တစ်ဆင့်၊ Enter = ဖွင့် / ခဏရပ်။",
+ "result": "tree ရလဒ်",
+ "steps": "အဆင့်",
+ "challenge": "စိန်ခေါ်မှု- FollowPath က RecoveryNode ထဲမှာ FAILURE ပြန်ပေးပါတယ်။ နောက် ဘာ run မလဲ။",
+ "choices": [
+  "recovery branch၊ ပြီးရင် အဓိက branch ကို ထပ်",
+  "tree တစ်ခုလုံး FAILURE နဲ့ ရပ်သွားမယ်",
+  "FollowPath ကို ချက်ချင်း ထပ် tick မယ်"
+ ],
+ "solved": "အောင်မြင်ပြီ:",
+ "notYet": "မရသေးပါ:",
+ "modelNote": "Model- ရိုးရှင်းအောင် လုပ်ထားတဲ့ tree ပါ။ တကယ့် default tree က replanning အတွက် RateController ပါတဲ့ PipelineSequence နဲ့ recovery အများအပြား (costmap ရှင်း၊ spin၊ wait၊ back up) ကို သုံးပါတယ်။"
+}
