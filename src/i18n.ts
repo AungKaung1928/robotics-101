@@ -8,7 +8,7 @@ export const LANG_LABEL: Record<Lang, string> = { en: 'English', ja: 'Japanese',
 
 const en = {
   title: 'Robotics 101',
-  lede: 'One simulated TurtleBot3 in a 10 × 10 m Gazebo arena. Each waypoint is one idea of a mobile robot, with its value from that setup’s ROS 2 Nav2 config.',
+  lede: 'One simulated TurtleBot3 in a 10 × 10 m Gazebo arena. Each waypoint is one idea of a mobile robot, with its value from that setup’s own files (ROS 2 launch, Nav2 and SLAM config, robot description, code).',
   open: 'Open a waypoint',
   startR101: 'Start Robotics 101',
   drag: '← drag me →',
@@ -196,7 +196,7 @@ const en = {
 
 const ja: typeof en = {
   title: 'ロボティクス 101',
-  lede: '10 × 10 m の Gazebo アリーナにシミュレーションの TurtleBot3 が 1 台。各ウェイポイントで移動ロボットの考え方を 1 つずつ扱い、値はその ROS 2 Nav2 設定から取る。',
+  lede: '10 × 10 m の Gazebo アリーナにシミュレーションの TurtleBot3 が 1 台。各ウェイポイントで移動ロボットの考え方を 1 つずつ扱い、値はその構成のファイル（ROS 2 の launch、Nav2・SLAM 設定、ロボット記述、コード）から取る。',
   open: 'ウェイポイントを開く',
   startR101: 'Robotics 101 を始める',
   drag: '← ドラッグ →',
