@@ -118,8 +118,14 @@ try {
   const slider = `document.querySelector('.panel input[type=range]')`
   const before = await js(`(${slider}.focus(), [${slider}.value, document.querySelectorAll('.hint').length].join(' '))`)
   await press('ArrowRight')
-  const after = await js(`[location.hash, ${slider}.value, document.querySelectorAll('.hint').length].join(' ')`)
   const [v0, h0] = before.split(' ')
+  // Under load the value and the hint update a frame or two late: poll up to 3 s instead of reading once.
+  let after = ''
+  for (let i = 0; i < 15; i++) {
+    after = await js(`[location.hash, ${slider}.value, document.querySelectorAll('.hint').length].join(' ')`)
+    if (after.split(' ')[1] !== v0 && after.split(' ')[2] === '0') break
+    await sleep(200)
+  }
   const [hash1, v1, h1] = after.split(' ')
   report('arrow in a slider moves it, keeps the chapter, removes the drag hint', [
     ...(hash1 === '#/scan' ? [] : [`chapter changed to ${hash1}`]),
