@@ -4,7 +4,7 @@ import { courseKey, DRIVE_S, DWELL_S, TOUR, tourPose } from './homeTour'
 
 describe('home map tour', () => {
   it('visits every map stop once', () => {
-    expect([...TOUR].sort()).toEqual([...CHAPTERS].sort())
+    expect([...TOUR].sort()).toEqual([...CHAPTERS, 'keepout', 'pathplan'].sort())
   })
   it('stop order is strictly rising in course number', () => {
     const n = TOUR.map(courseKey)
@@ -13,6 +13,11 @@ describe('home map tour', () => {
       expect(l > pl || (l === pl && c > pi)).toBe(true)
     }
   })
+})
+
+it('4.5 keepout and 4.6 path planning sit between 4.4 costmap and 4.8 goal', () => {
+  const i = TOUR.indexOf('costmap')
+  expect(TOUR.slice(i, i + 4)).toEqual(['costmap', 'keepout', 'pathplan', 'goal'])
 })
 
 describe('tourPose', () => {

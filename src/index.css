@@ -109,6 +109,10 @@ a.is-peek .wp circle { r: 0.4; }
 .skill-goal line { stroke: var(--accent); stroke-width: 0.08; }
 .skill-grid { stroke: var(--ink-2); stroke-dasharray: 0.1 0.1; } .skill-costmap { fill: var(--occ); fill-opacity: 0.25; stroke: var(--occ); }
 .skill-ring { stroke: var(--accent); }
+.tour-stop { fill: var(--surface); stroke: var(--free); stroke-width: 0.05; }
+.skill-keepout { fill: #dc2626; fill-opacity: 0.25; stroke: #dc2626; stroke-dasharray: 0.08 0.06; }
+.skill-path polyline { fill: none; stroke: #f97316; stroke-width: 0.1; stroke-linecap: round; stroke-linejoin: round; }
+.skill-path .halo { stroke: #fff; stroke-width: 0.17; }
 @keyframes skill-in { from { opacity: 0; transform: scale(0.3); } }
 .wp circle { fill: var(--surface); stroke: var(--free); stroke-width: 0.06; }
 .wp .wp-n { text-anchor: middle; font-weight: 700; font-size: 0.3px; }
