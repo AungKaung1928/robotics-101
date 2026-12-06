@@ -48,3 +48,14 @@ export function chatterScene(t: number) {
   }
   return { d: chatterD(Math.max(0, t) % 6), one, hyst, flipsOne, flipsHyst }
 }
+
+/** 5.6 case 6 (4 s loop): the gripper closes on the ball (0-2 s); attached, the ball counts as part of the arm and
+ *  overlaps panda_link7, so the planner reports self-collision (2-4 s). Positions are illustrative. */
+export const BALL_R = 10, LINK7_X = 200
+export function attachScene(t: number) {
+  const s = Math.max(0, t) % 4
+  const gx = 140 + Math.min(s, 2) * 25 // gripper x: 140 -> 190
+  const attached = s >= 2
+  const ballX = attached ? gx + 4 : 200 // attached: rides on the gripper
+  return { gx, attached, ballX, collide: attached && Math.abs(ballX - LINK7_X) < BALL_R + 4 }
+}

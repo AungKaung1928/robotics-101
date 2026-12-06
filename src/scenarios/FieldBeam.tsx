@@ -1,5 +1,5 @@
 import { reducedMotion, useClock } from '../anim/useClock'
-import { D0, ENTER, LEAVE, beamScene, chatterScene, indexScene, paramsScene, wedgeScene } from './fieldbeam'
+import { BALL_R, D0, ENTER, LEAVE, LINK7_X, attachScene, beamScene, chatterScene, indexScene, paramsScene, wedgeScene } from './fieldbeam'
 
 const WALL_Y = 20
 
@@ -89,6 +89,24 @@ export function FieldChatter() {
       <circle cx={160} cy={y(s.d)} r={6} className="ff-bot" />
       <text x={4} y={106} className={s.one ? 'ff-lost' : 'ff-read'}>{`1 threshold: ${s.flipsOne} flips`}</text>
       <text x={4} y={12} className="ff-read">{`1.3x margin: ${s.flipsHyst} flip`}</text>
+    </svg>
+  )
+}
+
+/** 5.6 case 6, looping: the gripper reaches the ball; once attached, the planner flags self-collision at panda_link7. Reduced motion = 3 s frame. */
+export function FieldAttach() {
+  const still = reducedMotion()
+  const sec = useClock(!still)
+  const s = attachScene(still ? 3 : sec)
+  return (
+    <svg className="side graph ff-scene" viewBox="0 0 320 110" aria-hidden="true" data-lost={s.collide ? '' : undefined}>
+      <line x1={20} y1={90} x2={60} y2={40} className="ff-head" /><line x1={60} y1={40} x2={s.gx} y2={50} className="ff-head" />
+      <rect x={LINK7_X - 6} y={64} width={12} height={20} rx={3} className="ff-wall" fill="none" />
+      <text x={LINK7_X} y={100} textAnchor="middle" className="ff-read">panda_link7</text>
+      <circle cx={s.gx} cy={50} r={6} className="ff-bot" />
+      <circle cx={s.ballX} cy={s.attached ? 62 : 74} r={BALL_R} className={s.attached ? 'ff-beam lost' : 'ff-beam'} fill="none" />
+      <text x={4} y={14} className="ff-read">{s.attached ? 'AttachedCollisionObject' : 'ball in the world'}</text>
+      {s.collide && <text x={316} y={14} textAnchor="end" className="ff-lost">plan failed: self-collision</text>}
     </svg>
   )
 }

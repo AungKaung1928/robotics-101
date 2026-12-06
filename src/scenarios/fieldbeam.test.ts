@@ -51,3 +51,13 @@ describe('5.6 wedge + chatter scenes', () => {
     expect(s.flipsHyst).toBe(1)
   })
 })
+
+describe('5.6 attach scene', () => {
+  it('only the attached ball collides with panda_link7', async () => {
+    const { attachScene } = await import('./fieldbeam')
+    expect(attachScene(1).attached).toBe(false)
+    expect(attachScene(1).collide).toBe(false)
+    expect(attachScene(3).attached).toBe(true)
+    expect(attachScene(3).collide).toBe(true)
+  })
+})
