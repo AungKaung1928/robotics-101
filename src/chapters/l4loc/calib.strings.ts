@@ -12,7 +12,7 @@ export const CALIB_STRINGS = {
     good: 'Good: dots on the box', off: (cm: string, px: string) => `Off by ${cm} cm at the box (${px} px)`,
     question: 'The laser dots sit 10 cm left of every object in the image. Intrinsic or extrinsic problem?',
     options: { intrinsic: 'intrinsic', extrinsic: 'extrinsic' },
-    right: 'Right: the same shift everywhere means the camera pose (extrinsic) is wrong; lens errors bend lines, more towards the image edges.',
+    right: 'Right: a shift that appears after the camera was moved, with straight lines still straight, points at the camera pose (extrinsic). Lens distortion bends lines, more towards the edges. A wrong image centre (intrinsic) can also shift everything, which is why the checkerboard step comes first.',
     wrong: 'Not quite: a lens error would bend the dots, not shift all of them by the same amount.',
   },
   ja: {
@@ -27,7 +27,7 @@ export const CALIB_STRINGS = {
     good: '良好:点が箱に重なっている', off: (cm: string, px: string) => `箱の位置で ${cm} cm ずれ(${px} px)`,
     question: 'レーザーの点が画像の全ての物体より10 cm左にある。内部と外部、どちらの問題?',
     options: { intrinsic: '内部パラメータ', extrinsic: '外部パラメータ' },
-    right: '正解:どこでも同じだけずれているのはカメラの姿勢(外部パラメータ)の誤り。レンズの誤差は線を曲げ、画像の端ほど大きい。',
+    right: '正解:カメラを動かした後に現れ、直線がまっすぐなままのずれは、カメラの姿勢(外部パラメータ)を示す。レンズの歪みは線を曲げ、画像の端ほど大きい。画像中心(内部パラメータ)の誤りでも全体がずれるので、チェッカーボードの手順を先に行う。',
     wrong: '惜しい:レンズの誤差なら点は曲がって並び、全部が同じだけずれることはない。',
   },
 }
