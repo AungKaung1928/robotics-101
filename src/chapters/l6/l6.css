@@ -1,0 +1,6 @@
+.pid-plot { width: 100%; max-width: 420px; }
+.pid-target { stroke: currentColor; stroke-dasharray: 6 4; opacity: .6; }
+.pid-axis { stroke: currentColor; opacity: .3; }
+.pid-speed { fill: none; stroke: var(--accent, #2a7de1); stroke-width: 2.5; }
+.pid-gain { display: block; margin: .3rem 0; }
+.pid-gain input { width: 100%; max-width: 280px; display: block; }

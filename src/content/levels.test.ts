@@ -49,7 +49,7 @@ describe('courseNeighbour', () => {
   /** The page App renders for a Next link: a level chapter, or one of the 7 patrol chapters. */
   const opens = (hash: string) => levelPage(hash)?.meta.id ?? (parseRoute(hash) as { id?: string }).id
 
-  it('Next from 0.1 visits every chapter once in course order, reaches Level 5, and Back walks it home', () => {
+  it('Next from 0.1 visits every chapter once in course order, reaches Level 6, and Back walks it home', () => {
     const all = LEVELS.flat()
     const seen = [all[0].id]
     for (let c = courseNeighbour(all[0].id, 1); c; c = courseNeighbour(c.id, 1)) {
@@ -57,7 +57,7 @@ describe('courseNeighbour', () => {
       seen.push(c.id)
     }
     expect(seen).toEqual(all.map((c) => c.id))
-    expect(all[all.length - 1].level).toBe(5)
+    expect(all[all.length - 1].level).toBe(6)
     const back = [all[all.length - 1].id]
     for (let c = courseNeighbour(back[0], -1); c; c = courseNeighbour(c.id, -1)) back.push(c.id)
     expect(back.reverse()).toEqual(seen)
@@ -90,7 +90,8 @@ describe('keyPage (keyboard in App.tsx)', () => {
     expect(keyPage('ArrowRight', `#/2/${last.id}`)).toBe(`3/${LEVELS[3][0].id}`) // 2.last → 3.1
     expect(keyPage('ArrowLeft', `#/3/${LEVELS[3][0].id}`)).toBe(`2/${last.id}`)
     expect(courseNum('tf')).toEqual({ level: 3, num: '3.3' })
-    expect(keyPage('6', '#/')).toBeNull()
+    expect(keyPage('6', '#/')).toBe(`6/${LEVELS[6][0].id}`) // Level 6 = control and robot arms
+    expect(keyPage('7', '#/')).toBeNull()
     expect(keyPage('a', '#/')).toBeNull()
   })
   it('the chain is every chapter once in course order, then Engineering Practice; it never contains the home page; ends do nothing', () => {
