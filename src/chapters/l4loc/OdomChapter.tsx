@@ -57,7 +57,7 @@ export default function OdomChapter({ t }: { t: Strings }) {
           ))}
         </p>
         {pick && <p className={`verdict ${pick === CHECK.answer ? 'ok' : 'no'}`} data-k="check" aria-live="polite">{pick === CHECK.answer ? '✓ ' + s.right : s.wrong}</p>}
-        <p className="src">{t.source}: <a href="https://docs.nav2.org/setup_guides/odom/setup_odom.html">Nav2: Setting Up Odometry (robot_localization)</a> · <a href="https://docs.ros.org/en/melodic/api/robot_localization/html/state_estimation_nodes.html">robot_localization: state estimation nodes</a></p>
+        <p className="src">{t.source}: <a href="https://docs.nav2.org/setup_guides/odom/setup_robot_localization.html">Nav2: Smoothing Odometry using Robot Localization</a> · <a href="https://docs.ros.org/en/rolling/p/robot_localization/state_estimation_nodes.html">robot_localization: state estimation nodes</a></p>
       </div>
     </>
   )
