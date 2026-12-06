@@ -8,7 +8,7 @@ export type BtNode =
 export function tick(n: BtNode, trace: [string, Status][] = []): Status {
   let s: Status
   if (n.kind === 'action') s = n.run()
-  else if (n.kind === 'sequence' || n.kind === 'fallback') {
+  else if (n.kind !== 'recovery') {
     const stopOn: Status = n.kind === 'sequence' ? 'FAILURE' : 'SUCCESS'
     s = n.kind === 'sequence' ? 'SUCCESS' : 'FAILURE'
     for (const c of n.children) {
