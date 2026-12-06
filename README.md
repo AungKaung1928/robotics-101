@@ -1,6 +1,6 @@
 # Robotics 101
 
-**Live: https://robotics-101.vercel.app** (work in progress: new chapters land here as they are built)
+**Live: https://robotics-101.vercel.app** · 51 chapters (Levels 0-6 + 2 optional) · English, Japanese, Burmese
 
 A free course for people with no robotics experience: from "what does a robot do" to the work of a robotics software engineer, in small steps. Every chapter is one idea with one figure you can drive; most add a "break it" button that causes the real failure and a hands-on challenge. One simulated TurtleBot3 runs through the whole course; its values come from a real ROS 2 setup ([TF-Transform-Explorer](https://github.com/AungKaung1928/TF-Transform-Explorer)). English, Japanese and Burmese.
 
@@ -11,9 +11,10 @@ Chapter 0.1 has an optional 3D view of the robot ("See it in 3D", loaded only wh
 | 0 Start here | what a robot is, moving, sensing, thinking, acting, sense-think-act, what a simulator is, which simulator, the software around a robot, the tools, which ROS version, how much you need |
 | 1 Programming for robots | decisions, closest reading, callbacks, Python to C++, the terminal |
 | 2 ROS 2 basics | nodes, topics, message types, actions, parameters, workspaces, driving |
-| 3 A robot that moves by itself | LiDAR scan, wall following, TF tree, TF debugging lab, a simple detector |
-| 4 Mapping and navigation | occupancy grid, costmap, reaching a goal, patrol, bring-up order |
+| 3 A robot that moves by itself | LiDAR scan, wall following, TF tree, TF debugging lab, a simple detector, sensor calibration |
+| 4 Mapping and navigation | occupancy grid, odometry + EKF, AMCL localization, costmap, keepout zones, path planning, behavior trees, reaching a goal, patrol, bring-up order |
 | 5 Robotics software engineer | Python to C++ port, tests + CI in a ROS container, debugging tools, QoS, lifecycle nodes and executors, field failures |
+| 6 Control and robot arms | PID control, arm inverse kinematics, MoveIt motion planning |
 | Engineering Practice (optional) | BFS on a grid, telemetry when messages arrive late |
 
 ![The level map, then one chapter per level: 0.1 sense-think-act, 1.1 decisions, 2.1 nodes, 3.3 TF debugging lab, the occupancy grid, reaching a goal, and EP1 BFS](docs/media/demo.gif)
