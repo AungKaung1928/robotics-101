@@ -5,6 +5,8 @@ import type { Edge } from '../chapters/l3/tflab'
 import { CHAIN, chainAt, chainEnd } from './tfchain'
 import './tfchain.css'
 
+const RETRY_HOLD = 1.2 // s the stuck pulse rests at the gap before the next lookup
+
 const STEP = 170, X = (s: number) => 56 + s * STEP, Y = 114, R = 46
 
 /**
@@ -52,12 +54,13 @@ export function TfChainLive({ edges, label }: { edges: readonly Edge[]; label: s
     prev.current = edges
     const end = chainEnd(edges, before)
     if (reduced()) return setRun({ edges, before, t: end })
-    const t0 = performance.now()
-    let id = 0
+    let t0 = performance.now(), from = before, id = 0
+    const stuck = chainAt(edges, edges, chainEnd(edges, edges)).outcome === 'stuck' // broken chain: the lookup retries and stops at the gap again
     const frame = (ms: number) => {
-      const t = Math.min((ms - t0) / 1000, end)
-      setRun({ edges, before, t })
-      if (t < end) id = requestAnimationFrame(frame)
+      if (stuck && (ms - t0) / 1000 > chainEnd(edges, from) + RETRY_HOLD) { t0 = ms; from = edges } // later loops: no link spring
+      const t = Math.min((ms - t0) / 1000, chainEnd(edges, from))
+      setRun({ edges, before: from, t })
+      if (stuck || t < end) id = requestAnimationFrame(frame)
     }
     id = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(id)
