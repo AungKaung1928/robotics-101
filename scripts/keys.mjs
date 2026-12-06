@@ -171,6 +171,17 @@ try {
   const k1 = await js(`[${readout('scans')}, parseFloat(${readout('known')})].join(' ')`)
   report('grid Add scan: 1 → 2 scans, more cells known', k1.split(' ')[0] === '2' && +k1.split(' ')[1] > +k0.split(' ')[1] ? [] : [`${k0} → ${k1}`])
 
+  // 4.2 odometry, 4.3 AMCL, 3.6 calibration: a real mouse click on the right check option shows the green verdict.
+  for (const [hash, i] of [['#/4/odom', 2], ['#/4/amcl', 1], ['#/3/calib', 1]]) {
+    await open(hash)
+    await until(`${hash} check buttons`, () => js(`document.querySelectorAll('.break[aria-pressed]').length > ${i}`))
+    const b = await js(`(() => { const e = document.querySelectorAll('.break[aria-pressed]')[${i}]; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] })()`)
+    for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x: b[0], y: b[1], button: 'left', clickCount: 1 })
+    await sleep(200)
+    const v = await js(`document.querySelector('[data-k="check"]')?.className ?? 'none'`)
+    report(`${hash}: click the right check option → green verdict`, v.includes('ok') ? [] : [`verdict class ${v}`])
+  }
+
   // Overview: hovering the map dot of 3.1 shows its preview.
   await open('#/')
   const box = await js(`(() => { const r = document.querySelectorAll('.overview svg a')[2].querySelector('circle').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] })()`)
