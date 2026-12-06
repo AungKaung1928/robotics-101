@@ -37,3 +37,17 @@ describe('5.6 index scene', () => {
     expect(indexScene(3.5).wrong).toBe(false) // +15 deg: both agree
   })
 })
+
+describe('5.6 wedge + chatter scenes', () => {
+  it('wedge: the robot only turns, the timer grows', async () => {
+    const { wedgeScene } = await import('./fieldbeam')
+    expect(wedgeScene(2).yaw).toBeGreaterThan(wedgeScene(1).yaw)
+    expect(wedgeScene(5).spun).toBe(5)
+  })
+  it('chatter: one threshold flips at every crossing, the 1.3x margin flips once', async () => {
+    const { chatterScene } = await import('./fieldbeam')
+    const s = chatterScene(5.9)
+    expect(s.flipsOne).toBeGreaterThanOrEqual(8)
+    expect(s.flipsHyst).toBe(1)
+  })
+})

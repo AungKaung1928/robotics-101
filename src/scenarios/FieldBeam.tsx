@@ -1,5 +1,5 @@
 import { reducedMotion, useClock } from '../anim/useClock'
-import { D0, beamScene, indexScene, paramsScene } from './fieldbeam'
+import { D0, ENTER, LEAVE, beamScene, chatterScene, indexScene, paramsScene, wedgeScene } from './fieldbeam'
 
 const WALL_Y = 20
 
@@ -55,6 +55,40 @@ export function FieldIndex() {
       <text x={4} y={18} className="ff-read">{`asked ${Math.round(s.asked)}°`}</text>
       <text x={4} y={100} className="ff-read">{`wrap: ray ${s.wrapped}`}</text>
       <text x={316} y={100} textAnchor="end" className={s.wrong ? 'ff-lost' : 'ff-read'}>{`clamp: ray ${s.clamped}`}</text>
+    </svg>
+  )
+}
+
+/** 5.6 case 4, looping: wedged in a corner, the robot only rotates; the spin timer grows. Reduced motion = a frame 7 s in. */
+export function FieldWedge() {
+  const still = reducedMotion()
+  const sec = useClock(!still)
+  const s = wedgeScene(still ? 7 : sec)
+  return (
+    <svg className="side graph ff-scene" viewBox="0 0 320 110" aria-hidden="true">
+      <polyline points="120,8 200,8 200,88" className="ff-wall" fill="none" />
+      <g transform={`translate(176 32) rotate(${(-s.yaw * 180) / Math.PI})`}>
+        <circle r={12} className="ff-bot" /><line x1={0} y1={0} x2={16} y2={0} className="ff-head" />
+      </g>
+      <text x={4} y={100} className="ff-read">rotate only: x, y fixed</text>
+      <text x={316} y={100} textAnchor="end" className="ff-lost">{`spinning ${s.spun.toFixed(1)} s`}</text>
+    </svg>
+  )
+}
+
+/** 5.6 case 5, looping: the same wobbling distance drives two state machines; one threshold chatters, the 1.3x margin holds. Reduced motion = 5.9 s frame. */
+export function FieldChatter() {
+  const still = reducedMotion()
+  const sec = useClock(!still)
+  const s = chatterScene(still ? 5.9 : sec)
+  const y = (d: number) => 100 - (d - 0.7) * 120 // d 0.7..1.4 -> y 100..16
+  return (
+    <svg className="side graph ff-scene" viewBox="0 0 320 110" aria-hidden="true">
+      <line x1={0} y1={y(ENTER)} x2={320} y2={y(ENTER)} className="ff-wall" />
+      <line x1={0} y1={y(LEAVE)} x2={320} y2={y(LEAVE)} className="ff-wall" strokeDasharray="4 4" />
+      <circle cx={160} cy={y(s.d)} r={6} className="ff-bot" />
+      <text x={4} y={12} className={s.one ? 'ff-lost' : 'ff-read'}>{`1 threshold: ${s.flipsOne} flips`}</text>
+      <text x={316} y={12} textAnchor="end" className="ff-read">{`1.3x margin: ${s.flipsHyst} flip`}</text>
     </svg>
   )
 }

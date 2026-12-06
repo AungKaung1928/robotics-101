@@ -28,3 +28,23 @@ export function indexScene(t: number) {
   const clamped = Math.max(0, i), wrapped = ((i % RAYS) + RAYS) % RAYS
   return { asked, clamped, wrapped, wrong: clamped !== wrapped }
 }
+
+/** 5.6 case 4: rotate-only avoidance in a corner: yaw keeps turning, x and y never change, the spin timer only grows (loops every 12 s). */
+export function wedgeScene(t: number) {
+  const s = Math.max(0, t) % 12
+  return { yaw: s * (Math.PI / 2), spun: s } // 90 deg/s, illustrative
+}
+
+/** 5.6 case 5: distance d wobbles around the threshold 1.0 (0.85..1.15). One threshold flips the state at every crossing;
+ *  hysteresis enters below 1.0 and leaves only above 1.3 x 1.0, so it stays put. */
+export const ENTER = 1, LEAVE = 1.3 * ENTER, CHATTER_DT = 0.05
+export const chatterD = (t: number) => 1 + 0.15 * Math.sin((2 * Math.PI * t) / 1.2)
+export function chatterScene(t: number) {
+  let one = false, hyst = false, flipsOne = 0, flipsHyst = 0
+  for (let u = 0; u <= Math.max(0, t) % 6; u += CHATTER_DT) {
+    const d = chatterD(u)
+    const o = d < ENTER; if (o !== one) { one = o; flipsOne++ }
+    const h: boolean = hyst ? d <= LEAVE : d < ENTER; if (h !== hyst) { hyst = h; flipsHyst++ }
+  }
+  return { d: chatterD(Math.max(0, t) % 6), one, hyst, flipsOne, flipsHyst }
+}
