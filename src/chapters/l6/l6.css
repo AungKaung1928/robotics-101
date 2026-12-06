@@ -10,3 +10,8 @@
 .arm-joint { fill: currentColor; }
 .arm-target { fill: #2a9d55; }
 .arm-target.out { fill: #d64545; }
+.mv-box { fill: #d64545; opacity: .7; }
+.mv-panel { fill: none; stroke: currentColor; opacity: .3; }
+.mv-a { stroke: #2a7de1; stroke-width: 1; opacity: .7; }
+.mv-b { stroke: #e18a2a; stroke-width: 1; opacity: .7; }
+.mv-path { fill: none; stroke: #2a9d55; stroke-width: 2.5; }

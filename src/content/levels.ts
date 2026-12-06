@@ -7,7 +7,7 @@ import { PATROL_META, PatrolChapter } from '../chapters/l4'
 import { BfsChapter, EP_CHAPTERS, LateChapter } from '../chapters/ep'
 import { CiChapter, DebugChapter, LEVEL5_CHAPTERS, PortChapter } from '../chapters/l5'
 import { ActionsChapter, DriveChapter, LEVEL2_CHAPTERS, MsgTypesChapter, NodesChapter, ParamsChapter, TopicsChapter, WsChapter } from '../chapters/l2'
-import { ArmChapter, LEVEL6_CHAPTERS, PidChapter } from '../chapters/l6'
+import { ArmChapter, LEVEL6_CHAPTERS, MoveitChapter, PidChapter } from '../chapters/l6'
 import { FieldfailChapter, LEVEL5B_CHAPTERS, LifecycleChapter, QosChapter } from '../chapters/l5b'
 import { STRINGS, type Strings } from '../i18n'
 import { CHAPTER_ICON } from '../icons'
@@ -38,7 +38,7 @@ export const LEVEL_BODY: Record<string, ComponentType<{ t: Strings }>> = {
   nodes: NodesChapter, topics: TopicsChapter, msgtypes: MsgTypesChapter, actions: ActionsChapter, params: ParamsChapter, ws: WsChapter, drive: DriveChapter,
   port: PortChapter, ci: CiChapter, debug: DebugChapter,
   qos: QosChapter, lifecycle: LifecycleChapter, fieldfail: FieldfailChapter,
-  pid: PidChapter, arm: ArmChapter,
+  pid: PidChapter, arm: ArmChapter, moveit: MoveitChapter,
 }
 
 export type LevelPage = { meta: ChapterMeta; num: string; prev: ChapterMeta | null; next: ChapterMeta | null }
