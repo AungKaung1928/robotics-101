@@ -26,9 +26,8 @@
 @keyframes sp-climb { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes sp-glow { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--free) 0%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--free) 28%, transparent); } }
 @keyframes sp-pop { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: none; } }
-/* compact ladder (fits one 1280x800 screen): only the lit step shows "what you learn"; the others keep one line of "what" */
+/* compact ladder: only the lit step shows "what you learn"; the others keep the full "what" sentence (it was cut to one line, so Webots / mvsim / turtlesim could not be read) */
 .sp-row:not(.is-lit) .sp-learn, .sp-row:not(.is-lit) .sp-runs { display: none; }
-.sp-row:not(.is-lit) p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }
 .sp-row { padding: 6px 10px; }
 
 .sp-learnbox { margin-top: 18px; padding: 14px 16px; border: 2px dashed var(--rule); border-radius: 10px; background: var(--surface); }
