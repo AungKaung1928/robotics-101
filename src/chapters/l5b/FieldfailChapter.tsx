@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Mascot from '../../anim/Mascot'
 import { TILE_W, markerX, reaction, tileLook } from '../../scenarios/fieldtrack'
 import '../../scenarios/fieldtrack.css'
+import FieldBeam from '../../scenarios/FieldBeam'
 import { stringsFor, type Strings } from '../../i18n'
 import { FAILS, challengeOk, correct, options, url, type FailId } from './fieldfail'
 import { FIELDFAIL_STRINGS } from './fieldfail.strings'
@@ -40,6 +41,7 @@ export default function FieldfailChapter({ t }: { t: Strings }) {
           ))}
           <rect key={laps} className="ff-marker" x={0} y={10} width={TILE_W} height={40} rx={4} style={{ transform: `translateX(${markerX(i)}px)` }} data-open={FAILS[i].id in first ? undefined : ''} aria-hidden="true" />
         </svg>
+        {f.id === 'beam' && <FieldBeam />}
         <div className="ff-row">
         <Mascot cheer={cheer} oops={oops} size={56} label={s.anim.mascot} />
         <div className="real-project ff-card" data-k="card">
