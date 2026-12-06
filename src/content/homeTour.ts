@@ -1,5 +1,5 @@
 import { courseNum } from './levels'
-import { CHAPTERS, type ChapterId } from '../lib/route'
+import { CHAPTERS } from '../lib/route'
 
 /** [level, index] of a chapter for sorting; '4.10' must come after '4.4', so not a string sort. */
 export function courseKey(id: string): [number, number] {
@@ -8,11 +8,21 @@ export function courseKey(id: string): [number, number] {
   return [c.level, Number(c.num.split('.')[1])]
 }
 
+/** Tour-only stops: chapters without a labelled map waypoint, placed on free floor between 4.4 and 4.8 (clear of the 3 obstacles). Drawn for this page. */
+export const EXTRA_STOPS: Record<string, { x: number; y: number }> = {
+  keepout: { x: -0.8, y: 0.6 },
+  pathplan: { x: -2.4, y: 1.2 },
+}
+
 /** Home-map stops in course order, so one patrol loop walks the course. */
-export const TOUR: ChapterId[] = [...CHAPTERS].sort((a, b) => {
+export const TOUR: string[] = [...CHAPTERS, ...Object.keys(EXTRA_STOPS)].sort((a, b) => {
   const [la, ia] = courseKey(a), [lb, ib] = courseKey(b)
   return la - lb || ia - ib
 })
+
+/** Plan position (m) of a tour stop: its map waypoint, else its tour-only spot. */
+export const stopXY = (id: string, waypoints: readonly { x: number; y: number }[]) =>
+  EXTRA_STOPS[id] ?? waypoints[(CHAPTERS as readonly string[]).indexOf(id)]
 
 export const DRIVE_S = 4, DWELL_S = 1.5
 

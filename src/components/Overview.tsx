@@ -8,7 +8,7 @@ import { EP_CHAPTERS } from '../chapters/ep'
 import { courseNum } from '../content/levels'
 import { LEVEL0_GROUPS } from '../chapters/l0'
 import { LEVELS } from '../content/levels'
-import { TOUR, tourPose } from '../content/homeTour'
+import { stopXY, TOUR, tourPose } from '../content/homeTour'
 import { reducedMotion, useClock } from '../anim/useClock'
 import { readProgress } from '../lib/progress'
 import Arena from './Arena'
@@ -18,10 +18,10 @@ import { store } from '../lib/store'
 const HAS_EXTRA = new Set(['meet', 'scan', 'grid', 'tflab', 'patrol', 'port', 'debug', 'fieldfail'])
 
 export default function Overview({ t }: { t: Strings }) {
-  const [peek, setPeek] = useState<ChapterId>(TOUR[0])
+  const [peek, setPeek] = useState<string>(TOUR[0])
   const [held, setHeld] = useState(false) // the reader points at / focuses a stop: the card is theirs, the robot waits
   const [still] = useState(reducedMotion)
-  const pose = tourPose(useClock(!held && !still), TOUR.map((c) => WAYPOINTS[CHAPTERS.indexOf(c)]))
+  const pose = tourPose(useClock(!held && !still), TOUR.map((c) => stopXY(c, WAYPOINTS)))
   const at = TOUR[pose.stop]
   useEffect(() => { if (!held && !still) setPeek(at) }, [at, held, still])
   const [done] = useState(() => readProgress(store).completed)
@@ -52,14 +52,14 @@ export default function Overview({ t }: { t: Strings }) {
     addEventListener('hashchange', go)
     return () => removeEventListener('hashchange', go)
   }, [])
-  const path = TOUR.map((c) => WAYPOINTS[CHAPTERS.indexOf(c)]).map(({ x, y }, i) => `${i ? 'L' : 'M'}${x} ${y}`).join('') + 'Z'
+  const path = TOUR.map((c) => stopXY(c, WAYPOINTS)).map(({ x, y }, i) => `${i ? 'L' : 'M'}${x} ${y}`).join('') + 'Z'
   const labels = CHAPTERS.map((c, i) => {
     const { x, y, side } = WAYPOINTS[i]
     const left = side === 'left'
     const body = (
       <g className="wp" transform={`translate(${x} ${-y})`}>
         <circle r="0.32" />
-        <text className="wp-n" y="0.11">{courseNum(c)?.num}</text>
+        <text className={(courseNum(c)?.num.length ?? 0) > 3 ? "wp-n wp-n-long" : "wp-n"} y="0.1">{courseNum(c)?.num}</text>
         <g className="wp-label" data-base={`translate(${left ? -0.5 : 0.5} 0)`} transform={`translate(${left ? -0.5 : 0.5} 0)`} textAnchor={left ? 'end' : 'start'}>
           <text className="wp-title" y="-0.08">{t.chapters[c]}</text>
           <text className="wp-value" y="0.3">
@@ -127,15 +127,26 @@ export default function Overview({ t }: { t: Strings }) {
         <p className="lede">{t.lede}</p>
         <p className="cta"><a className="btn" href={`#/0/${LEVELS[0][0].id}`}>{t.startR101} →</a> <a className="btn btn-2" href={`#/ep/${EP_CHAPTERS[0].id}`}>{t.levels.ep} →</a></p>
         <p className="note">{t.keys}</p>
-        <a className="peek" href={`#/${peek}`}>
-          <span className="peek-n" data-k="peek">{courseNum(peek)?.num} · {VALUE[peek].v}</span>
-          <strong><Icon name={CHAPTER_ICON[peek]} /> {t.chapters[peek]}</strong>
-          <span>{t[peek].lines[0]}</span>
-        </a>
+        {isMapStop(peek) ? (
+          <a className="peek" href={`#/${peek}`}>
+            <span className="peek-n" data-k="peek">{courseNum(peek)?.num} · {VALUE[peek].v}</span>
+            <strong><Icon name={CHAPTER_ICON[peek]} /> {t.chapters[peek]}</strong>
+            <span>{t[peek].lines[0]}</span>
+          </a>
+        ) : (() => { // tour-only stop (4.5, 4.6): number + title from its LEVELS meta
+          const lv = courseNum(peek)!.level, meta = LEVELS[lv].find((m) => m.id === peek)!
+          return (
+            <a className="peek" href={`#/${lv}/${peek}`}>
+              <span className="peek-n" data-k="peek">{courseNum(peek)?.num}</span>
+              <strong><Icon name={meta.icon} /> {titleOf(meta, t)}</strong>
+            </a>
+          )
+        })()}
         <p className="note">{t.pathNote}</p>
       </div>
       <Arena label={t.open} overlay={labels} role="group" names={false}>
         <path className="patrol" d={path} />
+        {TOUR.filter((c) => !isMapStop(c)).map((c) => { const { x, y } = stopXY(c, WAYPOINTS); return <circle key={c} className="tour-stop" cx={x} cy={y} r="0.14" aria-hidden="true" /> })}
         <g className="patrol-bot" transform={`translate(${pose.x} ${pose.y})`} aria-hidden="true">
           {pose.dwell && <StopSkill id={at} />}
           <circle r="0.22" />
@@ -148,7 +159,11 @@ export default function Overview({ t }: { t: Strings }) {
 }
 
 /** ~1 s glimpse of what the stop's chapter teaches, drawn at the robot (map frame, y up). */
-function StopSkill({ id }: { id: ChapterId }) {
+const isMapStop = (id: string): id is ChapterId => (CHAPTERS as readonly string[]).includes(id)
+
+function StopSkill({ id }: { id: string }) {
+  if (id === 'keepout') return <rect className="skill skill-keepout" x="-0.5" y="0.35" width="1" height="0.6" />
+  if (id === 'pathplan') return <g className="skill skill-path"><polyline className="halo" points="0,0 0.5,0.4 0.9,0.3 1.3,0.8" /><polyline points="0,0 0.5,0.4 0.9,0.3 1.3,0.8" /></g>
   if (id === 'scan') return <g className="skill skill-scan">{Array.from({ length: 9 }, (_, i) => { const a = (i / 9) * 2 * Math.PI; return <line key={i} x2={1.1 * Math.cos(a)} y2={1.1 * Math.sin(a)} /> })}</g>
   if (id === 'tf') return <g className="skill skill-tf"><line className="ax-x" x2="1.2" /><line className="ax-y" y2="1.2" /></g>
   if (id === 'goal') return <g className="skill skill-goal"><line x1="0.9" y1="0.9" x2="0.25" y2="0.25" /></g>
