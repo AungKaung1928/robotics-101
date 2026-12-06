@@ -36,8 +36,8 @@ export default function App() {
     const on = () => {
       const to = location.hash, dir = chapterDir(readingIndex(shown), readingIndex(to))
       shown = to
-      swap(() => flushSync(() => { setRoute(parseRoute(to)); setLvl(levelPage(to)) }), dir)
-      if (!/[?&]lv=/.test(to)) window.scrollTo(0, 0) // '#/?lv=N' (key 0–6, → into a level): Overview scrolls to that level's row
+      // Scroll inside the update: a View Transition runs it later, and Safari drops a scroll made before the new page exists.
+      swap(() => { flushSync(() => { setRoute(parseRoute(to)); setLvl(levelPage(to)) }); if (!/[?&]lv=/.test(to)) window.scrollTo(0, 0) }, dir) // '#/?lv=N' (key 0–6, → into a level): Overview scrolls to that level's row
     }
     addEventListener('hashchange', on)
     return () => removeEventListener('hashchange', on)
