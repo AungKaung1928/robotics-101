@@ -25,3 +25,15 @@ describe('5.6 params scene', () => {
     for (const t of [0, 1.6, 3.2]) expect(paramsScene(t).used).toBe(DEFAULT_SPEED)
   })
 })
+
+describe('5.6 index scene', () => {
+  it('clamping sends the right side (-90 deg) to ray 0 (front); wrapping keeps ray 270', async () => {
+    const { indexScene } = await import('./fieldbeam')
+    const s = indexScene(0)
+    expect(s.asked).toBe(-90)
+    expect(s.clamped).toBe(0)
+    expect(s.wrapped).toBe(270)
+    expect(s.wrong).toBe(true)
+    expect(indexScene(3.5).wrong).toBe(false) // +15 deg: both agree
+  })
+})

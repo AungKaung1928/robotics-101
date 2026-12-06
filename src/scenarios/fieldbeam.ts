@@ -18,3 +18,13 @@ export function paramsScene(t: number) {
   const k = Math.floor(Math.max(0, t) / 1.5) % YAML_SPEEDS.length
   return { yaml: YAML_SPEEDS[k], used: DEFAULT_SPEED, x: 40 + ((Math.max(0, t) * 60) % 240) }
 }
+
+/** 5.6 case 3: the asked ray angle sweeps -90..+30 deg (REP 103: -90 = right) on a scan with angle_min = 0, 1 ray per degree.
+ *  Clamped index = max(0, i) puts every negative angle on ray 0 = front; wrapped index = i mod 360 keeps it on the right. */
+export const RAYS = 360
+export function indexScene(t: number) {
+  const asked = -90 + ((Math.max(0, t) * 30) % 120) // deg, 4 s per sweep
+  const i = Math.round(asked)
+  const clamped = Math.max(0, i), wrapped = ((i % RAYS) + RAYS) % RAYS
+  return { asked, clamped, wrapped, wrong: clamped !== wrapped }
+}

@@ -1,5 +1,5 @@
 import { reducedMotion, useClock } from '../anim/useClock'
-import { D0, beamScene, paramsScene } from './fieldbeam'
+import { D0, beamScene, indexScene, paramsScene } from './fieldbeam'
 
 const WALL_Y = 20
 
@@ -36,6 +36,25 @@ export function FieldParams() {
       <text x={316} y={38} textAnchor="end" className="ff-read">{`node speed: ${s.used}`}</text>
       <line x1={0} y1={90} x2={320} y2={90} className="ff-wall" />
       <circle cx={s.x} cy={76} r={12} className="ff-bot" />
+    </svg>
+  )
+}
+
+/** 5.6 case 3, looping: the asked angle sweeps over the right side; the clamped index stays on the front ray. Reduced motion = asked -90. */
+export function FieldIndex() {
+  const still = reducedMotion()
+  const sec = useClock(!still)
+  const s = indexScene(still ? 0 : sec)
+  const ray = (deg: number) => { const r = (deg * Math.PI) / 180; return { x2: 160 + 45 * Math.cos(r), y2: 55 - 45 * Math.sin(r) } } // up = front, y down in SVG
+  const up = (deg: number) => ray(deg + 90)
+  return (
+    <svg className="side graph ff-scene" viewBox="0 0 320 110" aria-hidden="true" data-lost={s.wrong ? '' : undefined}>
+      <line x1={160} y1={55} {...up(s.asked)} className="ff-beam" strokeDasharray="4 4" />
+      <line x1={160} y1={55} {...up(s.clamped)} className={`ff-beam${s.wrong ? ' lost' : ''}`} />
+      <circle cx={160} cy={55} r={12} className="ff-bot" /><line x1={160} y1={55} x2={160} y2={39} className="ff-head" />
+      <text x={4} y={18} className="ff-read">{`asked ${Math.round(s.asked)}°`}</text>
+      <text x={4} y={100} className="ff-read">{`wrap: ray ${s.wrapped}`}</text>
+      <text x={316} y={100} textAnchor="end" className={s.wrong ? 'ff-lost' : 'ff-read'}>{`clamp: ray ${s.clamped}`}</text>
     </svg>
   )
 }
