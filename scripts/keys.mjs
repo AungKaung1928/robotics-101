@@ -92,16 +92,6 @@ try {
     await until(`page ${hash}`, () => js(`!!document.querySelector('h1') && location.hash === '${hash}'`))
     await sleep(300)
   }
-  // A key's effect lands a frame or two later on a loaded laptop: poll the result (up to 3 s) instead of reading it once.
-  const settle = async (expr, ok) => {
-    let v
-    for (let i = 0; i < 15; i++) {
-      v = await js(expr)
-      if (ok(v)) break
-      await sleep(200)
-    }
-    return v
-  }
   const readout = (k) => `document.querySelector('[data-k="${k}"]')?.textContent`
   await send('Page.enable')
   await send('Runtime.enable')
@@ -128,7 +118,7 @@ try {
   report('then → opens 1.2', /^#\/1\/(?!decide)/.test(l12) ? [] : [`went to ${l12}`])
   await open('#/3/tflab')
   await press('h')
-  const homed = await settle('location.hash', (h) => h === '#/')
+  const homed = await js('location.hash')
   report('key h on a chapter opens the home page', homed === '#/' ? [] : [`went to ${homed}`])
 
   // Arrows inside a slider move the slider, not the chapter; the drag hint goes after the first move.
@@ -136,8 +126,8 @@ try {
   const slider = `document.querySelector('.panel input[type=range]')`
   const before = await js(`(${slider}.focus(), [${slider}.value, document.querySelectorAll('.hint').length].join(' '))`)
   await press('ArrowRight')
+  const after = await js(`[location.hash, ${slider}.value, document.querySelectorAll('.hint').length].join(' ')`)
   const [v0, h0] = before.split(' ')
-  const after = await settle(`[location.hash, ${slider}.value, document.querySelectorAll('.hint').length].join(' ')`, (a) => a.split(' ')[1] !== v0 && a.split(' ')[2] === '0')
   const [hash1, v1, h1] = after.split(' ')
   report('arrow in a slider moves it, keeps the chapter, removes the drag hint', [
     ...(hash1 === '#/scan' ? [] : [`chapter changed to ${hash1}`]),
