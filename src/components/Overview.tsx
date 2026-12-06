@@ -150,7 +150,7 @@ export default function Overview({ t }: { t: Strings }) {
 /** ~1 s glimpse of what the stop's chapter teaches, drawn at the robot (map frame, y up). */
 function StopSkill({ id }: { id: ChapterId }) {
   if (id === 'scan') return <g className="skill skill-scan">{Array.from({ length: 9 }, (_, i) => { const a = (i / 9) * 2 * Math.PI; return <line key={i} x2={1.1 * Math.cos(a)} y2={1.1 * Math.sin(a)} /> })}</g>
-  if (id === 'tf') return <g className="skill skill-tf"><line className="ax-x" x2="0.8" /><line className="ax-y" y2="0.8" /></g>
+  if (id === 'tf') return <g className="skill skill-tf"><line className="ax-x" x2="1.2" /><line className="ax-y" y2="1.2" /></g>
   if (id === 'goal') return <g className="skill skill-goal"><line x1="0.9" y1="0.9" x2="0.25" y2="0.25" /></g>
   if (id === 'costmap' || id === 'grid') return <rect className={`skill skill-${id}`} x="-0.7" y="-0.7" width="1.4" height="1.4" />
   return <circle className="skill skill-ring" r="0.6" />
