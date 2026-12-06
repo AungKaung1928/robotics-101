@@ -1,0 +1,9 @@
+.odom .sq { fill: none; stroke: var(--muted, #888); stroke-width: 3; }
+.odom .trk { fill: none; stroke-width: 2; }
+.odom .trk.wheels { stroke: #e07a1f; }
+.odom .trk.fused { stroke: #2a7de1; }
+.odom .bot { fill: var(--fg, #222); }
+.odom .l-truth { fill: var(--muted, #888); }
+.odom .l-wheels { fill: #e07a1f; }
+.odom .l-fused { fill: #2a7de1; }
+.odom .legend text { font-size: 11px; }
