@@ -1488,8 +1488,8 @@
  },
  "ep/late:lines.0": {
   "status": "pass-alt",
-  "en": "A sensor sends a reading 10 times a second over Wi-Fi. Each message carries header.stamp: when it was measured. Most take 25-40 ms to arrive.",
-  "my": "ဆင်ဆာတစ်ခုက Wi-Fi ကနေ တစ်စက္ကန့်ကို 10 ကြိမ် တန်ဖိုး ပို့ပါတယ်။ message တစ်ခုစီမှာ header.stamp ပါပါတယ်: တိုင်းခဲ့တဲ့ အချိန်ပါ။ အများစုက ရောက်ဖို့ 25-40 ms ကြာပါတယ်။",
+  "en": "A sensor sends a reading 10 times a second over Wi-Fi. Each message carries header.stamp: when it was measured. In this example, most take 25-40 ms to arrive.",
+  "my": "ဆင်ဆာတစ်ခုက Wi-Fi ကနေ တစ်စက္ကန့်ကို 10 ကြိမ် တန်ဖိုး ပို့ပါတယ်။ message တစ်ခုစီမှာ header.stamp ပါပါတယ်: တိုင်းခဲ့တဲ့ အချိန်ပါ။ ဒီဥပမာမှာ အများစုက ရောက်ဖို့ 25-40 ms ကြာပါတယ်။",
   "back": "A sensor sends a value 10 times per second over Wi-Fi. Each message carries header.stamp: the time it was measured. Most take 25-40 ms to arrive."
  },
  "ep/late:lines.1": {

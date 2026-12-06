@@ -101,7 +101,7 @@ export default function TfChapter({ t }: { t: Strings }) {
         </dl>
         <p className="note">{s.driveNote}</p>
         </fieldset>
-        <p className="src">{t.source}: <a href={`${SOURCE_REPO}/blob/main/src/tf_anomaly_detector.cpp#L10-L97`}>tf_anomaly_detector.cpp:10-97</a>, <a href={`${SOURCE_REPO}/blob/main/description/turtlebot3_burger.urdf.xacro#L12-L154`}>turtlebot3_burger.urdf.xacro:12-16, 115-119, 148-154</a>, <a href={`${SOURCE_REPO}/blob/main/config/slam_params.yaml#L47`}>slam_params.yaml:47</a>, <a href="https://www.ros.org/reps/rep-0105.html">REP 105</a></p>
+        <p className="src">{t.source}: <a href={`${SOURCE_REPO}/blob/main/src/tf_anomaly_detector.cpp#L12-L107`}>tf_anomaly_detector.cpp:12-107</a>, <a href={`${SOURCE_REPO}/blob/main/description/turtlebot3_burger.urdf.xacro#L12-L154`}>turtlebot3_burger.urdf.xacro:12-16, 115-119, 148-154</a>, <a href={`${SOURCE_REPO}/blob/main/config/slam_params.yaml#L47`}>slam_params.yaml:47</a>, <a href="https://www.ros.org/reps/rep-0105.html">REP 105</a></p>
       </div>
     </>
   )

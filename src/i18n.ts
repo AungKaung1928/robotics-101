@@ -8,13 +8,13 @@ export const LANG_LABEL: Record<Lang, string> = { en: 'English', ja: 'Japanese',
 
 const en = {
   title: 'Robotics 101',
-  lede: 'One simulated TurtleBot3 in a 10 × 10 m Gazebo arena. Each waypoint is one idea of a mobile robot, with its value from that setup’s ROS 2 Nav2 config.',
+  lede: 'One simulated TurtleBot3 in a 10 × 10 m Gazebo arena. Each waypoint is one idea of a mobile robot, with its value from that setup’s own files (ROS 2 launch, Nav2 and SLAM config, robot description, code).',
   open: 'Open a waypoint',
   startR101: 'Start Robotics 101',
   drag: '← drag me →',
   // Words inside the headline values (content/waypoints.ts); the numbers come from the tracked constants.
   wv: { jump: (m: number) => `jump > ${m} m`, obstacles: (n: number) => `${n} obstacles`, cells: (m: number) => `${m} m cells` },
-  keys: 'Tab moves, Enter opens, H goes home, 0–5 open a level, ← → previous or next chapter, Home/End = top/bottom.',
+  keys: 'Tab moves, Enter opens, H goes home, 0–6 open a level, ← → previous or next chapter, Home/End = top/bottom.',
   stackOf: 'Example project, its own setup:',
   pathNote: 'Patrol path drawn for this page; obstacles and walls from the Gazebo world file.',
   kind: { config: 'config', formula: 'formula', measured: 'measured' },
@@ -24,7 +24,7 @@ const en = {
   levels: {
     heading: 'Levels',
     one: 'Level',
-    names: ['Start here', 'Programming for robots', 'ROS 2 basics', 'A robot that moves by itself', 'Mapping and navigation', 'Robotics software engineer'],
+    names: ['Start here', 'Programming for robots', 'ROS 2 basics', 'A robot that moves by itself', 'Mapping and navigation', 'Robotics software engineer', 'Control and robot arms'],
     soon: 'Coming next',
     ep: 'Engineering Practice',
     epNote: 'optional, outside the levels',
@@ -196,12 +196,12 @@ const en = {
 
 const ja: typeof en = {
   title: 'ロボティクス 101',
-  lede: '10 × 10 m の Gazebo アリーナにシミュレーションの TurtleBot3 が 1 台。各ウェイポイントで移動ロボットの考え方を 1 つずつ扱い、値はその ROS 2 Nav2 設定から取る。',
+  lede: '10 × 10 m の Gazebo アリーナにシミュレーションの TurtleBot3 が 1 台。各ウェイポイントで移動ロボットの考え方を 1 つずつ扱い、値はその構成のファイル（ROS 2 の launch、Nav2・SLAM 設定、ロボット記述、コード）から取る。',
   open: 'ウェイポイントを開く',
   startR101: 'Robotics 101 を始める',
   drag: '← ドラッグ →',
   wv: { jump: (m: number) => `ジャンプ > ${m} m`, obstacles: (n: number) => `障害物 ${n} 個`, cells: (m: number) => `${m} m のセル` },
-  keys: 'Tab で移動、Enter で開く、H でホーム、0–5 でレベル、← → で前/次の章、Home/End でページの上/下。',
+  keys: 'Tab で移動、Enter で開く、H でホーム、0–6 でレベル、← → で前/次の章、Home/End でページの上/下。',
   stackOf: '例のプロジェクト（その環境）：',
   pathNote: '巡回経路はこのページ用の図。障害物と壁は Gazebo のワールドファイルから。',
   kind: { config: '設定値', formula: '式', measured: '実測' },
@@ -211,7 +211,7 @@ const ja: typeof en = {
   levels: {
     heading: 'レベル',
     one: 'レベル',
-    names: ['はじめに', 'ロボットのためのプログラミング', 'ROS 2 の基本', '自分で動くロボット', '地図とナビゲーション', 'ロボットソフトウェアエンジニア'],
+    names: ['はじめに', 'ロボットのためのプログラミング', 'ROS 2 の基本', '自分で動くロボット', '地図とナビゲーション', 'ロボットソフトウェアエンジニア', '制御とロボットアーム'],
     soon: '準備中',
     ep: 'エンジニアリング実践',
     epNote: '任意、レベルの外',

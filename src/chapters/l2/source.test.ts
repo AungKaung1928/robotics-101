@@ -17,8 +17,8 @@ const show = (file: string) => spawnSync('git', ['-C', REPO!, 'show', `origin/ma
 const XACRO = 'description/turtlebot3_burger.urdf.xacro', DET = 'src/tf_anomaly_detector.cpp'
 
 const CITES: [string, number, RegExp, number][] = [
-  [DET, 11, /declare_parameter\("max_position_jump", ([\d.]+)\)/, DEFAULT],
-  [DET, 26, /milliseconds\((\d+)\)/, CHECK_MS],
+  [DET, 13, /declare_parameter\("max_position_jump", ([\d.]+)\)/, DEFAULT],
+  [DET, 32, /milliseconds\((\d+)\)/, CHECK_MS],
   [XACRO, 146, /<wheel_separation>([\d.]+)</, WHEEL_SEP],
   [XACRO, 147, /<wheel_radius>([\d.]+)</, WHEEL_R],
   [XACRO, 149, /<max_linear_acceleration>([\d.]+)</, MAX_ACC],

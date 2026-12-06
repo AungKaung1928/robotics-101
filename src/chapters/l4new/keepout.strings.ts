@@ -1,0 +1,43 @@
+/** Chapter 4.5 text, EN + JA, same keys. Burmese: English per string until lane my adds src/i18n/my JSON. */
+export const KEEPOUT_STRINGS = {
+  en: {
+    title: 'Keepout zones',
+    learn: 'You will learn: a map can say "never drive here" even where the floor is empty: stairs, a wet floor, a doorway people use. A keepout zone turns those free cells into walls for the planner.',
+    lines: [
+      'The planner treats keepout cells exactly like obstacles (lethal cost), so the path bends around them.',
+      'If the zone cuts the room in two, there is no path at all: planning fails and, after its recovery tries, Nav2 aborts the goal.',
+      'Way 1 (this course\'s repo): a small costmap layer sets a rectangle of cells to LETHAL_OBSTACLE in updateCosts.',
+      'Way 2 (stock Nav2): draw the zone black on a copy of the map image (the filter mask); a map_server publishes it, a costmap_filter_info_server (type 0 = keepout) says how to read it, and the costmap loads the plugin nav2_costmap_2d::KeepoutFilter.',
+    ],
+    paint: 'Paint keepout cells: click a cell, or move the cursor with the arrow keys and press Enter.',
+    grid: 'Map grid, cursor at',
+    clear: 'Clear all', reset: 'Reset example',
+    pathLen: 'path cells', legend: 'planned path', zone: 'keepout cells', noPath: 'no path: goal aborted',
+    captionOk: 'Planned path: around every keepout cell', captionNo: 'No path: the keepout zone blocks every way',
+    challenge: 'Challenge: the robot must go from A to B. The short straight line crosses a keepout box, with free floor above and below it. Which path does the planner return?',
+    choices: ['around the box', 'straight through the box', 'no path'],
+    solved: 'Solved:', notYet: 'Not yet:',
+    why: 'Keepout cells are lethal to the planner, like a wall; free floor around the box still exists, so it goes around.',
+    modelNote: 'Model: 4-neighbour grid search on cells; the real planner works on the costmap in metres.',
+  },
+  ja: {
+    title: '進入禁止ゾーン',
+    learn: '学ぶこと: 床が空いていても、地図で「ここは走らない」と決められます(階段、濡れた床、人が通るドア)。進入禁止ゾーンは、その空きセルをプランナーにとって壁に変えます。',
+    lines: [
+      'プランナーは禁止セルを障害物(致命コスト)と同じに扱うので、経路はそれを避けて曲がります。',
+      'ゾーンが部屋を2つに分けると経路がなく計画が失敗し、リカバリーの後で Nav2 はゴールを中断(abort)します。',
+      '方法1(このコースのリポジトリ): 小さなコストマップレイヤーが updateCosts で長方形のセルを LETHAL_OBSTACLE にします。',
+      '方法2(標準の Nav2): 地図画像のコピーにゾーンを黒で描き(フィルターマスク)、map_server が配信し、costmap_filter_info_server(type 0 = 進入禁止)が読み方を伝え、コストマップがプラグイン nav2_costmap_2d::KeepoutFilter を読み込みます。',
+    ],
+    paint: '禁止セルを塗る: セルをクリック、または矢印キーでカーソルを動かして Enter。',
+    grid: '地図グリッド、カーソル位置',
+    clear: 'すべて消す', reset: '例に戻す',
+    pathLen: '経路のセル数', legend: '計画された経路', zone: '禁止セル数', noPath: '経路なし: ゴール中断',
+    captionOk: '計画された経路: 禁止セルをすべて避ける', captionNo: '経路なし: 禁止ゾーンがすべての道をふさぐ',
+    challenge: '問題: ロボットは A から B へ行きます。短い直線は禁止ボックスを横切り、その上下には空いた床があります。プランナーが返す経路は?',
+    choices: ['ボックスを回り込む', 'ボックスをまっすぐ通る', '経路なし'],
+    solved: '正解:', notYet: 'まだ:',
+    why: '禁止セルはプランナーにとって壁と同じ致命コスト。ボックスの周りに空いた床があるので回り込みます。',
+    modelNote: 'モデル: セル上の4近傍グリッド探索。実際のプランナーはメートル単位のコストマップ上で動きます。',
+  },
+}

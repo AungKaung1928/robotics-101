@@ -5,9 +5,11 @@ import { CallbackChapter, ClosestChapter, CppChapter, DecideChapter, LEVEL1_CHAP
 import { TFLAB_META, TfLabChapter, WALL_META, WallChapter } from '../chapters/l3'
 import { PATROL_META, PatrolChapter } from '../chapters/l4'
 import { AMCL_META, AmclChapter, CALIB_META, CalibChapter, ODOM_META, OdomChapter } from '../chapters/l4loc'
+import { KEEPOUT_META, KeepoutChapter, PATHPLAN_META, PathplanChapter, BT_META, BtChapter } from '../chapters/l4new'
 import { BfsChapter, EP_CHAPTERS, LateChapter } from '../chapters/ep'
 import { CiChapter, DebugChapter, LEVEL5_CHAPTERS, PortChapter } from '../chapters/l5'
 import { ActionsChapter, DriveChapter, LEVEL2_CHAPTERS, MsgTypesChapter, NodesChapter, ParamsChapter, TopicsChapter, WsChapter } from '../chapters/l2'
+import { ArmChapter, LEVEL6_CHAPTERS, MoveitChapter, PidChapter } from '../chapters/l6'
 import { FieldfailChapter, LEVEL5B_CHAPTERS, LifecycleChapter, QosChapter } from '../chapters/l5b'
 import { STRINGS, type Strings } from '../i18n'
 import { CHAPTER_ICON } from '../icons'
@@ -17,7 +19,7 @@ const existing = (level: number, ids: ChapterId[]): ChapterMeta[] =>
   ids.map((id) => ({ id, level, titleEn: STRINGS.en.chapters[id], titleJa: STRINGS.ja.chapters[id], icon: CHAPTER_ICON[id] }))
 
 /**
- * Levels 0-5 in reading order (research curriculum, zero experience → robotics software engineer).
+ * Levels 0-6 in reading order (research curriculum, zero experience → robotics software engineer).
  * A level with no chapters shows as 'coming next' on the map (Overview.tsx).
  */
 export const LEVELS: ChapterMeta[][] = [
@@ -25,18 +27,20 @@ export const LEVELS: ChapterMeta[][] = [
   LEVEL1_CHAPTERS,
   LEVEL2_CHAPTERS,
   [...existing(3, ['scan']), { ...WALL_META }, ...existing(3, ['tf']), { ...TFLAB_META }, ...existing(3, ['detect']), { ...CALIB_META }],
-  [...existing(4, ['grid']), { ...ODOM_META }, { ...AMCL_META }, ...existing(4, ['costmap', 'goal']), { ...PATROL_META }, ...existing(4, ['bringup'])],
+  [...existing(4, ['grid']), { ...ODOM_META }, { ...AMCL_META }, ...existing(4, ['costmap']), { ...KEEPOUT_META }, { ...PATHPLAN_META }, { ...BT_META }, ...existing(4, ['goal']), { ...PATROL_META }, ...existing(4, ['bringup'])],
   [...LEVEL5_CHAPTERS, ...LEVEL5B_CHAPTERS],
+  LEVEL6_CHAPTERS,
 ]
 
 /** Bodies of the new-level chapters (the 7 patrol chapters keep their own routes in App). */
 export const LEVEL_BODY: Record<string, ComponentType<{ t: Strings }>> = {
   meet: MeetChapter, move: MoveChapter, sense: SenseChapter, think: ThinkChapter, act: ActChapter, simwhat: SimwhatChapter, simpick: SimpickChapter,
   loop: LoopChapter, pipe: PipeChapter, tools: ToolsChapter, ros: RosChapter, scope: ScopeChapter, decide: DecideChapter, closest: ClosestChapter, callback: CallbackChapter, cpp: CppChapter, shell: ShellChapter,
-  bfs: BfsChapter, late: LateChapter, tflab: TfLabChapter, wall: WallChapter, patrol: PatrolChapter, odom: OdomChapter, amcl: AmclChapter, calib: CalibChapter,
+  bfs: BfsChapter, late: LateChapter, tflab: TfLabChapter, wall: WallChapter, patrol: PatrolChapter, odom: OdomChapter, amcl: AmclChapter, calib: CalibChapter, keepout: KeepoutChapter, pathplan: PathplanChapter, bt: BtChapter,
   nodes: NodesChapter, topics: TopicsChapter, msgtypes: MsgTypesChapter, actions: ActionsChapter, params: ParamsChapter, ws: WsChapter, drive: DriveChapter,
   port: PortChapter, ci: CiChapter, debug: DebugChapter,
   qos: QosChapter, lifecycle: LifecycleChapter, fieldfail: FieldfailChapter,
+  pid: PidChapter, arm: ArmChapter, moveit: MoveitChapter,
 }
 
 export type LevelPage = { meta: ChapterMeta; num: string; prev: ChapterMeta | null; next: ChapterMeta | null }
@@ -85,7 +89,7 @@ export function chainIndex(hash: string): number | null {
   return k < 0 ? null : k
 }
 
-/** Page for a key press: H home; 0–5 that level's first chapter (2 → 2.1); ← / → one step along readingChain(); anything else → null. */
+/** Page for a key press: H home; 0–6 that level's first chapter (2 → 2.1); ← / → one step along readingChain(); anything else → null. */
 export function keyPage(key: string, hash: string): string | null {
   if (key === 'h' || key === 'H') return '' // home page from anywhere
   if (/^[0-9]$/.test(key)) { const c = LEVELS[Number(key)]?.[0]; return c ? `${key}/${c.id}` : null }
