@@ -13,3 +13,15 @@ export const TOUR: ChapterId[] = [...CHAPTERS].sort((a, b) => {
   const [la, ia] = courseKey(a), [lb, ib] = courseKey(b)
   return la - lb || ia - ib
 })
+
+export const DRIVE_S = 4, DWELL_S = 1.5
+
+/** Robot on the tour at time `sec`: drives DRIVE_S to the next stop, then shows that stop's skill for DWELL_S. `stop` = tour index it stands at (or last reached). */
+export function tourPose(sec: number, pts: { x: number; y: number }[]): { x: number; y: number; stop: number; dwell: boolean } {
+  const leg = DRIVE_S + DWELL_S, n = pts.length
+  const k = Math.floor(sec / leg), into = sec - k * leg
+  const from = pts[k % n], to = pts[(k + 1) % n]
+  if (into >= DRIVE_S) return { x: to.x, y: to.y, stop: (k + 1) % n, dwell: true }
+  const f = into / DRIVE_S
+  return { x: from.x + (to.x - from.x) * f, y: from.y + (to.y - from.y) * f, stop: k % n, dwell: false }
+}

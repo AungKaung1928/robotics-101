@@ -8,7 +8,8 @@ import { EP_CHAPTERS } from '../chapters/ep'
 import { courseNum } from '../content/levels'
 import { LEVEL0_GROUPS } from '../chapters/l0'
 import { LEVELS } from '../content/levels'
-import { TOUR } from '../content/homeTour'
+import { TOUR, tourPose } from '../content/homeTour'
+import { reducedMotion, useClock } from '../anim/useClock'
 import { readProgress } from '../lib/progress'
 import Arena from './Arena'
 import { store } from '../lib/store'
@@ -18,6 +19,11 @@ const HAS_EXTRA = new Set(['meet', 'scan', 'grid', 'tflab', 'patrol', 'port', 'd
 
 export default function Overview({ t }: { t: Strings }) {
   const [peek, setPeek] = useState<ChapterId>(TOUR[0])
+  const [held, setHeld] = useState(false) // the reader points at / focuses a stop: the card is theirs, the robot waits
+  const [still] = useState(reducedMotion)
+  const pose = tourPose(useClock(!held && !still), TOUR.map((c) => WAYPOINTS[CHAPTERS.indexOf(c)]))
+  const at = TOUR[pose.stop]
+  useEffect(() => { if (!held && !still) setPeek(at) }, [at, held, still])
   const [done] = useState(() => readProgress(store).completed)
   const VALUE = waypointValues(t.wv)
   useLayoutEffect(() => { // long titles (Burmese at 390 px) would cross the map frame: shrink that label about its anchor until it fits
@@ -65,7 +71,8 @@ export default function Overview({ t }: { t: Strings }) {
     )
     return (
       <a key={c} href={`#/${c}`} aria-label={`${courseNum(c)?.num}. ${t.chapters[c]}`} className={c === peek ? 'is-peek' : undefined}
-        onMouseEnter={() => setPeek(c)} onFocus={() => setPeek(c)}>{body}</a>
+        onMouseEnter={() => { setHeld(true); setPeek(c) }} onFocus={() => { setHeld(true); setPeek(c) }}
+        onMouseLeave={() => setHeld(false)} onBlur={() => setHeld(false)}>{body}</a>
     )
   })
   const chip = (c: (typeof LEVELS)[number][number], n: number, i: number) => (
@@ -129,10 +136,22 @@ export default function Overview({ t }: { t: Strings }) {
       </div>
       <Arena label={t.open} overlay={labels} role="group" names={false}>
         <path className="patrol" d={path} />
-        <circle className="patrol-bot" r="0.22" style={{ offsetPath: `path('${path}')` }} aria-hidden="true" />
+        <g className="patrol-bot" transform={`translate(${pose.x} ${pose.y})`} aria-hidden="true">
+          {pose.dwell && <StopSkill id={at} />}
+          <circle r="0.22" />
+        </g>
       </Arena>
     </main>
     {map}
     </>
   )
+}
+
+/** ~1 s glimpse of what the stop's chapter teaches, drawn at the robot (map frame, y up). */
+function StopSkill({ id }: { id: ChapterId }) {
+  if (id === 'scan') return <g className="skill skill-scan">{Array.from({ length: 9 }, (_, i) => { const a = (i / 9) * 2 * Math.PI; return <line key={i} x2={1.1 * Math.cos(a)} y2={1.1 * Math.sin(a)} /> })}</g>
+  if (id === 'tf') return <g className="skill skill-tf"><line className="ax-x" x2="0.8" /><line className="ax-y" y2="0.8" /></g>
+  if (id === 'goal') return <g className="skill skill-goal"><line x1="0.9" y1="0.9" x2="0.25" y2="0.25" /></g>
+  if (id === 'costmap' || id === 'grid') return <rect className={`skill skill-${id}`} x="-0.7" y="-0.7" width="1.4" height="1.4" />
+  return <circle className="skill skill-ring" r="0.6" />
 }
