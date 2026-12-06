@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { tick, type BtNode, type Status } from './bt'
+import { runTree } from './BtChapter'
 
 const act = (id: string, run: () => Status): BtNode => ({ kind: 'action', id, run })
 
@@ -27,5 +28,13 @@ describe('behavior tree tick', () => {
     const trace: [string, Status][] = []
     expect(tick(tree, trace)).toBe('FAILURE')
     expect(trace.filter((t) => t[0] === 'Spin').length).toBe(2)
+  })
+})
+
+describe('chapter tree', () => {
+  // tick() keeps no memory of a RUNNING child (it acts like BT.CPP ReactiveSequence). The page calls the node a Sequence,
+  // which is only true while no leaf returns RUNNING: then both re-tick the same children in the same order.
+  it('no node of the 4.7 tree ever returns RUNNING, blocked or not', () => {
+    for (const blocked of [false, true]) expect(runTree(blocked).filter(([, s]) => s === 'RUNNING')).toEqual([])
   })
 })
