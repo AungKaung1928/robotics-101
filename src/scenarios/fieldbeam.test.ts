@@ -16,3 +16,12 @@ describe('5.6 beam scene', () => {
     expect(beamScene(1.3 + PERIOD).yaw).toBeCloseTo(beamScene(1.3).yaw)
   })
 })
+
+describe('5.6 params scene', () => {
+  it('the file value changes but the speed the node uses never does', async () => {
+    const { paramsScene, DEFAULT_SPEED } = await import('./fieldbeam')
+    const yamls = new Set([0, 1.6, 3.2].map((t) => paramsScene(t).yaml))
+    expect(yamls.size).toBe(3)
+    for (const t of [0, 1.6, 3.2]) expect(paramsScene(t).used).toBe(DEFAULT_SPEED)
+  })
+})
