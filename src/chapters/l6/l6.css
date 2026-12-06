@@ -1,0 +1,17 @@
+.pid-plot { width: 100%; max-width: 420px; }
+.pid-target { stroke: currentColor; stroke-dasharray: 6 4; opacity: .6; }
+.pid-axis { stroke: currentColor; opacity: .3; }
+.pid-speed { fill: none; stroke: var(--accent, #2a7de1); stroke-width: 2.5; }
+.pid-gain { display: block; margin: .3rem 0; }
+.pid-gain input { width: 100%; max-width: 280px; display: block; }
+.arm-fig { width: 100%; max-width: 420px; }
+.arm-reach { fill: none; stroke: currentColor; stroke-dasharray: 4 4; opacity: .35; }
+.arm-link { stroke: var(--accent, #2a7de1); stroke-width: 8; stroke-linecap: round; }
+.arm-joint { fill: currentColor; }
+.arm-target { fill: #2a9d55; }
+.arm-target.out { fill: #d64545; }
+.mv-box { fill: #d64545; opacity: .7; }
+.mv-panel { fill: none; stroke: currentColor; opacity: .3; }
+.mv-a { stroke: #2a7de1; stroke-width: 1; opacity: .7; }
+.mv-b { stroke: #e18a2a; stroke-width: 1; opacity: .7; }
+.mv-path { fill: none; stroke: #2a9d55; stroke-width: 2.5; }
