@@ -5,3 +5,7 @@
 .kocursor { fill: none; stroke: var(--accent, #2563eb); stroke-width: 2; pointer-events: none; }
 .komap .route { fill: none; stroke: var(--accent, #2563eb); stroke-width: 3; pointer-events: none; }
 .komap .bot, .komap .legend { pointer-events: none; }
+.kocell.seen { fill: #93c5fd; }
+.kocell.inflated { fill: #fde68a; }
+.ppmap { max-width: 100%; }
+.ppmap .route { fill: none; stroke: var(--accent, #2563eb); stroke-width: 3; }

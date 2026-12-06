@@ -71,7 +71,8 @@ const ROUTES = [
   { hash: '#/grid/7', readouts: ['known'], equals: { scans: '7' }, moreThan: { known: ['#/grid', 'known'] } },
   { hash: '#/costmap', readouts: ['cost', 'edge', 'smooth'], equals: { window: '3 × 3 m = 3,600', ladder: '3.5&nbsp;→ 3.0&nbsp;→ 2.5&nbsp;→ 1.5&nbsp;m' }, has: ['class="pathline"', 'data-k="grow"', 'data-k="ripple"'] }, // ladder as dumped HTML (no-break spaces serialize as &nbsp;); older chapters: dots + Level 0 link + intro line; ripple = the inflation scene's caption
   { hash: '#/4/keepout', has: ['class="side graph komap"', 'data-k="zone">6<', 'data-k="pathlen"', 'keepout_layer.cpp:56-87'] },
-  { hash: '#/4/patrol', has: ['class="num">4.5<', 'class="side graph patrolmap"', 'data-k="skipped"', 'data-k="sleep"', 'data-k="pathfollow-readout"', 'data-k="pathfollow-3d-toggle"'] }, // counts depend on the play position; patrol.test pins them
+  { hash: '#/4/pathplan', has: ['class="side graph ppmap"', 'data-k="visited"', 'nav2_params.yaml:153-156'] },
+  { hash: '#/4/patrol', has: ['class="num">4.6<', 'class="side graph patrolmap"', 'data-k="skipped"', 'data-k="sleep"', 'data-k="pathfollow-readout"', 'data-k="pathfollow-3d-toggle"'] }, // counts depend on the play position; patrol.test pins them
   { hash: '#/goal', readouts: ['tick', 'drive', 'time', 'ticks', 'cmdhz'], equals: { time: '14.4 s', timeaccel: '14.5 s', yaw: '0.25 rad = 14.3°', progress: '1.9 s', planner: 'NavFn · Dijkstra', recover: 'spin · backup · wait' } },
 ]
 const JA_TEXT = /[぀-ヿ一-龯]/
