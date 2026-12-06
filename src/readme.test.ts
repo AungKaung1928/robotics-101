@@ -15,8 +15,8 @@ describe('README numbers match the code', () => {
     const edge = inflationCost(NAV2.inflationRadius, NAV2.costScaling, NAV2.robotRadius, NAV2.inflationRadius)
     expect(README).toContain(`${edge} at the ${NAV2.inflationRadius} m edge`)
   })
-  it('grid cells at his resolution', () => {
-    expect(README).toContain(`${cellCount(10, SLAM_RESOLUTION).toLocaleString('en-US')} at his ${SLAM_RESOLUTION} m`)
+  it('grid cells at the map resolution', () => {
+    expect(README).toContain(`${cellCount(10, SLAM_RESOLUTION).toLocaleString('en-US')} at ${SLAM_RESOLUTION} m`)
   })
   it('distance per control tick', () => {
     expect(README).toContain(`${((NAV2.maxVelX / NAV2.controllerHz) * 100).toFixed(1)} cm per ${NAV2.controllerHz} Hz control tick`)
