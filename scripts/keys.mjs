@@ -122,6 +122,7 @@ try {
   const slider = `document.querySelector('.panel input[type=range]')`
   const before = await js(`(${slider}.focus(), [${slider}.value, document.querySelectorAll('.hint').length].join(' '))`)
   await press('ArrowRight')
+  await sleep(200) // let React apply the input event before reading (failed once under load at 6b67bed, passed at 6a60abb)
   const after = await js(`[location.hash, ${slider}.value, document.querySelectorAll('.hint').length].join(' ')`)
   const [v0, h0] = before.split(' ')
   const [hash1, v1, h1] = after.split(' ')
