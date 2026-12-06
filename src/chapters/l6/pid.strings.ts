@@ -3,7 +3,7 @@ export const PID_STRINGS = {
   en: {
     title: 'PID control: holding the speed you asked for',
     learn: 'You will: tune P, I and D on one wheel, watch the measured speed chase the target, and find which term removes the error left on a slope.',
-    point: 'error = target − measured. P pushes by the error now. I adds up past error, so a small steady error keeps growing its push until it is gone. D reacts to how fast the error changes and calms overshoot.',
+    point: 'error = target − measured. P pushes by the error now. I adds up past error, so a small steady error keeps growing its push until it is gone. D reacts to how fast the error changes: a little D calms overshoot, too much D (with the 30 ms command delay) makes it shake.',
     plot: 'Wheel speed: dashed = target, solid = measured',
     gains: 'Gains (arrow keys move a slider)',
     presets: { ponly: 'P only', toomuchp: 'Too much P', tuned: 'Tuned' },
@@ -19,7 +19,7 @@ export const PID_STRINGS = {
   ja: {
     title: 'PID 制御：指示した速度を保つ',
     learn: 'この章で：1 つの車輪で P・I・D を調整し、測った速度が目標を追う様子を見て、坂で残る誤差を消す項を見つける。',
-    point: '誤差 = 目標 − 測定値。P は今の誤差に比例して押す。I は過去の誤差を足し続けるので、小さな誤差が残る限り押す力が増え、誤差が消える。D は誤差の変化の速さに反応し、行き過ぎを抑える。',
+    point: '誤差 = 目標 − 測定値。P は今の誤差に比例して押す。I は過去の誤差を足し続けるので、小さな誤差が残る限り押す力が増え、誤差が消える。D は誤差の変化の速さに反応する。少しの D は行き過ぎを抑えるが、D が大きすぎると（30 ms の指令遅れのため）振動する。',
     plot: '車輪の速度：破線 = 目標、実線 = 測定値',
     gains: 'ゲイン（矢印キーでスライダーを動かす）',
     presets: { ponly: 'P だけ', toomuchp: 'P が大きすぎ', tuned: '調整済み' },
