@@ -2,7 +2,7 @@
 // each scan (4 beams: +x, +y, -x, -y) scores them against the map, low-variance
 // resampling keeps the good ones, and a few random particles are injected each step
 // so a kidnapped robot is found again (the "augmented MCL" idea behind nav2_amcl's
-// recovery_alpha_slow / recovery_alpha_fast).
+// recovery_alpha_slow / recovery_alpha_fast, which Nav2 defaults to 0.0 = off).
 import { rng } from './odom'
 
 // '#' = wall, '.' = free. Asymmetric on purpose: symmetric rooms have look-alike spots.

@@ -4,7 +4,7 @@ export const CALIB_STRINGS = {
     title: 'Sensor calibration: making the camera and the laser agree',
     learn: 'You will learn: the two kinds of calibration, and why a few centimetres of error put detections in the wrong place.',
     lines: [
-      'Intrinsic: the camera\'s own lens numbers (focal length, image centre, distortion). Found once with a checkerboard (ROS 2 camera_calibration, OpenCV calibrateCamera) and stored in camera_info.',
+      'Intrinsic: the camera\'s own lens numbers (focal length, image centre, distortion). Found once with a checkerboard (ROS 2 camera_calibration, OpenCV calibrateCamera) ; the camera driver then publishes them on camera_info.',
       'Extrinsic: where the camera sits relative to the laser and base_link. It is a fixed transform in the TF tree (chapter 3.3), for example from static_transform_publisher.',
       'The orange dots are the laser hits on the box, drawn into the camera image with your extrinsic guess. Move the sliders until they sit on the box.',
     ],
@@ -19,7 +19,7 @@ export const CALIB_STRINGS = {
     title: 'センサのキャリブレーション:カメラとレーザーを一致させる',
     learn: '学ぶこと:2種類のキャリブレーションと、数センチの誤差で検出が間違った場所になる理由。',
     lines: [
-      '内部パラメータ:カメラ自身のレンズの数値(焦点距離、画像中心、歪み)。チェッカーボードで一度求め(ROS 2 camera_calibration、OpenCV calibrateCamera)、camera_info に保存する。',
+      '内部パラメータ:カメラ自身のレンズの数値(焦点距離、画像中心、歪み)。チェッカーボードで一度求め(ROS 2 camera_calibration、OpenCV calibrateCamera)、カメラドライバがその値を camera_info に配信する。',
       '外部パラメータ:カメラがレーザーや base_link に対してどこにあるか。TFツリー(3.3章)の固定の変換で、例えば static_transform_publisher で配信する。',
       'オレンジの点は箱に当たったレーザーを、あなたの外部パラメータの推測でカメラ画像に描いたもの。点が箱に重なるまでスライダーを動かそう。',
     ],

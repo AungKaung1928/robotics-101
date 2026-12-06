@@ -45,7 +45,7 @@ export default function CalibChapter({ t }: { t: Strings }) {
           ))}
         </p>
         {pick && <p className={`verdict ${pick === CHECK.answer ? 'ok' : 'no'}`} data-k="check" aria-live="polite">{pick === CHECK.answer ? '✓ ' + s.right : s.wrong}</p>}
-        <p className="src">{t.source}: <a href="https://docs.ros.org/en/humble/p/camera_calibration/">ROS 2: camera_calibration</a> · <a href="https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html">OpenCV: camera calibration</a> · <a href="https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Static-Broadcaster-Py.html">static transforms</a></p>
+        <p className="src">{t.source}: <a href="https://docs.ros.org/en/jazzy/p/camera_calibration/doc/index.html">ROS 2 (Jazzy docs): camera_calibration</a> · <a href="https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html">OpenCV: camera calibration</a> · <a href="https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Static-Broadcaster-Py.html">static transforms</a></p>
       </div>
     </>
   )
