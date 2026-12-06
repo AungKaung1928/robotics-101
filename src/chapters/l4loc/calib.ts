@@ -36,4 +36,19 @@ export function undistort(rd: number, k1: number): number {
   return r
 }
 
+export const K1 = -0.12 // barrel distortion strength for the demo grid (made-up, not a real lens)
+
+/** Grid line points as the lens shows them (bent), or after undistort() with the intrinsics (straight again). */
+export function gridLine(x0: number | null, y0: number | null, fixed: boolean, k1 = K1, n = 13): [number, number][] {
+  return Array.from({ length: n }, (_, i) => {
+    const t = -1 + (2 * i) / (n - 1)
+    const x = x0 ?? t, y = y0 ?? t * 0.75
+    const r = Math.hypot(x, y), rd = distort(r, k1), k = r === 0 ? 1 : rd / r
+    const xd = x * k, yd = y * k
+    if (!fixed) return [xd, yd]
+    const ru = undistort(rd, k1), ku = rd === 0 ? 1 : ru / rd
+    return [xd * ku, yd * ku]
+  })
+}
+
 export const CHECK = { options: ['intrinsic', 'extrinsic'] as const, answer: 'extrinsic' as const }

@@ -77,9 +77,10 @@ try {
   const js = async (expr) => (await send('Runtime.evaluate', { expression: expr, returnByValue: true })).result.value
   const KEYS = { ArrowRight: 39, ArrowLeft: 37, Tab: 9, Enter: 13, 5: 53, h: 72 }
   const press = async (key) => {
-    for (const type of ['rawKeyDown', 'keyUp']) {
+    // Enter must be keyDown with text: rawKeyDown sends no keypress, so a native button would not activate.
+    for (const type of [key === 'Enter' ? 'keyDown' : 'rawKeyDown', 'keyUp']) {
       const code = /^\d$/.test(key) ? `Digit${key}` : /^[a-z]$/.test(key) ? `Key${key.toUpperCase()}` : key
-      await send('Input.dispatchKeyEvent', { type, key, code, text: /^(\d|[a-z])$/.test(key) && type === 'rawKeyDown' ? key : undefined, windowsVirtualKeyCode: KEYS[key], nativeVirtualKeyCode: KEYS[key] })
+      await send('Input.dispatchKeyEvent', { type, key, code, text: type === 'keyUp' ? undefined : key === 'Enter' ? '\r' : /^(\d|[a-z])$/.test(key) ? key : undefined, windowsVirtualKeyCode: KEYS[key], nativeVirtualKeyCode: KEYS[key] })
     }
     await sleep(150)
   }
@@ -196,7 +197,7 @@ try {
   const zone = await js(`document.querySelector('[data-k="zone"]').textContent`)
   const koHash = await js('location.hash')
   report('keepout: Enter on the focused map paints one cell (6 → 7), arrow there keeps the chapter', zone === '7' && koHash === '#/4/keepout' ? [] : [`zone ${zone}, hash ${koHash}`])
-  // 4.2 odometry, 4.3 AMCL, 3.6 calibration: a real mouse click on the right check option shows the green verdict.
+  // 4.2 odometry, 4.3 AMCL, 3.6 calibration: a real mouse click, and Enter, on the right check option shows the green verdict.
   for (const [hash, i] of [['#/4/odom', 2], ['#/4/amcl', 1], ['#/3/calib', 1]]) {
     await open(hash)
     await until(`${hash} check buttons`, () => js(`document.querySelectorAll('.break[aria-pressed]').length > ${i}`))
@@ -205,6 +206,13 @@ try {
     await sleep(200)
     const v = await js(`document.querySelector('[data-k="check"]')?.className ?? 'none'`)
     report(`${hash}: click the right check option → green verdict`, v.includes('ok') ? [] : [`verdict class ${v}`])
+    // Keyboard: fresh page, focus the same option, Enter picks it.
+    await open(hash)
+    await until(`${hash} check buttons`, () => js(`document.querySelectorAll('.break[aria-pressed]').length > ${i}`))
+    await js(`document.querySelectorAll('.break[aria-pressed]')[${i}].focus()`)
+    await press('Enter')
+    const k = await js(`document.querySelector('[data-k="check"]')?.className ?? 'none'`)
+    report(`${hash}: Enter on the right check option → green verdict`, k.includes('ok') ? [] : [`verdict class ${k}`])
   }
 
   // Overview: hovering the map dot of 3.1 shows its preview.

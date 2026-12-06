@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BOX_HITS, CHECK, CX, FX, GOOD_PX, TRUE_EXT, distort, error, project, undistort } from './calib'
+import { BOX_HITS, CHECK, CX, FX, GOOD_PX, TRUE_EXT, distort, error, gridLine, project, undistort } from './calib'
 
 describe('3.6 calibration', () => {
   it('the true extrinsic gives 0 error', () => {
@@ -25,5 +25,16 @@ describe('3.6 calibration', () => {
   })
   it('check answer: extrinsic', () => {
     expect(CHECK.answer).toBe('extrinsic')
+  })
+})
+
+describe('3.6 checkerboard panel', () => {
+  const dev = (pts: [number, number][]) => Math.max(...pts.map((q) => Math.abs(q[0] - pts[0][0])))
+  it('the lens bends a vertical edge line; applying the intrinsics makes it straight again', () => {
+    expect(dev(gridLine(0.75, null, false))).toBeGreaterThan(0.03)
+    expect(dev(gridLine(0.75, null, true))).toBeLessThan(1e-6)
+  })
+  it('the centre line stays straight even through the lens', () => {
+    expect(dev(gridLine(0, null, false))).toBeLessThan(1e-9)
   })
 })

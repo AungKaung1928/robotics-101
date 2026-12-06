@@ -15,3 +15,5 @@
 .calib .box { fill: #c9b48a; }
 .calib .dot { fill: #e07a1f; }
 .calib .cap { font-size: 14px; }
+.calib.grid { max-width: 320px; margin-top: 8px; }
+.calib.grid polyline { fill: none; stroke: #3a4a5c; stroke-width: 0.02; }
