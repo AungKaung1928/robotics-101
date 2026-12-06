@@ -7,3 +7,7 @@
 .odom .l-wheels { fill: #e07a1f; }
 .odom .l-fused { fill: #2a7de1; }
 .odom .legend text { font-size: 11px; }
+.amcl .wall { fill: var(--muted, #888); }
+.amcl .pt { fill: #2a7de1; opacity: 0.6; }
+.amcl .bot { fill: #e07a1f; }
+.amcl .cap { font-size: 12px; }
