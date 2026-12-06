@@ -77,9 +77,10 @@ try {
   const js = async (expr) => (await send('Runtime.evaluate', { expression: expr, returnByValue: true })).result.value
   const KEYS = { ArrowRight: 39, ArrowLeft: 37, Tab: 9, Enter: 13, 5: 53, h: 72 }
   const press = async (key) => {
-    for (const type of ['rawKeyDown', 'keyUp']) {
+    // Enter must be keyDown with text: rawKeyDown sends no keypress, so a native button would not activate.
+    for (const type of [key === 'Enter' ? 'keyDown' : 'rawKeyDown', 'keyUp']) {
       const code = /^\d$/.test(key) ? `Digit${key}` : /^[a-z]$/.test(key) ? `Key${key.toUpperCase()}` : key
-      await send('Input.dispatchKeyEvent', { type, key, code, text: /^(\d|[a-z])$/.test(key) && type === 'rawKeyDown' ? key : undefined, windowsVirtualKeyCode: KEYS[key], nativeVirtualKeyCode: KEYS[key] })
+      await send('Input.dispatchKeyEvent', { type, key, code, text: type === 'keyUp' ? undefined : key === 'Enter' ? '\r' : /^(\d|[a-z])$/.test(key) ? key : undefined, windowsVirtualKeyCode: KEYS[key], nativeVirtualKeyCode: KEYS[key] })
     }
     await sleep(150)
   }
@@ -90,16 +91,6 @@ try {
     await send('Page.navigate', { url: BASE + hash })
     await until(`page ${hash}`, () => js(`!!document.querySelector('h1') && location.hash === '${hash}'`))
     await sleep(300)
-  }
-  // A key's effect lands a frame or two later on a loaded laptop: poll the result (up to 3 s) instead of reading it once.
-  const settle = async (expr, ok) => {
-    let v
-    for (let i = 0; i < 15; i++) {
-      v = await js(expr)
-      if (ok(v)) break
-      await sleep(200)
-    }
-    return v
   }
   const readout = (k) => `document.querySelector('[data-k="${k}"]')?.textContent`
   await send('Page.enable')
@@ -127,7 +118,7 @@ try {
   report('then → opens 1.2', /^#\/1\/(?!decide)/.test(l12) ? [] : [`went to ${l12}`])
   await open('#/3/tflab')
   await press('h')
-  const homed = await settle('location.hash', (h) => h === '#/')
+  const homed = await js('location.hash')
   report('key h on a chapter opens the home page', homed === '#/' ? [] : [`went to ${homed}`])
 
   // Arrows inside a slider move the slider, not the chapter; the drag hint goes after the first move.
@@ -135,8 +126,8 @@ try {
   const slider = `document.querySelector('.panel input[type=range]')`
   const before = await js(`(${slider}.focus(), [${slider}.value, document.querySelectorAll('.hint').length].join(' '))`)
   await press('ArrowRight')
+  const after = await js(`[location.hash, ${slider}.value, document.querySelectorAll('.hint').length].join(' ')`)
   const [v0, h0] = before.split(' ')
-  const after = await settle(`[location.hash, ${slider}.value, document.querySelectorAll('.hint').length].join(' ')`, (a) => a.split(' ')[1] !== v0 && a.split(' ')[2] === '0')
   const [hash1, v1, h1] = after.split(' ')
   report('arrow in a slider moves it, keeps the chapter, removes the drag hint', [
     ...(hash1 === '#/scan' ? [] : [`chapter changed to ${hash1}`]),
@@ -181,21 +172,23 @@ try {
   const k1 = await js(`[${readout('scans')}, parseFloat(${readout('known')})].join(' ')`)
   report('grid Add scan: 1 → 2 scans, more cells known', k1.split(' ')[0] === '2' && +k1.split(' ')[1] > +k0.split(' ')[1] ? [] : [`${k0} → ${k1}`])
 
-  // Level 4 new chapters: arrow right walks costmap → keepout → pathplan → bt → goal (reading order from LEVELS).
-  await open('#/costmap')
-  const l4 = []
-  for (let n = 0; n < 4; n++) { await press('ArrowRight'); l4.push(await js('location.hash')) }
-  const l4want = ['#/4/keepout', '#/4/pathplan', '#/4/bt', '#/4/goal']
-  report('arrow right from #/costmap walks the new 4.x chapters', l4.join() === l4want.join() ? [] : [`went ${l4.join(' → ')}, expected ${l4want.join(' → ')}`])
-  // Keepout: focus the map, Enter paints the cursor cell (4,0) → 6 → 7 keepout cells, chapter unchanged.
-  await open('#/4/keepout')
-  await js(`document.querySelector('.komap').focus()`)
-  await press('Enter')
-  await press('ArrowRight') // moves the map cursor only; the page must stay on keepout
-  await sleep(200)
-  const zone = await js(`document.querySelector('[data-k="zone"]').textContent`)
-  const koHash = await js('location.hash')
-  report('keepout: Enter on the focused map paints one cell (6 → 7), arrow there keeps the chapter', zone === '7' && koHash === '#/4/keepout' ? [] : [`zone ${zone}, hash ${koHash}`])
+  // 4.2 odometry, 4.3 AMCL, 3.6 calibration: a real mouse click, and Enter, on the right check option shows the green verdict.
+  for (const [hash, i] of [['#/4/odom', 2], ['#/4/amcl', 1], ['#/3/calib', 1]]) {
+    await open(hash)
+    await until(`${hash} check buttons`, () => js(`document.querySelectorAll('.break[aria-pressed]').length > ${i}`))
+    const b = await js(`(() => { const e = document.querySelectorAll('.break[aria-pressed]')[${i}]; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] })()`)
+    for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x: b[0], y: b[1], button: 'left', clickCount: 1 })
+    await sleep(200)
+    const v = await js(`document.querySelector('[data-k="check"]')?.className ?? 'none'`)
+    report(`${hash}: click the right check option → green verdict`, v.includes('ok') ? [] : [`verdict class ${v}`])
+    // Keyboard: fresh page, focus the same option, Enter picks it.
+    await open(hash)
+    await until(`${hash} check buttons`, () => js(`document.querySelectorAll('.break[aria-pressed]').length > ${i}`))
+    await js(`document.querySelectorAll('.break[aria-pressed]')[${i}].focus()`)
+    await press('Enter')
+    const k = await js(`document.querySelector('[data-k="check"]')?.className ?? 'none'`)
+    report(`${hash}: Enter on the right check option → green verdict`, k.includes('ok') ? [] : [`verdict class ${k}`])
+  }
 
   // Overview: hovering the map dot of 3.1 shows its preview.
   await open('#/')

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { reducedMotion, useClock } from '../../anim/useClock'
 import Slider from '../../components/Slider'
 import { stringsFor, type Strings } from '../../i18n'
-import { BOX_HITS, CHECK, GOOD_PX, TRUE_EXT, error, project } from './calib'
+import { BOX_HITS, CHECK, GOOD_PX, TRUE_EXT, error, gridLine, project } from './calib'
 import { CALIB_STRINGS } from './calib.strings'
 import '../l1/l1.css'
 import './l4loc.css'
@@ -15,6 +15,7 @@ export default function CalibChapter({ t }: { t: Strings }) {
   const still = reducedMotion()
   const [user, setUser] = useState<{ y: number; yawDeg: number } | null>(null)
   const [pick, setPick] = useState<string | null>(null)
+  const [fixed, setFixed] = useState(false)
   const sec = useClock(!still && user === null)
   // idle motion: the guess sweeps around the true pose until the learner moves a slider
   const auto = still ? { y: TRUE_EXT.y + 0.1, yawDeg: 0 } : { y: TRUE_EXT.y + 0.1 * Math.cos(sec * 0.8), yawDeg: 1.5 * Math.sin(sec * 0.5) }
@@ -31,6 +32,11 @@ export default function CalibChapter({ t }: { t: Strings }) {
           {BOX_HITS.map((p, i) => <circle key={i} className="dot" cx={project(p, ext)} cy={110} r={6} />)}
           <text className="cap" x={8} y={IH - 10}>{e.px <= GOOD_PX ? s.good : s.off(e.cm.toFixed(1), e.px.toFixed(0))}</text>
         </svg>
+        <svg className="side graph calib grid" viewBox="-1.1 -0.85 2.2 1.7" role="img" aria-label={s.gridAlt}>
+          {[-0.75, -0.375, 0, 0.375, 0.75].map((v) => <polyline key={`x${v}`} points={gridLine(v, null, fixed).map((q) => q.join(',')).join(' ')} />)}
+          {[-0.56, -0.28, 0, 0.28, 0.56].map((v) => <polyline key={`y${v}`} points={gridLine(null, v, fixed).map((q) => q.join(',')).join(' ')} />)}
+        </svg>
+        <button type="button" aria-pressed={fixed} onClick={() => setFixed(!fixed)}>{s.applyIntr}</button>
       </div>
       <div className="panel">
         <p className="learn">{s.learn}</p>
