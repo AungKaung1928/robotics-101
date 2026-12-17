@@ -3,7 +3,7 @@ export const TFLAB_STRINGS = {
   en: {
     title: 'TF debugging lab: a missing link',
     learn: 'You will: predict a TF failure, see it, find the code that reports it, fix it, and check the fix.',
-    setup: 'SLAM sends map → odom. Nobody sends odom → base_link. The detector checks three pairs every 0.5 s.',
+    setup: 'In this lab, a test program sends map → odom. Nobody sends odom → base_link. The detector checks three pairs every 0.5 s.',
     s1: '1. Predict: which pairs will the detector report MISSING?',
     check: 'Check my guess',
     right: 'Right: every pair that has to pass through the missing link fails.',
@@ -33,7 +33,7 @@ export const TFLAB_STRINGS = {
   ja: {
     title: 'TF デバッグ演習：欠けたリンク',
     learn: 'TF の故障を予想し、実際に見て、報告するコードを探し、直して、確かめる。',
-    setup: 'SLAM は map → odom を送る。odom → base_link は誰も送っていない。検出器は 0.5 秒ごとに 3 つの組を調べる。',
+    setup: 'この演習では、テスト用プログラムが map → odom を送る。odom → base_link は誰も送っていない。検出器は 0.5 秒ごとに 3 つの組を調べる。',
     s1: '1. 予想：検出器が MISSING と報告する組はどれ？',
     check: '答え合わせ',
     right: '正解：欠けたリンクを通る組はすべて失敗する。',

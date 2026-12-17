@@ -25,6 +25,8 @@ import { completesChapter } from './lib/completion'
 
 const BODY: Record<ChapterId, typeof ScanChapter> = { bringup: BringupChapter, tf: TfChapter, scan: ScanChapter, detect: DetectChapter, grid: GridChapter, costmap: CostmapChapter, goal: GoalChapter }
 
+const AUTHOR = { github: 'https://github.com/AungKaung1928', portfolio: 'https://aungkaung1928.github.io/', repo: 'https://github.com/AungKaung1928/robotics-101' }
+
 export default function App() {
   const [route, setRoute] = useState(() => parseRoute(location.hash))
   const [lvl, setLvl] = useState(() => levelPage(location.hash))
@@ -53,6 +55,8 @@ export default function App() {
     obs.observe(main, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] })
     return () => obs.disconnect()
   }, [route, lvl])
+  const heading = lvl ? `${lvl.num} ${titleOf(lvl.meta, t)}` : route.page === 'chapter' ? `${courseNum(route.id)?.num} ${t.chapters[route.id]}` : null
+  useEffect(() => { document.title = heading ? `${heading} · ${t.title}` : `${t.title}: ${t.pitch}` }, [heading, t])
   useEffect(() => {
     document.documentElement.lang = lang
     store.setItem('r101-lang', lang)
@@ -120,6 +124,12 @@ export default function App() {
           </nav>
         </main>
       )}
+      <footer className="foot">
+        <span>{t.made.by} <a href={AUTHOR.github}>github.com/AungKaung1928</a></span>
+        <span>{t.made.portfolio}: <a href={AUTHOR.portfolio}>aungkaung1928.github.io</a></span>
+        <span><a href={AUTHOR.repo}>{t.made.code}</a> · <a href={`${AUTHOR.repo}/blob/main/LICENSE`}>{t.made.licence}</a></span>
+        <span>{t.made.free}</span>
+      </footer>
     </>
   )
 }

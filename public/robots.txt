@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://robotics-101.vercel.app/sitemap.xml

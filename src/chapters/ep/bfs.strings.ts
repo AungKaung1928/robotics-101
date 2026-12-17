@@ -20,7 +20,7 @@ export const BFS_STRINGS = {
     solved: 'Solved: shortest path =', notYet: 'Not yet: shortest path =',
     costOn: 'Costmap view: Dijkstra, +4 next to a wall',
     costOff: 'Back to plain BFS',
-    costNote: 'Each cell touching a wall now costs 5 instead of 1. Dijkstra takes out the cheapest cell first. On the starting map: 15 steps at cost 15, against the BFS path\'s 13 steps at cost 41. Longer, but never brushing a wall. After you edit walls, the readout below shows the new cost (if a path still exists).',
+    costNote: 'Each cell touching a wall now costs 5 instead of 1. Dijkstra takes out the cell with the cheapest total so far first. On the starting map: 15 steps at cost 15, against the BFS path\'s 13 steps at cost 41. Longer, but never brushing a wall. After you edit walls, the readout below shows the new cost (if a path still exists).',
     pathCost: 'path cost',
     costTitle: 'On a real robot',
     cost: [

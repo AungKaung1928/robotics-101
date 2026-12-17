@@ -16,7 +16,7 @@ export const EXAMPLE = ['4,1', '4,2', '4,3', '5,1', '5,2', '5,3']
 const FLOOR: Grid = { w: W, h: H, blocked: () => false }
 const ANSWER = 0 // around the box
 const SRC = 'https://github.com/AungKaung1928/TF-Transform-Explorer/blob/main/src/keepout_layer.cpp#L56-L87'
-const NAV2 = 'https://docs.nav2.org/tutorials/docs/navigation2_with_keepout_filter.html'
+const NAV2 = 'https://docs.nav2.org/jazzy/tutorials/general_tutorials/navigation2_with_keepout_filter/navigation2_with_keepout_filter/'
 
 /** Painted cells (as "x,y") -> the planned path on the masked grid. */
 export function plan(painted: string[]): Cell[] | null {

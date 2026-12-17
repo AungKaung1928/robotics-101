@@ -1,7 +1,36 @@
 # Fact check
 
-Status: **pilot, Level 4 done for general claims; Level 2 started.** Checked 2026-12-06 against the Nav2 and ROS 2 `humble` branch source (not the rolling docs: defaults differ by distro).
-Not checked yet: Levels 0, 1, 3, 5, 6, EP, and most of Level 2 (see the last rows).
+Status: **every chapter's English text read once, 2026-12-17.** Doubtful claims were checked against primary sources (docs.ros.org, REPs, gazebosim.org, ROBOTIS, the Nav2, rclcpp and MoveIt `humble` source) and the files of TF-Transform-Explorer. Japanese and Burmese were compared with the English for numbers, names and inverted meaning.
+
+## Corrected on 2026-12-17
+
+| Ch | Was | Now | Source |
+|---|---|---|---|
+| 0.1, 0.6 | a remote-controlled machine "is not a robot"; "every robot" runs the loop | autonomous versus teleoperated robots | ifr.org/industrial-robots ("a degree of autonomy") |
+| 0.11 | Kilted shown as supported | Kilted ended Nov 30, 2026 | docs.ros.org Releases |
+| 0.12 | counted Levels 1-4 and EP only (30 chapters) | all 39 later chapters | the chapter files (`scope.test.ts`) |
+| 0.3 | LiDAR "spins" by definition | measures with laser light; this one spins | |
+| 0.9 | controller gives wheel speeds | controller gives speed commands | Nav2 controller server output (Twist) |
+| 1.1, 1.2 | real scans return inf / -inf | the simulator does; some real drivers do not | REP 117; ROBOTIS `hlds_laser_publisher.cpp:104-112` |
+| 1.1 (JA) | stop point was inverted | closer to the wall | |
+| 0.1 find-it | motion measured in `base_link` | speeds are given in `base_link` | nav_msgs/Odometry |
+| 2.2 | topics have one publisher; name is the only link; 3 subscribers | many publishers; found by name; 4 subscriptions | Understanding ROS 2 Topics; nav2_params.yaml |
+| 2.4 | a goal inside a wall always aborts | a walled-off area | `navfn_planner.cpp` (tolerance 0.5 m) |
+| 2.6 | every terminal needs both sources | `install/setup.bash` loads its underlay | Creating a Workspace |
+| 3.4 | SLAM sends map to odom in the lab; 2 source links off by 6 lines | a test program sends it; links fixed | TF-Transform-Explorer |
+| 3.6 | question left out the facts its answer used | stated | |
+| 4.3 | AMCL starts with guesses everywhere | true for the figure; nav2_amcl starts around an initial pose | humble `amcl_node.cpp` |
+| 5.1 | Python `%` is never negative | with a positive divisor | Python language reference |
+| 5.3 | Jazzy links in a Humble chapter | Humble | |
+| 5.5 | a failing transition goes to error handling; blocked timer ticks all run | only ERROR or an exception does; missed ticks are skipped | humble `lifecycle_node_interface_impl.hpp`, rcl `timer.c` |
+| 5.6 | MoveIt fix: do not attach | demo workaround; normally use `touch_links` | MoveIt 2 planning scene tutorial |
+| 6.2 | "elbow up" drew the elbow down left of the shoulder | fixed in `arm.ts`, tested | |
+| EP2 | every message carries a stamp; one topic can arrive out of order | sensor messages; one sender stays in order | |
+| several | 6 Nav2 documentation links returned 404 | new docs.nav2.org addresses | |
+
+Not re-measured: timings quoted from the source repos' own logs (patrol runs, `/cmd_vel` rate, 0.93 m jump), the Python and C++ benchmark, ISO 8373 itself (taken from the IFR quotation). Burmese has no independent native review.
+
+## Claims confirmed on 2026-12-06 (Nav2 and ROS 2 `humble` source)
 
 | Ch | Claim | Source | Status |
 |---|---|---|---|
@@ -22,4 +51,3 @@ Not checked yet: Levels 0, 1, 3, 5, 6, EP, and most of Level 2 (see the last row
 | 2.6 | `colcon build` creates `build/`, `install/`, `log/` next to `src/`; source `/opt/ros/<distro>` then `install/setup.bash` | standard colcon behaviour, not looked up this pass | open |
 | 2.1-2.7 | all other Level 2 statements | keyword scan surfaced only the rows above; rest not read | open |
 
-Wrong claims found so far: none.

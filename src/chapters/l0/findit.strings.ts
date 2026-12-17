@@ -11,7 +11,7 @@ export const FINDIT_STRINGS = {
     why: {
       distance: 'Its driver publishes those readings on the topic {topic}, in the frame {frame}.',
       carry: 'Its frame is {frame}: every other part is placed relative to it.',
-      drive: 'They follow the commands on the topic {topic}; the motion is measured in the frame {frame}.',
+      drive: 'They follow the commands on the topic {topic}; the speeds are given in the robot\'s own frame, {frame}.',
     },
     later: 'Later, in ROS 2:',
     view3d: 'See it in 3D',
@@ -39,7 +39,7 @@ export const FINDIT_STRINGS = {
     why: {
       distance: 'そのドライバーは計測値をトピック {topic} に、フレーム {frame} で出す。',
       carry: 'そのフレームは {frame}。他の部品はすべてこれを基準に置かれる。',
-      drive: 'トピック {topic} の指令に従う。動きはフレーム {frame} で測る。',
+      drive: 'トピック {topic} の指令に従う。速度はロボット自身のフレーム {frame} で表す。',
     },
     later: 'あとで ROS 2 で学ぶ:',
     view3d: '3D で見る',

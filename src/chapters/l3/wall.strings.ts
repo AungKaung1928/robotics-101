@@ -6,7 +6,7 @@ export const WALL_STRINGS = {
     everyday: 'Everyday: walking along a corridor with one hand near the wall. Too far, lean in; too close, lean out.',
     lines: [
       'The robot wants to stay 0.5 m from the wall on its right. Error = distance - 0.5 m.',
-      'Turn rate = kp × error + kd × (how fast the error changes), capped at 1.0 rad/s (1 rad ≈ 57°).',
+      'Turn rate = kp × error + kd × (how fast the error changes), capped at 1.0 rad/s (1 rad ≈ 57°). Plus means toward the wall.',
       'The trick: the error uses the distance the robot will have 0.3 m ahead at its current heading (the direction it faces), not the distance now.',
     ],
     kp: 'kp (proportional gain)',
@@ -36,7 +36,7 @@ export const WALL_STRINGS = {
     everyday: '身近な例：廊下を片手を壁の近くにして歩く。遠すぎれば寄り、近すぎれば離れる。',
     lines: [
       'ロボットは右の壁から 0.5 m を保ちたい。誤差 = 距離 - 0.5 m。',
-      '旋回速度 = kp × 誤差 + kd ×（誤差の変化の速さ）、上限 1.0 rad/s（1 rad ≈ 57°）。',
+      '旋回速度 = kp × 誤差 + kd ×（誤差の変化の速さ）、上限 1.0 rad/s（1 rad ≈ 57°）。プラスは壁に近づく向き。',
       'ポイント：誤差は今の距離ではなく、今の向きのまま 0.3 m 進んだときの距離で計算する。',
     ],
     kp: 'kp（比例ゲイン）',

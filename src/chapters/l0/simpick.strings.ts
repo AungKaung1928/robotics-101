@@ -31,7 +31,7 @@ export const SIMPICK_STRINGS = {
     runs: [
       ['Ubuntu on the PC', 'Smoothest. A graphics card helps.'],
       ['Windows', 'Inside WSL2 or a virtual machine. Without a graphics card, or in a virtual machine, the 3D window can be slow or black: run it without the window and watch in RViz.'],
-      ['macOS', 'ROS 2 has no ready packages for macOS: use a virtual machine, or Webots.'],
+      ['macOS', 'ROS 2 has no official ready packages for macOS: use a virtual machine, or Webots.'],
     ],
     learnBox: {
       title: 'Another goal: teaching a robot by practice (robot learning)',
@@ -87,7 +87,7 @@ export const SIMPICK_STRINGS = {
     runs: [
       ['PC に入れた Ubuntu', '一番なめらか。グラフィックカードがあると良い。'],
       ['Windows の場合', 'WSL2 か仮想マシンの中で動かす。グラフィックカードがない、または仮想マシンでは 3D 画面が遅いか真っ黒になることがある：画面なしで動かし、RViz で見る。'],
-      ['macOS の場合', 'ROS 2 には macOS 用のすぐ使えるパッケージがない：仮想マシンか Webots を使う。'],
+      ['macOS の場合', 'ROS 2 には macOS 用のすぐ使える公式パッケージがない：仮想マシンか Webots を使う。'],
     ],
     learnBox: {
       title: 'もう一つの目的：練習でロボットに教える（ロボット学習）',

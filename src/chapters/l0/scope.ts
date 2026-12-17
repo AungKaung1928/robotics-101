@@ -6,12 +6,14 @@
 export const SKILLS = ['py', 'cpp', 'ros2', 'shell'] as const
 export type Skill = (typeof SKILLS)[number]
 
-/** Rows of the figure: Levels 1-4 and Engineering Practice, chapter ids in reading order (test: equals LEVELS / EP_CHAPTERS). */
-export const ROWS: { row: '1' | '2' | '3' | '4' | 'EP'; ids: string[] }[] = [
+/** Rows of the figure: Levels 1-6 and Engineering Practice, chapter ids in reading order (test: equals LEVELS / EP_CHAPTERS). */
+export const ROWS: { row: '1' | '2' | '3' | '4' | '5' | '6' | 'EP'; ids: string[] }[] = [
   { row: '1', ids: ['decide', 'closest', 'callback', 'cpp', 'shell'] },
   { row: '2', ids: ['nodes', 'topics', 'msgtypes', 'actions', 'params', 'ws', 'drive'] },
   { row: '3', ids: ['scan', 'wall', 'tf', 'tflab', 'detect', 'calib'] },
   { row: '4', ids: ['grid', 'odom', 'amcl', 'costmap', 'keepout', 'pathplan', 'bt', 'goal', 'patrol', 'bringup'] },
+  { row: '5', ids: ['port', 'ci', 'debug', 'qos', 'lifecycle', 'fieldfail'] },
+  { row: '6', ids: ['pid', 'arm', 'moveit'] },
   { row: 'EP', ids: ['bfs', 'late'] },
 ]
 
@@ -21,6 +23,8 @@ export const TAGS: Record<string, readonly Skill[]> = {
   ws: ['cpp', 'ros2', 'shell'], drive: ['ros2', 'shell'],
   scan: ['ros2'], wall: ['py'], tf: ['cpp', 'ros2'], tflab: ['cpp', 'ros2', 'shell'], detect: ['ros2'], calib: ['ros2'],
   grid: ['ros2'], odom: ['ros2'], amcl: ['ros2'], costmap: ['ros2'], keepout: ['cpp', 'ros2'], pathplan: ['ros2'], bt: ['ros2'], goal: ['ros2'], patrol: ['py', 'ros2'], bringup: ['py', 'ros2'],
+  port: ['py', 'cpp', 'ros2', 'shell'], ci: ['ros2', 'shell'], debug: ['ros2', 'shell'], qos: ['cpp', 'ros2', 'shell'], lifecycle: ['cpp', 'ros2'], fieldfail: ['ros2'],
+  pid: [], arm: ['ros2'], moveit: ['ros2'],
   bfs: ['py', 'cpp', 'ros2'], late: ['py', 'cpp', 'ros2'],
 }
 

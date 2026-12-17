@@ -1,8 +1,10 @@
 # Robotics 101
 
-**Live: https://robotics-101.vercel.app** · 51 chapters (Levels 0-6 + 2 optional) · English, Japanese, Burmese
+**Learn robotics without owning a robot: https://robotics-101.vercel.app**
 
-A free course for people with no robotics experience: from "what does a robot do" to the work of a robotics software engineer, in small steps. Each chapter is one idea, and most have a figure you can drive; many add a "break it" button that lets you trigger a failure scenario and a hands-on challenge. One simulated TurtleBot3 runs through the whole course; its values come from a real ROS 2 setup ([TF-Transform-Explorer](https://github.com/AungKaung1928/TF-Transform-Explorer)). English, Japanese and Burmese.
+A free course for beginners that runs in your browser: 51 chapters (7 levels + 2 optional) in English, Japanese and Burmese. Nothing to install. It starts at "what does a robot do" and goes up to the work of a robotics software engineer, in small steps. Each chapter is one idea, and most have a figure you can drive; many add a "break it" button that lets you trigger a failure scenario, and a hands-on challenge.
+
+The figures are small simulations written for these pages. Gazebo does not run in the browser: the robot (a TurtleBot3 Burger), the arena and the settings come from the files of a separate ROS 2 Humble + Gazebo Harmonic project, [TF-Transform-Explorer](https://github.com/AungKaung1928/TF-Transform-Explorer), which you can install and run yourself.
 
 Chapter 0.1 has an optional 3D view of the robot ("See it in 3D", loaded only when pressed). The side view shows the laser's scan plane 0.182 m above the floor, from the TurtleBot3 Burger xacro. The flat drawing is the default and comes back by itself when the device has no WebGL.
 
@@ -38,12 +40,12 @@ The seven patrol chapters (Levels 3-4) and the numbers they show:
 ## Sources
 
 - Robot, sensor, Nav2 values and the arena: [TF-Transform-Explorer](https://github.com/AungKaung1928/TF-Transform-Explorer) (`description/turtlebot3_burger.urdf.xacro`, `config/nav2_params.yaml`, `worlds/explorer_world.sdf`).
-- Inflation cost: [Nav2 InflationLayer](https://docs.nav2.org/configuration/packages/costmap-plugins/inflation.html).
+- Inflation cost: [Nav2 InflationLayer](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/inflation/).
 - Units and axes: [REP 103](https://www.ros.org/reps/rep-0103.html).
 
 ## License
 
-MIT
+MIT, see [LICENSE](LICENSE). Made by [github.com/AungKaung1928](https://github.com/AungKaung1928), portfolio: [aungkaung1928.github.io](https://aungkaung1928.github.io/). Independent project, not affiliated with the makers of TurtleBot3, ROS or Gazebo.
 
 Much of the code was written with an AI coding assistant.
 

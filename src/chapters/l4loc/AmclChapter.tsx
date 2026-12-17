@@ -72,7 +72,7 @@ export default function AmclChapter({ t }: { t: Strings }) {
           ))}
         </p>
         {pick && <p className={`verdict ${pick === CHECK.answer ? 'ok' : 'no'}`} data-k="check" aria-live="polite">{pick === CHECK.answer ? '✓ ' + s.right : s.wrong}</p>}
-        <p className="src">{t.source}: <a href="https://docs.nav2.org/configuration/packages/configuring-amcl.html">Nav2: AMCL configuration</a> · Thrun, Burgard, Fox, Probabilistic Robotics (2005), ch. 4 and 8</p>
+        <p className="src">{t.source}: <a href="https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/others/configuring_amcl/">Nav2: AMCL configuration</a> · Thrun, Burgard, Fox, Probabilistic Robotics (2005), ch. 4 and 8</p>
       </div>
     </>
   )

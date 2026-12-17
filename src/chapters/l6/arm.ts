@@ -12,7 +12,8 @@ export function fk(l1: number, l2: number, j: Joints): { elbow: Pt; hand: Pt } {
 export function ik(l1: number, l2: number, p: Pt, elbowUp: boolean): Joints | null {
   const c2 = (p.x * p.x + p.y * p.y - l1 * l1 - l2 * l2) / (2 * l1 * l2)
   if (c2 > 1 || c2 < -1) return null
-  const q2 = (elbowUp ? -1 : 1) * Math.acos(c2)
+  // Left of the shoulder the two solutions swap: the one with the higher elbow has q2 > 0 there.
+  const q2 = (elbowUp === p.x >= 0 ? -1 : 1) * Math.acos(c2)
   const q1 = Math.atan2(p.y, p.x) - Math.atan2(l2 * Math.sin(q2), l1 + l2 * Math.cos(q2))
   return { q1, q2 }
 }

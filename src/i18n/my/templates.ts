@@ -11,6 +11,7 @@ export const MY_TEMPLATES: Record<string, Record<string, Tpl>> = {
     caption: (k: number, n: number, text: string) => `အဆင့် ${k}/${n} · ${text}`,
   },
   core: {
+    'course.chaptersNote': (inLevels: number, levels: number, extra: number) => `အဆင့် ${levels} ခုမှာ အခန်း ${inLevels} ခန်း၊ စိတ်ကြိုက် ${extra} ခန်း`,
     'wv.jump': (m: number) => `jump > ${m} m`,
     'wv.obstacles': (n: number) => `အတားအဆီး ${n} ခု`,
     'wv.cells': (m: number) => `${m} m cell တွေ`,

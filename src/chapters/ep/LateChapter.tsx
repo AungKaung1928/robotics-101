@@ -68,7 +68,7 @@ export default function LateChapter({ t }: { t: Strings }) {
         <pre className="code" aria-label="Python">
           <span className="ln">def on_msg(msg):</span>
           <span className="ln">    global newest   <span className="cmt"># kept between calls</span></span>
-          <span className="ln">    stamp = msg.header.stamp   <span className="cmt"># when it was measured</span></span>
+          <span className="ln">    stamp = msg.header.stamp   <span className="cmt"># when it was measured (converted to seconds)</span></span>
           <span className="ln">    if now() - stamp {'>'} max_age: return   <span className="cmt"># max_age = <span className="val">{maxAge.toFixed(2)}</span></span></span>
           <span className={`ln${keepLatest ? ' on' : ''}`}>    {keepLatest ? '' : '# '}if stamp {'<'} newest: return   <span className="cmt"># stamp check</span></span>
           <span className="ln">    newest = max(newest, stamp)</span>

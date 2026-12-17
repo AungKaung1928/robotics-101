@@ -19,3 +19,14 @@ describe('6.2 two-link arm', () => {
     expect(ik(1, 0.5, { x: 0.2, y: 0 }, false)).toBeNull()
   })
 })
+
+describe('elbow label', () => {
+  it('"elbow up" is the higher elbow on both sides of the shoulder', () => {
+    for (const p of [{ x: 1, y: 0.8 }, { x: -1, y: 1 }, { x: -1.2, y: 0.3 }]) {
+      const up = ik(1, 1, p, true)!, down = ik(1, 1, p, false)!
+      expect(fk(1, 1, up).elbow.y).toBeGreaterThan(fk(1, 1, down).elbow.y)
+      expect(fk(1, 1, up).hand.x).toBeCloseTo(p.x)
+      expect(fk(1, 1, up).hand.y).toBeCloseTo(p.y)
+    }
+  })
+})

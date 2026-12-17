@@ -3,12 +3,12 @@ import { DISTROS, INSTALL, TODAY, distro, humbleLast, label, month, scenario, su
 import { ROS_STRINGS } from './ros.strings'
 
 describe('ros distros', () => {
-  it('today (Nov 2026): Humble, Jazzy, Kilted, Lyrical get fixes; Noetic and Iron do not', () => {
-    expect(supported(TODAY)).toEqual(['humble', 'jazzy', 'kilted', 'lyrical'])
+  it('today (Dec 2026): Humble, Jazzy, Lyrical get fixes; Noetic, Iron and Kilted do not', () => {
+    expect(supported(TODAY)).toEqual(['humble', 'jazzy', 'lyrical'])
     expect(supported(month(2027, 6))).toEqual(['jazzy', 'lyrical'])
   })
-  it('a project started on Iron has run 23 months without fixes by Nov 2026', () => {
-    expect(unsupportedFor('iron', TODAY)).toBe(23)
+  it('a project started on Iron has run 24 months without fixes by Dec 2026', () => {
+    expect(unsupportedFor('iron', TODAY)).toBe(24)
     expect(unsupportedFor('humble', TODAY)).toBe(0)
   })
   it('challenge: only May 2027 is the last Humble month', () => {

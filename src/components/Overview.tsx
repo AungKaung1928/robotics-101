@@ -1,21 +1,18 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { waypointValues } from '../content/waypoints'
 import { SOURCE_REPO, STACK, WAYPOINTS } from '../content/world'
-import { titleOf, type Strings } from '../i18n'
+import { LANG_LABEL, titleOf, type Strings } from '../i18n'
 import { CHAPTERS, type ChapterId } from '../lib/route'
 import { CHAPTER_ICON, Icon } from '../icons'
 import { EP_CHAPTERS } from '../chapters/ep'
 import { courseNum } from '../content/levels'
 import { LEVEL0_GROUPS } from '../chapters/l0'
-import { LEVELS } from '../content/levels'
+import { LEVELS, TOPICS, courseStats } from '../content/levels'
 import { stopXY, TOUR, tourPose } from '../content/homeTour'
 import { reducedMotion, useClock } from '../anim/useClock'
 import { readProgress } from '../lib/progress'
 import Arena from './Arena'
 import { store } from '../lib/store'
-
-/** Chapters with an optional extra (3D view, robot-in-the-world map, recap clip) get a small "new" mark on the level map; add an id when its extra is mounted. */
-const HAS_EXTRA = new Set(['meet', 'scan', 'grid', 'tflab', 'patrol', 'port', 'debug', 'fieldfail'])
 
 export default function Overview({ t }: { t: Strings }) {
   const [peek, setPeek] = useState<string>(TOUR[0])
@@ -78,19 +75,38 @@ export default function Overview({ t }: { t: Strings }) {
   const chip = (c: (typeof LEVELS)[number][number], n: number, i: number) => (
     <a key={c.id} href={`#/${n}/${c.id}`} className={done.has(c.id) ? 'is-done' : undefined}>
       <Icon name={c.icon} /> <span>{n}.{i + 1} {titleOf(c, t)}</span>
-      {HAS_EXTRA.has(c.id) && <span className="new-mark">{t.levels.extraNew}</span>}
       {done.has(c.id) && <span className="tick" aria-label={t.levels.completed}>✓</span>}
     </a>
+  )
+  const n = courseStats(), langs = Object.values(LANG_LABEL)
+  const facts = (
+    <section className="facts" aria-labelledby="facts-h">
+      <h2 id="facts-h">{t.course.heading}</h2>
+      <div className="facts-row">
+        <dl>
+          <div><dt>{t.course.chapters}</dt><dd><b data-k="chapters">{n.chapters}</b> <span className="note">{t.course.chaptersNote(n.inLevels, n.levels, n.optional)}</span></dd></div>
+          <div><dt>{t.course.languages}</dt><dd><b data-k="languages">{langs.length}</b> <span className="note">{langs.join(' · ')}</span></dd></div>
+        </dl>
+        <div>
+          <h3 id="topics-h">{t.course.topics}</h3>
+          <ul className="lv-chs" aria-labelledby="topics-h">{TOPICS.map(([name, to]) => <li key={name}><a href={`#/${to}`}>{name}</a></li>)}</ul>
+        </div>
+        <div>
+          <h3>{t.course.runs}</h3>
+          <p>{t.course.runsNote} <a href={SOURCE_REPO}>TF-Transform-Explorer</a></p>
+        </div>
+      </div>
+    </section>
   )
   const map = (
     <section className="levelmap" aria-labelledby="levels-h">
       <h2 id="levels-h">{t.levels.heading}</h2>
       <ol>
         {LEVELS.map((chs, n) => (
-          <li key={n} id={`lv-${n}`} className={chs.length ? undefined : 'is-soon'}>
+          <li key={n} id={`lv-${n}`}>
             <span className="lv-n">{n}</span>
             <span className="lv-name">{t.levels.names[n]}</span>
-            {chs.length ? (n === 0 ? (
+            {n === 0 ? (
               <span className="lv-groups">
                 {LEVEL0_GROUPS.map((ids, g) => (
                   <span key={g} className="lv-group" role="group" aria-label={t.levels.groups[g]}>
@@ -99,8 +115,7 @@ export default function Overview({ t }: { t: Strings }) {
                   </span>
                 ))}
               </span>
-            ) : <span className="lv-chs">{chs.map((c, i) => chip(c, n, i))}</span>
-            ) : <span className="lv-chs note">{t.levels.soon}</span>}
+            ) : <span className="lv-chs">{chs.map((c, i) => chip(c, n, i))}</span>}
           </li>
         ))}
         <li id="lv-ep" className="is-ep">
@@ -124,7 +139,8 @@ export default function Overview({ t }: { t: Strings }) {
       <div className="ov-text">
         <p className="eyebrow">{t.stackOf} <a href={SOURCE_REPO}>{STACK.join(' · ')}</a></p>
         <h1>{t.title}</h1>
-        <p className="lede">{t.lede}</p>
+        <p className="lede pitch">{t.pitch}</p>
+        <p>{t.intro}</p>
         <p className="cta"><a className="btn" href={`#/0/${LEVELS[0][0].id}`}>{t.startR101} →</a> <a className="btn btn-2" href={`#/ep/${EP_CHAPTERS[0].id}`}>{t.levels.ep} →</a></p>
         <p className="note">{t.keys}</p>
         {isMapStop(peek) ? (
@@ -142,7 +158,7 @@ export default function Overview({ t }: { t: Strings }) {
             </a>
           )
         })()}
-        <p className="note">{t.pathNote}</p>
+        <p className="note">{t.lede} {t.pathNote}</p>
       </div>
       <Arena label={t.open} overlay={labels} role="group" names={false}>
         <path className="patrol" d={path} />
@@ -153,6 +169,7 @@ export default function Overview({ t }: { t: Strings }) {
         </g>
       </Arena>
     </main>
+    {facts}
     {map}
     </>
   )

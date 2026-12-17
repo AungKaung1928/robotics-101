@@ -7,8 +7,8 @@ export const label = (i: number) => ({ y: 2020 + Math.floor(i / 12), m: (i % 12)
 /**
  * ROS distributions: first supported month, last supported month (inclusive), Ubuntu release it targets.
  * ROS 2 dates: docs.ros.org Releases table (re-read 2026-11-25); Noetic: REP 3 "May 2020 - May 2025", Ubuntu Focal (20.04).
- * Iron ended Dec 4, 2024: counted as its last month. Kilted: the Releases table says December 2026 (REP 2000's heading says
- * November 2026; the table is kept). Ubuntu per ROS 2 row: REP 2000 Tier 1 platform; Lyrical: gazebosim.org ROS install page
+ * Iron ended Dec 4, 2024: counted as its last month. Kilted ended Nov 30, 2026 (Releases table,
+ * re-read 2026-12-17; REP 2000 says November 2026 too). Ubuntu per ROS 2 row: REP 2000 Tier 1 platform; Lyrical: gazebosim.org ROS install page
  * (Lyrical on Ubuntu Resolute) + wiki.ubuntu.com/Releases (26.04 = Resolute Raccoon).
  */
 export const DISTROS = [
@@ -16,11 +16,11 @@ export const DISTROS = [
   { id: 'humble', name: 'Humble', ros: 2, from: month(2022, 5), last: month(2027, 5), lts: true, ubuntu: '22.04' },
   { id: 'iron', name: 'Iron', ros: 2, from: month(2023, 5), last: month(2024, 12), lts: false, ubuntu: '22.04' },
   { id: 'jazzy', name: 'Jazzy', ros: 2, from: month(2024, 5), last: month(2029, 5), lts: true, ubuntu: '24.04' },
-  { id: 'kilted', name: 'Kilted', ros: 2, from: month(2025, 5), last: month(2026, 12), lts: false, ubuntu: '24.04' },
+  { id: 'kilted', name: 'Kilted', ros: 2, from: month(2025, 5), last: month(2026, 11), lts: false, ubuntu: '24.04' },
   { id: 'lyrical', name: 'Lyrical', ros: 2, from: month(2026, 5), last: month(2031, 5), lts: true, ubuntu: '26.04' },
 ] as const
 export type DistroId = (typeof DISTROS)[number]['id']
-export const TODAY = month(2026, 11) // the day this chapter was written; the page says so
+export const TODAY = month(2026, 12) // the month this chapter was last checked; the page says so
 export const END = month(2032, 1)
 
 /**

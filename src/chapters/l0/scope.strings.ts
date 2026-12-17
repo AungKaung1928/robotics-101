@@ -19,7 +19,7 @@ export const SCOPE_STRINGS = {
     solved: (name: string, n: number, total: number) => `Right: ${name}, in ${n} of ${total} chapters.`,
     wrong: (name: string, n: number) => `${name} is in ${n} chapters. Count the dots per column again.`,
     words: 'Words',
-    src: 'the chapters of this course: the code, links and commands each one shows (counted again by a test on every build).',
+    src: 'the chapters of this course: the code, links and commands each one shows. An automated test recounts them from the chapter files.',
     glossary: [
       ['Python', 'the language most robot examples start in; quick to change'],
       ['C++', 'the language for fast, real-time robot code'],
@@ -45,7 +45,7 @@ export const SCOPE_STRINGS = {
     solved: (name: string, n: number, total: number) => `正解：${name}、${total} 章中 ${n} 章。`,
     wrong: (name: string, n: number) => `${name} は ${n} 章。列ごとに点をもう一度数えよう。`,
     words: '用語',
-    src: 'このコースの各章：それぞれが見せるコード、リンク、コマンド（ビルドのたびにテストで数え直す）。',
+    src: 'このコースの各章：それぞれが見せるコード、リンク、コマンド。自動テストが章のファイルから数え直す。',
     glossary: [
       ['Python', '多くのロボットの例が最初に使う言語。すぐ書き換えられる'],
       ['C++', '速くリアルタイムで動くロボットのコード用の言語'],

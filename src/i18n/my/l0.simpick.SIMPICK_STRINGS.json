@@ -86,7 +86,7 @@
   ],
   [
    "macOS",
-   "ROS 2 မှာ macOS အတွက် အသင့်သုံး package မရှိပါဘူး- virtual machine ဒါမှမဟုတ် Webots ကို သုံးပါ။"
+   "ROS 2 မှာ macOS အတွက် အသင့်သုံး တရားဝင် package တွေ မရှိပါဘူး - virtual machine သို့မဟုတ် Webots ကို သုံးပါ။"
   ]
  ],
  "learnBox": {

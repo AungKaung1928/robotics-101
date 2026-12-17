@@ -85,7 +85,7 @@ export default function TopicsChapter({ t }: { t: Strings }) {
         <p><strong>{s.challenge}</strong></p>
         <p className={`verdict ${ok ? 'ok' : 'no'}`} data-k="challenge">{ok ? `✓ ${s.solved} /scan` : `${s.notYet}: ${s.nothing}`}</p>
         <p className="group-h">{s.cli}</p>
-        <pre className="code">{'ros2 topic list\nros2 topic info /scan     # 1 publisher, 3 subscribers\nros2 topic hz /scan'}</pre>
+        <pre className="code">{'ros2 topic list\nros2 topic info /scan     # 1 publisher, 4 subscriptions (Nav2 has two)\nros2 topic hz /scan'}</pre>
         <p className="runs">{s.cliNote(TOPICS[0].measuredHz)}</p>
         <p className="group-h">{s.words}</p>
         <Gloss items={s.glossary} />

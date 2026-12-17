@@ -18,10 +18,7 @@ import { type ChapterId } from '../lib/route'
 const existing = (level: number, ids: ChapterId[]): ChapterMeta[] =>
   ids.map((id) => ({ id, level, titleEn: STRINGS.en.chapters[id], titleJa: STRINGS.ja.chapters[id], icon: CHAPTER_ICON[id] }))
 
-/**
- * Levels 0-6 in reading order (research curriculum, zero experience → robotics software engineer).
- * A level with no chapters shows as 'coming next' on the map (Overview.tsx).
- */
+/** Levels 0-6 in reading order (research curriculum, zero experience → robotics software engineer). */
 export const LEVELS: ChapterMeta[][] = [
   LEVEL0_CHAPTERS,
   LEVEL1_CHAPTERS,
@@ -42,6 +39,19 @@ export const LEVEL_BODY: Record<string, ComponentType<{ t: Strings }>> = {
   qos: QosChapter, lifecycle: LifecycleChapter, fieldfail: FieldfailChapter,
   pid: PidChapter, arm: ArmChapter, moveit: MoveitChapter,
 }
+
+/** Curriculum counts shown on the home page: counted from the chapter lists, never typed in. */
+export function courseStats() {
+  const inLevels = LEVELS.flat().length, optional = EP_CHAPTERS.length
+  return { chapters: inLevels + optional, inLevels, optional, levels: LEVELS.length }
+}
+
+/** Topics on the home page: [name, the chapter that teaches it]. Tool and method names stay in Latin script in every language. */
+export const TOPICS: readonly (readonly [name: string, to: string])[] = [
+  ['ROS 2', '2/nodes'], ['Gazebo', '0/simpick'], ['Python', '1/decide'], ['C++', '1/cpp'], ['LiDAR', '3/scan'], ['TF', '3/tf'],
+  ['SLAM', '4/grid'], ['EKF', '4/odom'], ['AMCL', '4/amcl'], ['Nav2', '4/goal'], ['Behavior Tree', '4/bt'],
+  ['QoS', '5/qos'], ['CI', '5/ci'], ['PID', '6/pid'], ['IK', '6/arm'], ['MoveIt', '6/moveit'],
+]
 
 export type LevelPage = { meta: ChapterMeta; num: string; prev: ChapterMeta | null; next: ChapterMeta | null }
 

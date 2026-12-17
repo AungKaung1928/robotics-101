@@ -29,7 +29,7 @@ export const DEBUG_STRINGS = {
     solved: 'Solved: rqt_graph shows who is connected to whom. Two faults show as a missing or split link; a clean graph leaves only TF, which tf2_echo confirms. Start there, then confirm with the specific tool.',
     notYet: 'Not yet: try one tool per fault and see which one always tells them apart.',
     used: 'tools used',
-    docs: 'ROS 2 docs (Jazzy)',
+    docs: 'ROS 2 docs (Humble)',
     glossary: [
       ['ros2 topic hz', 'prints how often messages arrive on a topic'],
       ['ros2 topic echo', 'prints each message on a topic'],
@@ -68,7 +68,7 @@ export const DEBUG_STRINGS = {
     solved: '正解：rqt_graph は誰が誰とつながっているかを見せる。2 つの故障はつながりの欠けや分断として見える。グラフがきれいなら残りは TF だけで、tf2_echo で確かめられる。まずそこから始め、専用のツールで確かめよう。',
     notYet: 'まだ：故障ごとにツールを 1 つずつ試し、いつも区別できるものを探そう。',
     used: '使ったツール',
-    docs: 'ROS 2 ドキュメント (Jazzy)',
+    docs: 'ROS 2 ドキュメント (Humble)',
     glossary: [
       ['ros2 topic hz', 'トピックにメッセージが届く頻度を表示する'],
       ['ros2 topic echo', 'トピックのメッセージを 1 つずつ表示する'],

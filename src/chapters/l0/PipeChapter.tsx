@@ -69,7 +69,7 @@ export default function PipeChapter({ t }: { t: Strings }) {
         <p className={`verdict ${ok ? 'ok' : 'no'}`} data-k="challenge">{ok ? '✓ ' + s.solved : s.notYet}</p>
         <p className="group-h">{s.words}</p>
         <dl className="gloss">{s.glossary.map(([k, v]) => <div key={k} style={{ display: 'contents' }}><dt><code>{k}</code></dt><dd>{v}</dd></div>)}</dl>
-        <p className="src">{t.source}: <a href={`${SOURCE_REPO}/blob/main/config/nav2_params.yaml`}>nav2_params.yaml</a> · <a href="https://docs.nav2.org/concepts/index.html">Nav2 concepts</a></p>
+        <p className="src">{t.source}: <a href={`${SOURCE_REPO}/blob/main/config/nav2_params.yaml`}>nav2_params.yaml</a> · <a href="https://docs.nav2.org/jazzy/getting_started/navigation_concepts/">Nav2 concepts</a></p>
       </div>
     </>
   )

@@ -119,7 +119,7 @@ export default function BfsChapter({ t }: { t: Strings }) {
         {s.cost.map((l) => <p key={l}>{l}</p>)}
         <p className="group-h">{s.words}</p>
         <Gloss items={s.glossary} />
-        <p className="src">{t.source}: <a href="https://docs.python.org/3/library/collections.html#collections.deque">Python docs: collections.deque</a> · <a href="https://github.com/ros-navigation/navigation2/blob/humble/nav2_costmap_2d/include/nav2_costmap_2d/cost_values.hpp#L42-L46">nav2_costmap_2d cost_values.hpp:42-46 (Humble)</a> · <a href="https://docs.nav2.org/configuration/packages/configuring-navfn.html">Nav2: NavFn planner (use_astar)</a> · <a href="https://docs.nav2.org/configuration/packages/costmap-plugins/inflation.html">Nav2: inflation layer</a></p>
+        <p className="src">{t.source}: <a href="https://docs.python.org/3/library/collections.html#collections.deque">Python docs: collections.deque</a> · <a href="https://github.com/ros-navigation/navigation2/blob/humble/nav2_costmap_2d/include/nav2_costmap_2d/cost_values.hpp#L42-L46">nav2_costmap_2d cost_values.hpp:42-46 (Humble)</a> · <a href="https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/planners_plugins/configuring_navfn/">Nav2: NavFn planner (use_astar)</a> · <a href="https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/inflation/">Nav2: inflation layer</a></p>
       </div>
     </>
   )

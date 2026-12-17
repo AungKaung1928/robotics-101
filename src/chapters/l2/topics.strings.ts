@@ -3,13 +3,13 @@ export const TOPICS_STRINGS = {
   en: {
     srcGloss: { rates: 'README (measured rates)' },
     title: 'ROS 2: topics',
-    learn: 'You will learn: nodes talk through topics, named channels where one node publishes and any number of nodes subscribe.',
+    learn: 'You will learn: nodes talk through topics, named channels where nodes publish and any number of nodes subscribe.',
     everyday: 'Everyday: a radio station. It broadcasts on one frequency without knowing who listens, and every radio tuned to it hears the same song. Tune one step off and you hear nothing.',
     lines: [
       'ros_gz_bridge publishes each LiDAR scan on the topic /scan, 5 times a second. It does not know who listens.',
       'slam_toolbox, nav2 and rviz2 each subscribe to /scan, and each gets its own copy of every scan (the dots).',
       'Nav2 answers on another topic, /cmd_vel: speed commands, 20 times a second, back to the robot.',
-      'The name is the only link. One wrong letter and the node hears nothing, and ROS prints no error.',
+      'The nodes find each other by topic name. One wrong letter and the node hears nothing, and ROS prints no error.',
     ],
     mine: 'my_node subscribes to',
     breakIt: 'Break it: slam_toolbox listens on /laser_scan',
@@ -35,13 +35,13 @@ export const TOPICS_STRINGS = {
   ja: {
     srcGloss: { rates: 'README（測定したレート）' },
     title: 'ROS 2：トピック',
-    learn: '学ぶこと：ノードはトピックで話す。トピックは名前の付いたチャンネルで、1つのノードが publish し、何個のノードでも subscribe できる。',
+    learn: '学ぶこと：ノードはトピックで話す。トピックは名前の付いたチャンネルで、ノードが publish し、何個のノードでも subscribe できる。',
     everyday: '身近な例：ラジオ局。だれが聞いているか知らずに1つの周波数で放送し、合わせたラジオはどれも同じ曲を聞く。周波数が少しずれると何も聞こえない。',
     lines: [
       'ros_gz_bridge は LiDAR のスキャンを /scan というトピックに1秒5回 publish する。誰が聞いているかは知らない。',
       'slam_toolbox、nav2、rviz2 はそれぞれ /scan を subscribe し、どのスキャンも自分用のコピーを受け取る（点）。',
       'Nav2 は別のトピック /cmd_vel で答える：速度指令を1秒20回、ロボットへ返す。',
-      'つながりは名前だけ。1文字違えばノードには何も届かず、ROS はエラーも出さない。',
+      'ノードどうしはトピック名で相手を見つける。1文字違えばノードには何も届かず、ROS はエラーも出さない。',
     ],
     mine: 'my_node が subscribe する名前',
     breakIt: '壊す：slam_toolbox が /laser_scan を聞く',

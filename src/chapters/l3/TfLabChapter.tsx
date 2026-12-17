@@ -13,7 +13,7 @@ import LazyRecap from '../../extras/anim/LazyRecap'
 import { tflabRecap, type TflabFirst } from '../../extras/anim/tflabRecap'
 import { nextChapterHref } from '../../extras/anim/nextChapter'
 
-const CODE = ['src/tf_anomaly_detector.cpp#L37-L39', 'src/tf_anomaly_detector.cpp#L103-L110', 'test/test_tf_lab_missing_link.cpp#L56-L58']
+const CODE = ['src/tf_anomaly_detector.cpp#L43-L45', 'src/tf_anomaly_detector.cpp#L109-L112', 'test/test_tf_lab_missing_link.cpp#L56-L58']
 const TEST = 'TFLabMissingLink.FixedChainReportsMapToBaseLinkHealthy'
 const BASE = { x: 0, y: 0, yaw: 0 }
 const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches

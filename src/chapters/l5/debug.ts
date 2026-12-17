@@ -7,7 +7,7 @@
  * - rqt_graph defaults (rqt_graph jazzy ac25135 src/rqt_graph/ros_graph.py:141-146 'Nodes only', :243-246 Dead sinks + Leaf topics hidden on first start; states are saved between runs)
  * Tool outputs here are simplified pictures of what each tool shows, not captured terminal output.
  */
-export const DOCS = 'https://docs.ros.org/en/jazzy/Tutorials'
+export const DOCS = 'https://docs.ros.org/en/humble/Tutorials'
 export const TOOLS = ['hz', 'echo', 'graph', 'tf', 'bag'] as const
 export type Tool = (typeof TOOLS)[number]
 export const CMD: Record<Tool, string> = {

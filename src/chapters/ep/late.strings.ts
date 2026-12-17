@@ -2,10 +2,10 @@
 export const LATE_STRINGS = {
   en: {
     title: 'Telemetry: when messages arrive late',
-    learn: 'You will learn: every message carries the time it was measured, and the robot must use that stamp, not the time it arrived.',
+    learn: 'You will learn: sensor messages carry the time they were measured, and the robot must use that stamp, not the time it arrived.',
     lines: [
       'A sensor sends a reading 10 times a second over Wi-Fi. Each message carries header.stamp: when it was measured. In this example, most take 25-40 ms to arrive.',
-      'At 0.6 s the Wi-Fi hiccups. Readings #6-#9 are held up and arrive after #10. If the robot acts on each message as it arrives, it uses #10, then jumps back to the older #6: its picture of the world goes back in time.',
+      'At 0.6 s the Wi-Fi hiccups. Readings #6-#9 are held up and arrive after #10. If the robot acts on each message as it arrives, it uses #10, then jumps back to the older #6: its picture of the world goes back in time. Inside one ROS 2 topic, one sender\'s messages stay in order; mix-ups come from other links or several senders.',
       'Two fixes. A max age drops anything measured too long ago, but the number needs tuning. A stamp check drops anything older than the newest reading already used, and needs no tuning.',
     ],
     runsHere: 'Python shown; the page runs the same logic in JavaScript.',
@@ -39,10 +39,10 @@ export const LATE_STRINGS = {
   },
   ja: {
     title: 'テレメトリ：メッセージが遅れて届くとき',
-    learn: '学ぶこと：各メッセージは測った時刻を持っている。ロボットは届いた時刻ではなく、そのスタンプを使う必要がある。',
+    learn: '学ぶこと：センサーのメッセージは測った時刻を持っている。ロボットは届いた時刻ではなく、そのスタンプを使う必要がある。',
     lines: [
       'センサーは Wi-Fi で1秒に10回読み取り値を送る。各メッセージは header.stamp（測った時刻）を持つ。この例では、ほとんどは 25〜40 ms で届く。',
-      '0.6 秒で Wi-Fi が一瞬止まる。#6〜#9 は足止めされ、#10 より後に届く。届いた順にそのまま使うと、#10 の次に古い #6 に戻ってしまう：ロボットの世界の見え方が過去に戻る。',
+      '0.6 秒で Wi-Fi が一瞬止まる。#6〜#9 は足止めされ、#10 より後に届く。届いた順にそのまま使うと、#10 の次に古い #6 に戻ってしまう：ロボットの世界の見え方が過去に戻る。1つの ROS 2 トピックの中では、同じ送り手のメッセージの順序は守られる。このような入れ替わりは、別の通信や複数の送り手で起きる。',
       '直し方は2つ。最大年齢（max age）は古すぎるデータを捨てるが、値の調整が要る。スタンプ確認は「すでに使った最新より古いもの」を捨てる。調整は要らない。',
     ],
     runsHere: '表示は Python。このページは同じロジックを JavaScript で動かしている。',

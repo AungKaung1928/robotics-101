@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { LEVEL_BODY, LEVELS, courseNeighbour, courseNum, isTyping, keyPage, levelPage, readingChain, readingIndex } from './levels'
-import { parseRoute } from '../lib/route'
+import { LEVEL_BODY, LEVELS, TOPICS, courseNeighbour, courseNum, courseStats, isTyping, keyPage, levelPage, readingChain, readingIndex } from './levels'
+import { EP_CHAPTERS } from '../chapters/ep'
+import { CHAPTERS, parseRoute } from '../lib/route'
+import INDEX from '../../index.html?raw'
+import README from '../../README.md?raw'
 
 describe('levelPage', () => {
   it('opens a Level 1 chapter with its number and neighbours', () => {
@@ -104,5 +107,22 @@ describe('keyPage (keyboard in App.tsx)', () => {
       expect(keyPage('ArrowRight', `#/${chain[k]}`)).toBe(chain[k + 1])
       expect(keyPage('ArrowLeft', `#/${chain[k]}`)).toBe(chain[k - 1])
     }
+  })
+})
+
+describe('home page course facts', () => {
+  const n = courseStats()
+  it('every counted chapter has a body and a unique id', () => {
+    const ids = [...LEVELS.flat(), ...EP_CHAPTERS].map((c) => c.id)
+    expect(new Set(ids).size).toBe(n.chapters)
+    expect(LEVELS.every((l) => l.length > 0)).toBe(true)
+    for (const id of ids) expect(id in LEVEL_BODY || (CHAPTERS as readonly string[]).includes(id), id).toBe(true)
+  })
+  it('every topic opens an existing chapter', () => {
+    for (const [name, to] of TOPICS) expect(readingChain(), name).toContain(to)
+  })
+  it('README and the share metadata state the counted numbers', () => {
+    expect(README).toContain(`${n.chapters} chapters (${n.levels} levels + ${n.optional} optional)`)
+    for (const s of INDEX.match(/\d+ (?:free )?chapters/g) ?? ['none']) expect(s).toMatch(new RegExp(`^${n.chapters} `))
   })
 })

@@ -11,7 +11,7 @@ import './scope.css'
 const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 const LX = 96, CW = 128, RH = 44, TOP = 40, DOT = 15
 
-/** 0.12: which skills Levels 1-4 + EP use (dots from scope.ts TAGS); break-it = skip C++; challenge = the most-used skill. */
+/** 0.12: which skills Levels 1-6 + EP use (dots from scope.ts TAGS); break-it = skip C++; challenge = the most-used skill. */
 export default function ScopeChapter({ t }: { t: Strings }) {
   const s = stringsFor(SCOPE_STRINGS, t, 'l0.scope.SCOPE_STRINGS')
   const sc = useMemo(() => scenario(), [])

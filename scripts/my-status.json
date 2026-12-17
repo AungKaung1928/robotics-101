@@ -197,10 +197,10 @@
   "back": "k that ends at cost 10 (no cliff)"
  },
  "core:costmap.twoMaps": {
-  "status": "pass",
-  "en": "Both of his costmaps inflate the same way (k 3.0, 0.55 m): the global one over the whole map for the planner, the local one in a 3 × 3 m window for the controller.",
-  "my": "စက်ရုပ်ရဲ့ costmap နှစ်ခုလုံးက (k 3.0၊ 0.55 m) အတိုင်း အတူတူ ချဲ့ပါတယ်- global က planner အတွက် မြေပုံတစ်ခုလုံးစာ ဖြစ်ပြီး local ကတော့ controller အတွက် 3 × 3 m window အတွင်းမှာ ဖြစ်ပါတယ်။",
-  "back": "Both of the robot's costmaps are expanded in the same way (k 3.0, 0.55 m): the global one is the entire map for the planner, and the local one is within a 3 × 3 m window for the controller."
+  "status": "lint-only",
+  "en": "Both costmaps in this setup inflate the same way (k 3.0, 0.55 m): the global one over the whole map for the planner, the local one in a 3 × 3 m window for the controller.",
+  "my": "ဒီ setup ထဲက costmap နှစ်ခုလုံးက (k 3.0၊ 0.55 m) အတိုင်း အတူတူ ချဲ့ပါတယ်- global က planner အတွက် မြေပုံတစ်ခုလုံးစာ ဖြစ်ပြီး local ကတော့ controller အတွက် 3 × 3 m window အတွင်းမှာ ဖြစ်ပါတယ်။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "core:costmap.window": {
   "status": "pass",
@@ -247,7 +247,7 @@
  },
  "core:detect.noise": {
   "status": "pass",
-  "en": "add his sensor noise (σ 1 cm, Gaussian, URDF)",
+  "en": "add the sensor noise (σ 1 cm, Gaussian, URDF)",
   "my": "ဆင်ဆာ noise ထည့်ရန် (σ 1 cm, Gaussian, URDF)",
   "back": "Add sensor noise (σ 1 cm, Gaussian, URDF)"
  },
@@ -388,7 +388,7 @@
  },
  "core:goal.timeAccel": {
   "status": "pass",
-  "en": "with his 2.5 m/s² limit",
+  "en": "with the 2.5 m/s² limit",
   "my": "2.5 m/s² ကန့်သတ်ချက်နဲ့",
   "back": "With 2.5 m/s² limit"
  },
@@ -417,10 +417,10 @@
   "back": "Cells in page grid (10 × 10 m)"
  },
  "core:grid.gSlam": {
-  "status": "pass",
-  "en": "How his SLAM uses scans",
-  "my": "စက်ရုပ်ရဲ့ SLAM က scan တွေကို ဘယ်လို သုံးသလဲ",
-  "back": "How the robot's SLAM uses scans"
+  "status": "lint-only",
+  "en": "How this setup’s SLAM uses scans",
+  "my": "ဒီ setup ရဲ့ SLAM က scan တွေကို ဘယ်လို သုံးသလဲ",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "core:grid.kept": {
   "status": "pass",
@@ -436,7 +436,7 @@
  },
  "core:grid.lines.0": {
   "status": "pass",
-  "en": "Each cell keeps a score for how sure the map is that something is there (the textbook grid: the score is the log-odds, one number that goes up with each hit and down with each miss); grey is unknown. slam_toolbox, the map-building node in his setup, works differently: it keeps the scans and where they were taken, and redraws the map when it recognises a place it has seen before (a loop closure), so walls can move.",
+  "en": "Each cell keeps a score for how sure the map is that something is there (the textbook grid: the score is the log-odds, one number that goes up with each hit and down with each miss); grey is unknown. slam_toolbox, the map-building node in this setup, works differently: it keeps the scans and where they were taken, and redraws the map when it recognises a place it has seen before (a loop closure), so walls can move.",
   "my": "cell တစ်ခုစီမှာ အဲဒီနေရာမှာ တစ်ခုခု ရှိတယ်လို့ မြေပုံက ဘယ်လောက် သေချာသလဲဆိုတဲ့ အမှတ်တစ်ခု သိမ်းထားပါတယ် (textbook grid- အဲဒီ အမှတ်က log-odds ပါ၊ ထိမိတိုင်း တက်ပြီး လွဲတိုင်း ကျတဲ့ ဂဏန်းတစ်ခုပါ)၊ မီးခိုးရောင်က မသိသေးတဲ့ cell ပါ။ slam_toolbox (ဒီ setup ထဲက မြေပုံဆွဲတဲ့ node) ကတော့ တခြားနည်းနဲ့ အလုပ်လုပ်ပါတယ်- scan တွေနဲ့ ဘယ်နေရာမှာ ယူခဲ့သလဲဆိုတာကို သိမ်းထားပြီး အရင်က မြင်ဖူးတဲ့ နေရာကို ပြန်မှတ်မိတဲ့အခါ (loop closure) မြေပုံကို ပြန်ဆွဲတာမို့ နံရံတွေ ရွေ့သွားနိုင်ပါတယ်။",
   "note": "hand 2026-11-26: lint clean (my-shipped test); no Gemini check (429)"
  },
@@ -490,10 +490,10 @@
   "back": "Added scans"
  },
  "core:grid.unknown": {
-  "status": "pass",
-  "en": "His NavFn planner may route through grey unknown cells (allow_unknown: true), so it can plan before the map is complete; the local costmap handles what the sensor sees on the way.",
-  "my": "စက်ရုပ်ရဲ့ NavFn planner က မီးခိုးရောင် cell တွေ (allow_unknown: true) ကနေ လမ်းကြောင်း ဆွဲပေးနိုင်တာမို့ မြေပုံ မပြီးခင်မှာ လမ်းကြောင်း သတ်မှတ်နိုင်ပါတယ်၊ လမ်းမှာ ဆင်ဆာ မြင်တာတွေကိုတော့ local costmap က ကိုင်တွယ်ပါတယ်။",
-  "back": "The robot's NavFn planner can path through gray cells (allow_unknown: true), so routes can be set before the map is complete; sensor observations on the way are handled by the local costmap."
+  "status": "lint-only",
+  "en": "This setup’s NavFn planner may route through grey unknown cells (allow_unknown: true), so it can plan before the map is complete; the local costmap handles what the sensor sees on the way.",
+  "my": "ဒီ setup ရဲ့ NavFn planner က မီးခိုးရောင် cell တွေ (allow_unknown: true) ကနေ လမ်းကြောင်း ဆွဲပေးနိုင်တာမို့ မြေပုံ မပြီးခင်မှာ လမ်းကြောင်း သတ်မှတ်နိုင်ပါတယ်၊ လမ်းမှာ ဆင်ဆာ မြင်တာတွေကိုတော့ local costmap က ကိုင်တွယ်ပါတယ်။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "core:keys": {
   "status": "pass",
@@ -676,12 +676,6 @@
   "my": "ဖွင့်ထားပြီ",
   "back": "Already opened",
   "gemini_back": "Enabled"
- },
- "core:levels.soon": {
-  "status": "pass",
-  "en": "Coming next",
-  "my": "မကြာမီ လာပါမည်",
-  "back": "Coming soon"
  },
  "core:next": {
   "status": "pass",
@@ -1043,10 +1037,10 @@
   "gemini_back": "Its NavFn planner runs Dijkstra (or A*) just like the costmap view above. Nav2's inflation layer smoothly decreases the cost as distance from the obstacle increases. For visibility, this page uses only a single step (+4). If all costs are equal, Dijkstra pops cells in ring order just like BFS."
  },
  "ep/bfs:costNote": {
-  "status": "pass-alt",
-  "en": "Each cell touching a wall now costs 5 instead of 1. Dijkstra takes out the cheapest cell first. On the starting map: 15 steps at cost 15, against the BFS path's 13 steps at cost 41. Longer, but never brushing a wall. After you edit walls, the readout below shows the new cost (if a path still exists).",
-  "my": "အခု နံရံနဲ့ ထိနေတဲ့ cell တစ်ခုစီက cost 1 အစား 5 ကျပါတယ်။ Dijkstra က အသက်သာဆုံး cell ကို အရင် ထုတ်ပါတယ်။ စစချင်း မြေပုံမှာ 15 ဆင့်၊ cost 15 ပါ၊ BFS လမ်းကြောင်းကတော့ 13 ဆင့်၊ cost 41 ပါ။ ပိုရှည်ပေမဲ့ နံရံကို ဘယ်တော့မှ မပွတ်ပါဘူး။ နံရံတွေကို ပြင်ပြီးရင် အောက်က ဖတ်ကွက်မှာ cost အသစ်ကို ပြပါတယ် (လမ်းကြောင်း ရှိနေသေးရင်)။",
-  "back": "Now each cell touching a wall drops from cost 1 to cost 5 (as written, 'instead of 1, 5 falls'). Dijkstra takes out the cheapest cell first. At the very start, on the map, there is 15 steps, cost 15; the BFS route is 13 steps, cost 41. Although longer, it never rubs against the wall. After you edit the walls, the reading slot below shows the new cost (if a route still exists)."
+  "status": "lint-only",
+  "en": "Each cell touching a wall now costs 5 instead of 1. Dijkstra takes out the cell with the cheapest total so far first. On the starting map: 15 steps at cost 15, against the BFS path's 13 steps at cost 41. Longer, but never brushing a wall. After you edit walls, the readout below shows the new cost (if a path still exists).",
+  "my": "အခု နံရံနဲ့ ထိနေတဲ့ cell တစ်ခုစီက cost 1 အစား 5 ကျပါတယ်။ Dijkstra က အခုထိ စုစုပေါင်း cost အသက်သာဆုံး cell ကို အရင် ထုတ်ပါတယ်။ စစချင်း မြေပုံမှာ 15 ဆင့်၊ cost 15 ပါ၊ BFS လမ်းကြောင်းကတော့ 13 ဆင့်၊ cost 41 ပါ။ ပိုရှည်ပေမဲ့ နံရံကို ဘယ်တော့မှ မပွတ်ပါဘူး။ နံရံတွေကို ပြင်ပြီးရင် အောက်က ဖတ်ကွက်မှာ cost အသစ်ကို ပြပါတယ် (လမ်းကြောင်း ရှိနေသေးရင်)။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "ep/bfs:costOff": {
   "status": "pass",
@@ -1481,10 +1475,10 @@
   "back": "A newer message arriving before an older one"
  },
  "ep/late:learn": {
-  "status": "pass-alt",
-  "en": "You will learn: every message carries the time it was measured, and the robot must use that stamp, not the time it arrived.",
-  "my": "သင်ယူမယ့်အရာ: message တိုင်းမှာ တိုင်းတာခဲ့တဲ့ အချိန် ပါပါတယ်။ စက်ရုပ်က ရောက်လာတဲ့ အချိန်ကို မဟုတ်ဘဲ အဲဒီ stamp ကို သုံးရပါမယ်။",
-  "back": "What you will learn: every message carries the time it was measured. The robot must use that stamp, not the time it arrives."
+  "status": "lint-only",
+  "en": "You will learn: sensor messages carry the time they were measured, and the robot must use that stamp, not the time it arrived.",
+  "my": "သင်ယူမယ့်အရာ: ဆင်ဆာ message တွေမှာ တိုင်းတာခဲ့တဲ့ အချိန် ပါပါတယ်။ စက်ရုပ်က ရောက်လာတဲ့ အချိန်ကို မဟုတ်ဘဲ အဲဒီ stamp ကို သုံးရပါမယ်။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "ep/late:lines.0": {
   "status": "pass-alt",
@@ -1493,10 +1487,10 @@
   "back": "A sensor sends a value 10 times per second over Wi-Fi. Each message carries header.stamp: the time it was measured. Most take 25-40 ms to arrive."
  },
  "ep/late:lines.1": {
-  "status": "pass-alt",
-  "en": "At 0.6 s the Wi-Fi hiccups. Readings #6-#9 are held up and arrive after #10. If the robot acts on each message as it arrives, it uses #10, then jumps back to the older #6: its picture of the world goes back in time.",
-  "my": "0.6 s မှာ Wi-Fi ခဏ ထစ်သွားပါတယ်။ #6-#9 တန်ဖိုးတွေ ပိတ်မိနေပြီး #10 ပြီးမှ ရောက်လာပါတယ်။ စက်ရုပ်က message တစ်ခုစီကို ရောက်တာနဲ့ သုံးရင် #10 ကို သုံးပြီးမှ ပိုဟောင်းတဲ့ #6 ကို ပြန်ခုန်သွားပါတယ်: စက်ရုပ်ရဲ့ ကမ္ဘာမြင်ကွင်းက အတိတ်ကို ပြန်ရောက်သွားပါတယ်။",
-  "back": "At 0.6 s the Wi-Fi stutters briefly. Values #6-#9 are stuck and arrive only after #10. If the robot uses each message as soon as it arrives, it uses #10 and then jumps back to the older #6: the robot's view of the world goes back into the past."
+  "status": "lint-only",
+  "en": "At 0.6 s the Wi-Fi hiccups. Readings #6-#9 are held up and arrive after #10. If the robot acts on each message as it arrives, it uses #10, then jumps back to the older #6: its picture of the world goes back in time. Inside one ROS 2 topic, one sender's messages stay in order; mix-ups come from other links or several senders.",
+  "my": "0.6 s မှာ Wi-Fi ခဏ ထစ်သွားပါတယ်။ #6-#9 တန်ဖိုးတွေ ပိတ်မိနေပြီး #10 ပြီးမှ ရောက်လာပါတယ်။ စက်ရုပ်က message တစ်ခုစီကို ရောက်တာနဲ့ သုံးရင် #10 ကို သုံးပြီးမှ ပိုဟောင်းတဲ့ #6 ကို ပြန်ခုန်သွားပါတယ်: စက်ရုပ်ရဲ့ ကမ္ဘာမြင်ကွင်းက အတိတ်ကို ပြန်ရောက်သွားပါတယ်။ ROS 2 topic တစ်ခုထဲမှာ ပို့သူ တစ်ခုတည်းရဲ့ message တွေက အစဉ်အတိုင်း ရှိပါတယ်၊ ဒီလို ရောထွေးတာက တခြား ဆက်ကြောင်းတွေ ဒါမှမဟုတ် ပို့သူ အများကြီးကနေ လာတာပါ။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "ep/late:lines.2": {
   "status": "pass-alt",
@@ -1892,10 +1886,10 @@
   "back": "How many times per second: 5 Hz = loop 5 times per second"
  },
  "l0/loop:learn": {
-  "status": "pass-alt",
-  "en": "You will learn: every robot runs one loop, again and again: look, decide, move.",
-  "my": "သင် လေ့လာရမှာကတော့- စက်ရုပ်တိုင်းဟာ ကြည့်မယ်၊ ဆုံးဖြတ်မယ်၊ လှုပ်ရှားမယ် ဆိုတဲ့ loop တစ်ခုကိုပဲ ထပ်ခါတလဲလဲ လုပ်ဆောင်နေတာ ဖြစ်ပါတယ်။",
-  "back": "What you will learn: every robot just repeats one loop over and over: look, decide, move."
+  "status": "lint-only",
+  "en": "You will learn: autonomous robots run one loop, again and again: look, decide, move.",
+  "my": "သင် လေ့လာရမှာကတော့- အလိုအလျောက် စက်ရုပ်တွေဟာ ကြည့်မယ်၊ ဆုံးဖြတ်မယ်၊ လှုပ်ရှားမယ် ဆိုတဲ့ loop တစ်ခုကိုပဲ ထပ်ခါတလဲလဲ လုပ်ဆောင်နေတာ ဖြစ်ပါတယ်။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l0/loop:lines.0": {
   "status": "pass-alt",
@@ -2009,16 +2003,16 @@
   "note": "consistency: copied from ep/bfs:words"
  },
  "l0/meet:answers.notRobot": {
-  "status": "pass-alt",
-  "en": "not a robot",
-  "my": "စက်ရုပ် မဟုတ်ပါ",
-  "back": "Not a robot"
+  "status": "lint-only",
+  "en": "not autonomous",
+  "my": "အလိုအလျောက် မဟုတ်",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l0/meet:answers.robot": {
-  "status": "pass-alt",
-  "en": "a robot",
-  "my": "စက်ရုပ် တစ်ခု",
-  "back": "A robot"
+  "status": "lint-only",
+  "en": "autonomous",
+  "my": "အလိုအလျောက်",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l0/meet:car": {
   "status": "pass-alt",
@@ -2027,11 +2021,10 @@
   "back": "Who decides when the car turns?"
  },
  "l0/meet:check": {
-  "status": "pass-alt",
-  "en": "Check: a toy car follows your remote control. Robot or not?",
-  "my": "စစ်ကြည့်- ကစားစရာကားက သင် ရီမုတ်နဲ့ ထိန်းတဲ့အတိုင်း လုပ်ပါတယ်။ စက်ရုပ် လား၊ မဟုတ်ဘူးလား။",
-  "back": "Check: the toy car does as you control it with the remote. Is it a robot or not?",
-  "note": "spelling: ရီမု -> ရီမုတ် (blind checker, 2026-11-24)"
+  "status": "lint-only",
+  "en": "Check: a toy car follows your remote control. Autonomous or not?",
+  "my": "စစ်ကြည့်- ကစားစရာကားက သင် ရီမုတ်နဲ့ ထိန်းတဲ့အတိုင်း လုပ်ပါတယ်။ အလိုအလျောက် လား၊ မဟုတ်ဘူးလား။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l0/meet:decides": {
   "status": "pass-alt",
@@ -2052,10 +2045,10 @@
   "back": "This is a sketch and not the real scale."
  },
  "l0/meet:glossary.0.0": {
-  "status": "pass-alt",
-  "en": "robot",
-  "my": "စက်ရုပ်",
-  "back": "Robot"
+  "status": "lint-only",
+  "en": "autonomous robot",
+  "my": "အလိုအလျောက် စက်ရုပ်",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l0/meet:glossary.0.1": {
   "status": "pass-alt",
@@ -2082,10 +2075,10 @@
   "back": "TurtleBot3 Burger"
  },
  "l0/meet:glossary.2.1": {
-  "status": "pass-alt",
-  "en": "the small learning robot used in every chapter",
-  "my": "သင်ခန်းစာတိုင်းမှာ အသုံးပြုမယ့် လေ့လာရေး စက်ရုပ် အသေးစား",
-  "back": "A small learning robot that will be used in every lesson"
+  "status": "lint-only",
+  "en": "the small learning robot used in most chapters",
+  "my": "အခန်း အများစုမှာ အသုံးပြုမယ့် လေ့လာရေး စက်ရုပ် အသေးစား",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l0/meet:itself": {
   "status": "pass-alt",
@@ -2148,16 +2141,16 @@
   "back": "You, with the remote"
  },
  "l0/meet:right": {
-  "status": "pass-alt",
-  "en": "Yes: you do the sensing and deciding, so it is not a robot.",
-  "my": "ဟုတ်ပါတယ်။ သင်ကိုယ်တိုင် အာရုံခံပြီး ဆုံးဖြတ်တာ ဖြစ်တဲ့အတွက် ဒါဟာ စက်ရုပ် မဟုတ်ပါဘူး။",
-  "back": "Correct. Because you yourself sense and decide, this is not a robot."
+  "status": "lint-only",
+  "en": "Yes: you do the sensing and deciding, so it is not autonomous.",
+  "my": "ဟုတ်ပါတယ်: သင်က အာရုံခံခြင်းနဲ့ ဆုံးဖြတ်ခြင်းကို ပြုလုပ်တာဖြစ်လို့ အလိုအလျောက် မဟုတ်ပါဘူး။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l0/meet:robot": {
-  "status": "pass-alt",
-  "en": "A robot?",
-  "my": "စက်ရုပ် လား",
-  "back": "Is it a robot"
+  "status": "lint-only",
+  "en": "An autonomous robot?",
+  "my": "အလိုအလျောက် စက်ရုပ် လား",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l0/meet:senses": {
   "status": "pass-alt",
@@ -2178,10 +2171,10 @@
   "back": "138 × 178 × 192 mm (length × width × height), 1 kg, 2 h 30 min"
  },
  "l0/meet:steps.0": {
-  "status": "pass-alt",
-  "en": "A robot is a machine that senses, decides and moves by itself. Three you may have met: a robot vacuum cleaner, a delivery robot on the pavement, a robot arm in a factory.",
-  "my": "စက်ရုပ် ဆိုတာ သူ့အလိုလို သိမြင်နိုင်တယ်၊ ဆုံးဖြတ်နိုင်တယ်၊ လှုပ်ရှားနိုင်တဲ့ စက်တစ်မျိုး ဖြစ်ပါတယ်။ သင် တွေ့ဖူးနိုင်တဲ့ စက်ရုပ် 3 မျိုးကတော့- ဖုန်စုပ်စက်ရုပ်၊ လမ်းပေါ်က ပစ္စည်းပို့စက်ရုပ်နဲ့ စက်ရုံသုံး စက်ရုပ် လက်မောင်းတွေပဲ ဖြစ်ပါတယ်။",
-  "back": "A robot is a kind of machine that can sense, decide, and move by itself. Three kinds of robots you may have seen are: vacuum robots, street delivery robots, and factory robot arms."
+  "status": "lint-only",
+  "en": "An autonomous robot is a machine that senses, decides and moves by itself. Some robots are driven by a person instead (teleoperated), such as bomb-disposal robots. Three autonomous ones you may have met: a robot vacuum cleaner, a delivery robot on the pavement, a robot arm in a factory.",
+  "my": "အလိုအလျောက် စက်ရုပ် ဆိုတာ သူ့အလိုလို သိမြင်နိုင်တယ်၊ ဆုံးဖြတ်နိုင်တယ်၊ လှုပ်ရှားနိုင်တဲ့ စက်တစ်မျိုး ဖြစ်ပါတယ်။ တချို့ စက်ရုပ်တွေကိုတော့ ဗုံးရှင်းတဲ့ စက်ရုပ်တွေလို လူက အဝေးကနေ မောင်းပါတယ် (teleoperated)။ သင် တွေ့ဖူးနိုင်တဲ့ အလိုအလျောက် စက်ရုပ် 3 မျိုးကတော့- ဖုန်စုပ်စက်ရုပ်၊ လမ်းပေါ်က ပစ္စည်းပို့စက်ရုပ်နဲ့ စက်ရုံသုံး စက်ရုပ် လက်မောင်းတွေပဲ ဖြစ်ပါတယ်။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l0/meet:steps.1": {
   "status": "pass-alt",
@@ -2543,10 +2536,10 @@
   "back": "Challenge - break it, look at where the information stops, and click the broken program."
  },
  "l0/pipe:does.controller": {
-  "status": "pass-alt",
-  "en": "turns the path into wheel speeds",
-  "my": "လမ်းကြောင်းကို ဘီး အမြန်နှုန်းတွေအဖြစ် ပြောင်းလဲ",
-  "back": "Convert the path into wheel speeds"
+  "status": "lint-only",
+  "en": "turns the path into speed commands",
+  "my": "လမ်းကြောင်းကို အမြန်နှုန်း command တွေအဖြစ် ပြောင်းလဲ",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l0/pipe:does.costmap": {
   "status": "pass-alt",
@@ -2995,10 +2988,10 @@
   "back": "terminal"
  },
  "l0/scope:src": {
-  "status": "pass-alt",
-  "en": "the chapters of this course: the code, links and commands each one shows (counted again by a test on every build).",
-  "my": "ဒီသင်တန်းရဲ့ အခန်းတွေ- အခန်းတစ်ခုစီ ပြတဲ့ ကုဒ်၊ link နဲ့ command တွေပါ (build တိုင်းမှာ test တစ်ခုက ပြန်ရေတွက်ပါတယ်)။",
-  "back": "This course's chapters: the code, links and commands each chapter shows (a test recounts on every build)."
+  "status": "lint-only",
+  "en": "the chapters of this course: the code, links and commands each one shows. An automated test recounts them from the chapter files.",
+  "my": "ဒီသင်တန်းရဲ့ အခန်းတွေ- အခန်းတစ်ခုစီ ပြတဲ့ ကုဒ်၊ link နဲ့ command တွေပါ။ အလိုအလျောက် test တစ်ခုက အခန်းဖိုင်တွေကနေ ပြန်ရေတွက်ပါတယ်။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l0/scope:title": {
   "status": "pass-alt",
@@ -3098,9 +3091,9 @@
  },
  "l0/sense:glossary.2.1": {
   "status": "pass-alt",
-  "en": "a distance sensor that spins and measures all around",
-  "my": "ပတ်ပတ်လည်ကို လည်ပတ်တိုင်းတာပေးတဲ့ အကွာအဝေး ဆင်ဆာ",
-  "back": "A distance sensor that spins around and measures all around"
+  "en": "a sensor that measures distance with laser light; this robot's spins to measure all around",
+  "my": "လေဆာအလင်းနဲ့ အကွာအဝေးကို တိုင်းတာတဲ့ ဆင်ဆာ၊ ဒီစက်ရုပ်ရဲ့ ဆင်ဆာက ပတ်ဝန်းကျင်တစ်ခုလုံးကို တိုင်းတာဖို့ လည်ပတ်နေပါတယ်",
+  "back": "A sensor that measures distance with laser light; this robot's sensor rotates to measure the entire environment"
  },
  "l0/sense:learn": {
   "status": "pass-alt",
@@ -3668,10 +3661,10 @@
   "back": "A simulator is a created world on a computer - it contains a created robot, created walls and created sensor numbers. The program that drives the created robot can later also drive a real robot."
  },
  "l0/simwhat:steps.1": {
-  "status": "pass-alt",
-  "en": "Why people start there: it is free, nothing breaks, the same test runs the same way every time, and one click puts everything back. This site has been a tiny 2D simulator all along.",
-  "my": "ဒါကို ဘာလို့ အရင်သုံးကြတာလဲဆိုရင် အလကားရတယ်၊ ဘာမှမပျက်စီးဘူး၊ စမ်းသပ်မှု တစ်ခုကို လုပ်တိုင်း အမြဲတမ်း ပုံစံတူ ထွက်တယ်၊ ပြီးတော့ ကလစ် တစ်ချက်နှိပ်ရုံနဲ့ အားလုံးကို မူလအတိုင်း ပြန်လုပ်လို့ရလို့ပါ။ ဒီ website ကလည်း အစကတည်းက 2D ဆင်မျူလေတာ အသေးလေး တစ်ခု ဖြစ်ပါတယ်။",
-  "back": "The reason people use it first is that it is free, nothing gets broken, every time you run an experiment it comes out identical, and with a single click everything can be reset to the original. This website too is, from the start, a small 2D simulator."
+  "status": "lint-only",
+  "en": "Why people start there: it is free, nothing breaks, you can repeat the same test, and one click puts everything back. This site has been a tiny 2D simulator all along.",
+  "my": "ဒါကို ဘာလို့ အရင်သုံးကြတာလဲဆိုရင် အလကားရတယ်၊ ဘာမှမပျက်စီးဘူး၊ တူညီတဲ့ စမ်းသပ်မှုကို ထပ်ခါထပ်ခါ လုပ်လို့ရတယ်၊ ပြီးတော့ ကလစ် တစ်ချက်နှိပ်ရုံနဲ့ အားလုံးကို မူလအတိုင်း ပြန်လုပ်လို့ရလို့ပါ။ ဒီ website ကလည်း အစကတည်းက 2D ဆင်မျူလေတာ အသေးလေး တစ်ခု ဖြစ်ပါတယ်။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l0/simwhat:steps.2": {
   "status": "pass-alt",
@@ -3986,10 +3979,10 @@
   "back": "What you will learn: the 5 layers under a robot program (Linux, terminal, Python, C++, ROS 2) and what job each one is for."
  },
  "l0/tools:lines.0": {
-  "status": "pass-alt",
-  "en": "Each tool stands on the one below it. Linux is the ground: the robot computer and the simulator both run it.",
-  "my": "tool တစ်ခုစီဟာ သူ့အောက်က tool အပေါ်မှာ အခြေခံထားပါတယ်။ Linux ကတော့ အောက်ခြေ အုတ်မြစ် ဖြစ်ပါတယ် - စက်ရုပ် ကွန်ပျူတာ ရော ဆင်မျူလေတာ ရော နှစ်ခုလုံးကို Linux နဲ့ မောင်းနှင်ပါတယ်။",
-  "back": "Each tool is based on the tool beneath it. Linux is the foundation - both the robot computer and the simulator are run on Linux."
+  "status": "lint-only",
+  "en": "Every tool here stands on Linux: the robot computer and the simulator both run it.",
+  "my": "ဒီမှာရှိတဲ့ tool တိုင်းက Linux အပေါ်မှာ အခြေခံထားပါတယ်- စက်ရုပ် ကွန်ပျူတာရော ဆင်မျူလေတာရော နှစ်ခုလုံးကို Linux နဲ့ မောင်းနှင်ပါတယ်။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l0/tools:lines.1": {
   "status": "pass-alt",
@@ -4398,9 +4391,9 @@
  },
  "l1/closest:realScan": {
   "status": "pass-alt",
-  "en": "On a real scan, a beam that hits nothing within 3.5 m reads inf, so it never beats closest: that is why closest starts at infinity. A wall closer than 12 cm to the sensor reads -inf and wins, and the rule from 1.1 reads it as stop. (ROS rule REP 117; the simulator follows it.)",
-  "my": "တကယ့် scan မှာ 3.5 m အတွင်း ဘာမှ မထိတဲ့ beam က inf လို့ ဖတ်ရတာမို့ closest ကို ဘယ်တော့မှ မနိုင်ပါဘူး- ဒါကြောင့် closest ကို infinity ကနေ စတာပါ။ ဆင်ဆာနဲ့ 12 cm ထက် ပိုနီးတဲ့ နံရံကတော့ -inf လို့ ဖတ်ရပြီး နိုင်သွားပါတယ်၊ 1.1 ရဲ့ စည်းကမ်းချက်က အဲဒါကို \"ရပ်\" လို့ ယူပါတယ်။ (ROS စည်းမျဉ်း REP 117၊ ဆင်မျူလေတာကလည်း လိုက်နာပါတယ်။)",
-  "back": "In a real scan, a beam that hits nothing within 3.5 m is read as inf, so it can never win over closest: that is why closest starts from infinity. A wall nearer than 12 cm to the sensor, however, is read as -inf and wins; the rule in 1.1 takes that as \"stop\". (ROS rule REP 117; the simulator also complies.)"
+  "en": "In a simulator scan, a beam that hits nothing within 3.5 m reads inf, so it never beats closest: that is why closest starts at infinity. A wall closer than 12 cm to the sensor reads -inf and wins, and the rule from 1.1 reads it as stop. (ROS rule REP 117. Real drivers can differ: some never send inf, so code for a real robot first drops readings outside range_min to range_max.)",
+  "my": "ဆင်မျူလေတာ scan မှာ 3.5 m အတွင်း ဘာမှ မထိတဲ့ beam ဟာ inf ကို ဖတ်ရှုရရှိတာမို့ closest ကို ဘယ်တော့မှ မနိုင်ပါဘူး၊ ဒါကြောင့် closest ကို အနန္တ (infinity) ကနေ စတင်တာ ဖြစ်ပါတယ်။ ဆင်ဆာနဲ့ 12 cm ထက် ပိုနီးတဲ့ နံရံဟာ -inf ကို ဖတ်ရှုရရှိပြီး အနိုင်ရသွားပါတယ်၊ ပြီးတော့ 1.1 က စည်းကမ်းချက်က အဲဒါကို ရပ် ခိုင်းတာလို့ ဖတ်ယူပါတယ်။ (ROS စည်းကမ်းချက် REP 117 ဖြစ်ပါတယ်။ လက်တွေ့ driver တွေ ကွဲပြားနိုင်ပါတယ် - အချို့က inf ကို ဘယ်တော့မှ မပို့တာမို့ လက်တွေ့ စက်ရုပ်အတွက် ကုဒ်ဟာ range_min ကနေ range_max ပြင်ပက ဖတ်ရှုချက်တွေကို အရင် ပယ်ထုတ်ပါတယ်)။",
+  "back": "In the simulator scan, a beam that hits nothing within 3.5 m reads inf, so it can never beat closest; that is why closest starts at infinity. A wall closer than 12 cm to the sensor reads -inf and wins, and the rule from 1.1 interprets that as telling it to stop. (This is ROS convention REP 117. Real drivers may differ - some never send inf, so code for real robots filters out readings outside range_min to range_max first)."
  },
  "l1/closest:result": {
   "status": "pass-alt",
@@ -4758,10 +4751,10 @@
   "back": "Not yet: where it stopped"
  },
  "l1/decide:realSensor": {
-  "status": "pass-alt",
-  "en": "On a real sensor, a wall closer to the sensor than its 12 cm minimum is a special case: the ROS rule REP 117 says to report -inf, meaning \"too close\", and the full simulator does. In Python -inf < stop_at is True, so there the robot stops 2.4 cm from the wall even with stop_at = 0. This page's simple model has no -inf: at stop_at = 0 it drives into the wall.",
-  "my": "တကယ့် ဆင်ဆာမှာ နံရံက ဆင်ဆာရဲ့ အနည်းဆုံး 12 cm ထက် ပိုနီးနေရင် အထူးကိစ္စ ဖြစ်ပါတယ်- ROS စည်းကမ်းချက် REP 117 က \"နီးလွန်းတယ်\" လို့ အဓိပ္ပာယ်ရတဲ့ -inf ကို ပြန်ပို့ဖို့ ပြောထားပြီး အပြည့်အစုံ ဆင်မျူလေတာကလည်း အဲဒီအတိုင်း လုပ်ပါတယ်။ Python မှာ -inf < stop_at က True ဖြစ်လို့ အဲဒီမှာ stop_at = 0 ဖြစ်နေရင်တောင် စက်ရုပ်က နံရံနဲ့ 2.4 cm အကွာမှာ ရပ်ပါတယ်။ ဒီစာမျက်နှာရဲ့ ရိုးရှင်းတဲ့ model မှာ -inf မရှိပါဘူး- stop_at = 0 ဆိုရင် နံရံထဲ မောင်းဝင်သွားပါတယ်။",
-  "back": "On a real sensor, if the wall is closer than the sensor's minimum 12 cm it is a special case: the ROS convention REP 117 says to return -inf, which means 'too close', and the full simulator does exactly that. In Python, -inf < stop_at is True, so even if stop_at = 0 there, the robot stops 2.4 cm from the wall. The simple model on this page has no -inf: if stop_at = 0 it drives into the wall."
+  "status": "lint-only",
+  "en": "In the full simulator, a wall closer to the sensor than its 12 cm minimum is a special case: the ROS rule REP 117 says to report -inf, meaning \"too close\" (some real drivers do not). In Python -inf < stop_at is True, so there the robot stops 2.4 cm from the wall even with stop_at = 0. This page's simple model has no -inf: at stop_at = 0 it drives into the wall.",
+  "my": "အပြည့်အစုံ ဆင်မျူလေတာမှာ နံရံက ဆင်ဆာရဲ့ အနည်းဆုံး 12 cm ထက် ပိုနီးနေရင် အထူးကိစ္စ ဖြစ်ပါတယ်- ROS စည်းကမ်းချက် REP 117 က \"နီးလွန်းတယ်\" လို့ အဓိပ္ပာယ်ရတဲ့ -inf ကို ပြန်ပို့ဖို့ ပြောထားပါတယ် (တကယ့် driver တချို့ကတော့ မလုပ်ပါဘူး)။ Python မှာ -inf < stop_at က True ဖြစ်လို့ အဲဒီမှာ stop_at = 0 ဖြစ်နေရင်တောင် စက်ရုပ်က နံရံနဲ့ 2.4 cm အကွာမှာ ရပ်ပါတယ်။ ဒီစာမျက်နှာရဲ့ ရိုးရှင်းတဲ့ model မှာ -inf မရှိပါဘူး- stop_at = 0 ဆိုရင် နံရံထဲ မောင်းဝင်သွားပါတယ်။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l1/decide:runsHere": {
   "status": "pass-alt",
@@ -4993,10 +4986,10 @@
   "back": "Attempt"
  },
  "l2/actions:breakIt": {
-  "status": "pass-alt",
-  "en": "Break it: goal inside a wall",
-  "my": "ဖျက်ကြည့်: နံရံထဲမှာ ပန်းတိုင်",
-  "back": "Break it: goal inside a wall"
+  "status": "lint-only",
+  "en": "Break it: goal in a walled-off area",
+  "my": "ဖျက်ကြည့်: နံရံတွေ ဝိုင်းထားတဲ့ နေရာမှာ ပန်းတိုင်",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l2/actions:brokenNote": {
   "status": "pass-alt",
@@ -5648,10 +5641,10 @@
   "back": "node"
  },
  "l2/nodes:glossary.0.1": {
-  "status": "pass-alt",
-  "en": "one running program with one job, for example slam_toolbox",
-  "my": "အလုပ်တစ်ခု ရှိပြီး အလုပ်လုပ်နေတဲ့ ပရိုဂရမ် တစ်ခု၊ ဥပမာ slam_toolbox",
-  "back": "A running program that has one job, for example slam_toolbox"
+  "status": "lint-only",
+  "en": "one unit with one job, here its own program, for example slam_toolbox",
+  "my": "အလုပ်တစ်ခု ရှိတဲ့ ယူနစ် တစ်ခု၊ ဒီမှာတော့ သူ့ကိုယ်ပိုင် ပရိုဂရမ်၊ ဥပမာ slam_toolbox",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l2/nodes:glossary.1.0": {
   "status": "pass-alt",
@@ -6193,10 +6186,10 @@
   "back": "Not a valid topic name"
  },
  "l2/topics:learn": {
-  "status": "pass-alt",
-  "en": "You will learn: nodes talk through topics, named channels where one node publishes and any number of nodes subscribe.",
-  "my": "သင်ယူရမယ့်အရာ: node တွေဟာ topic တွေကနေတစ်ဆင့် ဆက်သွယ်ကြပါတယ်။ topic ဆိုတာ နာမည်ပေးထားတဲ့ ချန်နယ်တစ်ခုပါ၊ အဲဒီမှာ node တစ်ခုက publish လုပ်ပြီး node ဘယ်နှစ်ခုမဆို subscribe လုပ်နိုင်ပါတယ်။",
-  "back": "What to learn: nodes communicate through topics. A topic is a named channel; one node publishes on it and any number of nodes can subscribe."
+  "status": "lint-only",
+  "en": "You will learn: nodes talk through topics, named channels where nodes publish and any number of nodes subscribe.",
+  "my": "သင်ယူရမယ့်အရာ: node တွေဟာ topic တွေကနေတစ်ဆင့် ဆက်သွယ်ကြပါတယ်။ topic ဆိုတာ နာမည်ပေးထားတဲ့ ချန်နယ်တစ်ခုပါ၊ အဲဒီမှာ node တွေက publish လုပ်ပြီး node ဘယ်နှစ်ခုမဆို subscribe လုပ်နိုင်ပါတယ်။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l2/topics:lines.0": {
   "status": "pass-alt",
@@ -6217,10 +6210,10 @@
   "back": "Nav2 replies on another topic, /cmd_vel: it sends speed commands back to the robot 20 times per second."
  },
  "l2/topics:lines.3": {
-  "status": "pass-alt",
-  "en": "The name is the only link. One wrong letter and the node hears nothing, and ROS prints no error.",
-  "my": "ချိတ်ဆက်ပေးတာ နာမည် တစ်ခုတည်းပါ။ စာလုံး တစ်လုံး မှားရင် node က ဘာမှ မကြားရပါဘူး၊ ROS ကလည်း အမှား ဘာမှ မပြပါဘူး။",
-  "back": "The only thing that connects them is a single name. If one letter is wrong, the node hears nothing, and ROS shows no error at all."
+  "status": "lint-only",
+  "en": "The nodes find each other by topic name. One wrong letter and the node hears nothing, and ROS prints no error.",
+  "my": "node တွေက topic နာမည်နဲ့ အချင်းချင်း ရှာတွေ့ကြပါတယ်။ စာလုံး တစ်လုံး မှားရင် node က ဘာမှ မကြားရပါဘူး၊ ROS ကလည်း အမှား ဘာမှ မပြပါဘူး။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l2/topics:mine": {
   "status": "pass-alt",
@@ -6368,10 +6361,10 @@
   "back": "A workspace is a folder that contains src/. Clone packages into src/ and run colcon build from the workspace folder. It creates build/, install/ and log/ next to src/."
  },
  "l2/ws:lines.2": {
-  "status": "pass-alt",
-  "en": "Two sources, in order: /opt/ros/humble first (ROS itself; on Jazzy /opt/ros/jazzy), then install/setup.bash (your packages). Every new terminal needs both.",
-  "my": "source 2 ခုကို ဒီအစဉ်အတိုင်း လုပ်ပါ- ပထမ /opt/ros/humble (ROS ကိုယ်တိုင်၊ Jazzy မှာ /opt/ros/jazzy)၊ ပြီးရင် install/setup.bash (သင့် package တွေ)။ terminal အသစ်တိုင်းမှာ နှစ်ခုလုံး လိုပါတယ်။",
-  "back": "Do 2 sources in this order: first /opt/ros/humble (ROS itself; /opt/ros/jazzy on Jazzy), then install/setup.bash (your packages). Both are needed in every new terminal."
+  "status": "lint-only",
+  "en": "Two sources, in order: /opt/ros/humble first (ROS itself; on Jazzy /opt/ros/jazzy), then install/setup.bash (your packages). In every new terminal, source install/setup.bash again: it also loads the ROS it was built with.",
+  "my": "source 2 ခုကို ဒီအစဉ်အတိုင်း လုပ်ပါ- ပထမ /opt/ros/humble (ROS ကိုယ်တိုင်၊ Jazzy မှာ /opt/ros/jazzy)၊ ပြီးရင် install/setup.bash (သင့် package တွေ)။ terminal အသစ်တိုင်းမှာ install/setup.bash ကို ပြန် source လုပ်ပါ- build လုပ်ခဲ့တုန်းက ROS ကိုပါ တစ်ခါတည်း ခေါ်ပေးပါတယ်။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l2/ws:newTerm": {
   "status": "pass-alt",
@@ -6534,10 +6527,10 @@
   "back": "5. Verify"
  },
  "l3/tflab:setup": {
-  "status": "pass",
-  "en": "SLAM sends map → odom. Nobody sends odom → base_link. The detector checks three pairs every 0.5 s.",
-  "my": "SLAM က map → odom ကို ပို့ပါတယ်။ ဘယ်သူမှ odom → base_link ကို မပို့ပါဘူး။ detector က အတွဲ 3 တွဲကို 0.5 s တိုင်း စစ်ဆေးပါတယ်။",
-  "back": "SLAM sends map → odom. No one sends odom → base_link. The detector checks 3 pairs every 0.5 s."
+  "status": "lint-only",
+  "en": "In this lab, a test program sends map → odom. Nobody sends odom → base_link. The detector checks three pairs every 0.5 s.",
+  "my": "ဒီ lab မှာ စမ်းသပ်ရေး ပရိုဂရမ် တစ်ခုက map → odom ကို ပို့ပါတယ်။ ဘယ်သူမှ odom → base_link ကို မပို့ပါဘူး။ detector က အတွဲ 3 တွဲကို 0.5 s တိုင်း စစ်ဆေးပါတယ်။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l3/tflab:stale.age": {
   "status": "pass-alt",
@@ -6631,9 +6624,9 @@
  },
  "l5b/fieldfail:fails.attach.fix": {
   "status": "pass-alt",
-  "en": "Do not attach it",
-  "my": "မတွဲပါနဲ့",
-  "back": "Do not attach."
+  "en": "This demo stopped attaching it. The usual MoveIt fix: keep it attached and list the gripper links in touch_links",
+  "my": "ဒီဒီမိုက တပ်ဆင်တာကို ရပ်လိုက်တာ ဖြစ်ပါတယ်။ ပုံမှန် MoveIt ပြင်ဆင်နည်း- တပ်ဆင်ထားလျက်အတိုင်း ထားပြီး touch_links ထဲမှာ gripper link တွေကို စာရင်းထည့်ပါ",
+  "back": "This demo stopped the attachment. Standard MoveIt fix: leave it attached and list gripper links inside touch_links"
  },
  "l5b/fieldfail:fails.attach.symptom": {
   "status": "pass-alt",
@@ -6930,10 +6923,10 @@
   "back": "Late control tick"
  },
  "l5b/lifecycle:lcNote": {
-  "status": "pass-alt",
-  "en": "The node never changes state by itself: a supervisor (another node or ros2 lifecycle set) sends each transition. The exception is an error: the design allows one raised while active, and in rclcpp a failing transition callback sends it to error handling on its own. So a system can configure everything first and switch it on only when all parts are ready.",
-  "my": "node က ကိုယ့်ဘာသာ state မပြောင်းပါဘူး- supervisor (တခြား node ဒါမှမဟုတ် ros2 lifecycle set) က transition တစ်ခုချင်းစီကို ပို့ပေးပါတယ်။ ခြွင်းချက်ကတော့ error ပါ- design က active ဖြစ်နေစဉ် error တက်တာကို ခွင့်ပြုထားပြီး rclcpp မှာတော့ မအောင်မြင်တဲ့ transition callback က node ကို ကိုယ့်ဘာသာ အမှား ကိုင်တွယ်တဲ့ အဆင့်ဆီ ပို့ပါတယ်။ ဒါကြောင့် စနစ်တစ်ခုက အရာအားလုံးကို အရင် configure လုပ်ထားပြီး အစိတ်အပိုင်း အားလုံး အဆင်သင့် ဖြစ်မှ ဖွင့်နိုင်ပါတယ်။",
-  "back": "A node does not change state by itself: a supervisor (another node, or ros2 lifecycle set) sends each transition. The exception is error: the design allows an error while active, and in rclcpp a failed transition callback sends the node to error handling by itself. Therefore a system can configure everything first and switch it on only when all parts are ready."
+  "status": "lint-only",
+  "en": "The node normally does not change state by itself: a supervisor (another node or ros2 lifecycle set) sends each transition. The exception is an error: the design allows one raised while active, and in rclcpp a transition callback that returns ERROR or throws sends it to error handling on its own. So a system can configure everything first and switch it on only when all parts are ready.",
+  "my": "node က ပုံမှန်အားဖြင့် ကိုယ့်ဘာသာ state မပြောင်းပါဘူး- supervisor (တခြား node ဒါမှမဟုတ် ros2 lifecycle set) က transition တစ်ခုချင်းစီကို ပို့ပေးပါတယ်။ ခြွင်းချက်ကတော့ error ပါ- design က active ဖြစ်နေစဉ် error တက်တာကို ခွင့်ပြုထားပြီး rclcpp မှာတော့ ERROR ပြန်ပေးတဲ့ (ဒါမှမဟုတ် throw လုပ်တဲ့) transition callback က node ကို ကိုယ့်ဘာသာ အမှား ကိုင်တွယ်တဲ့ အဆင့်ဆီ ပို့ပါတယ်။ ဒါကြောင့် စနစ်တစ်ခုက အရာအားလုံးကို အရင် configure လုပ်ထားပြီး အစိတ်အပိုင်း အားလုံး အဆင်သင့် ဖြစ်မှ ဖွင့်နိုင်ပါတယ်။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l5b/lifecycle:learn": {
   "status": "pass-alt",
@@ -7014,10 +7007,10 @@
   "back": "unconfigured"
  },
  "l5b/lifecycle:timingNote": {
-  "status": "pass-alt",
-  "en": "Each 100 ms tick does 10 ms of work; the save takes 350 ms. These are made-up timings to show the effect.",
-  "my": "100 ms tick တစ်ခုစီက 10 ms စာ အလုပ်လုပ်ပါတယ်၊ save က 350 ms ကြာပါတယ်။ ဒါတွေက ရလဒ်ကို ပြဖို့ ဖန်တီးထားတဲ့ အချိန်တွေပါ။",
-  "back": "Each 100 ms tick does 10 ms of work, and the save takes 350 ms. These are times made up to show the result."
+  "status": "lint-only",
+  "en": "Each 100 ms tick does 10 ms of work; the save takes 350 ms. These are made-up timings to show the effect. A real ROS 2 timer would run once and skip the other missed ticks.",
+  "my": "100 ms tick တစ်ခုစီက 10 ms စာ အလုပ်လုပ်ပါတယ်၊ save က 350 ms ကြာပါတယ်။ ဒါတွေက ရလဒ်ကို ပြဖို့ ဖန်တီးထားတဲ့ အချိန်တွေပါ။ တကယ့် ROS 2 timer ကတော့ တစ်ကြိမ်ပဲ အလုပ်လုပ်ပြီး လွတ်သွားတဲ့ တခြား tick တွေကို ကျော်ပါတယ်။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l5b/lifecycle:title": {
   "status": "pass-alt",
@@ -7430,10 +7423,10 @@
   "back": "The robot wants to stay 0.5 m away from its right-hand wall. Error = distance - 0.5 m."
  },
  "l3/wall:lines.1": {
-  "status": "pass-alt",
-  "en": "Turn rate = kp × error + kd × (how fast the error changes), capped at 1.0 rad/s (1 rad ≈ 57°).",
-  "my": "လှည့်နှုန်း = kp × error + kd × (error ပြောင်းလဲနေတဲ့ အမြန်နှုန်း) ဖြစ်ပြီး 1.0 rad/s ထက် မကျော်အောင် ကန့်သတ်ထားပါတယ် (1 rad ≈ 57°)။",
-  "back": "re-translated round 6 (blind check of r6 strings: logs/my-r6-blind.txt in nightshift)"
+  "status": "lint-only",
+  "en": "Turn rate = kp × error + kd × (how fast the error changes), capped at 1.0 rad/s (1 rad ≈ 57°). Plus means toward the wall.",
+  "my": "လှည့်နှုန်း = kp × error + kd × (error ပြောင်းလဲနေတဲ့ အမြန်နှုန်း) ဖြစ်ပြီး 1.0 rad/s ထက် မကျော်အောင် ကန့်သတ်ထားပါတယ် (1 rad ≈ 57°)။ အပေါင်းဆိုရင် နံရံဘက်ကို လှည့်တာပါ။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l3/wall:lines.2": {
   "status": "pass-alt",
@@ -8000,10 +7993,10 @@
   "back": "Tools used"
  },
  "l5/debug:docs": {
-  "status": "pass-alt",
-  "en": "ROS 2 docs (Jazzy)",
-  "my": "ROS 2 docs (Jazzy)",
-  "back": "ROS 2 docs (Jazzy)"
+  "status": "lint-only",
+  "en": "ROS 2 docs (Humble)",
+  "my": "ROS 2 docs (Humble)",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l5/debug:glossary.0.0": {
   "status": "pass-alt",
@@ -8404,10 +8397,10 @@
   "back": "Wrapping around"
  },
  "l5/port:diff.wrap.1": {
-  "status": "pass-alt",
-  "en": "Python % never gives a negative number. C++ std::fmod keeps the minus sign, so the C++ adds 2π back by hand.",
-  "my": "Python ရဲ့ % က အနုတ်ကိန်း ဘယ်တော့မှ မပေးပါဘူး။ C++ ရဲ့ std::fmod က အနုတ်လက္ခဏာကို ထိန်းထားလို့ C++ က 2π ကို လက်နဲ့ ပြန်ပေါင်းပေးရပါတယ်။",
-  "back": "Python's % never gives a negative number. C++'s std::fmod keeps the negative sign, so C++ must add 2π back by hand."
+  "status": "lint-only",
+  "en": "Python % with a positive divisor never gives a negative number. C++ std::fmod keeps the minus sign, so the C++ adds 2π back by hand.",
+  "my": "အပေါင်းကိန်းနဲ့ စားရင် Python ရဲ့ % က အနုတ်ကိန်း ဘယ်တော့မှ မပေးပါဘူး။ C++ ရဲ့ std::fmod က အနုတ်လက္ခဏာကို ထိန်းထားလို့ C++ က 2π ကို လက်နဲ့ ပြန်ပေါင်းပေးရပါတယ်။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
  },
  "l5/port:diff.owner.0": {
   "status": "pass-alt",
@@ -8636,10 +8629,9 @@
  },
  "l5b/lifecycle:anim.errBtn": {
   "status": "pass-alt",
-  "en": "a transition callback fails",
-  "my": "transition callback တစ်ခု မအောင်မြင်ပါဘူး",
-  "back": "One transition callback did not succeed",
-  "note": "live since anim5 a789f30 merged into cg/r101-my2"
+  "en": "a transition callback returns ERROR",
+  "my": "transition callback က ERROR ပြန်ပေးခြင်း",
+  "back": "transition callback returning ERROR"
  },
  "l5b/lifecycle:anim.more": {
   "status": "pass-alt",
@@ -8805,9 +8797,9 @@
  },
  "l0/findit:why.drive": {
   "status": "pass-alt",
-  "en": "They follow the commands on the topic {topic}; the motion is measured in the frame {frame}.",
-  "my": "topic {topic} ပေါ်က command တွေကို လိုက်နာပါတယ်။ လှုပ်ရှားမှုကို frame {frame} ထဲမှာ တိုင်းပါတယ်။",
-  "back": "It follows the commands on topic {topic}. It measures movement with frame {frame}."
+  "en": "They follow the commands on the topic {topic}; the speeds are given in the robot's own frame, {frame}.",
+  "my": "သူတို့က topic {topic} ပေါ်က ညွှန်ကြားချက်တွေကို လိုက်နာကြပါတယ်၊ အမြန်နှုန်းတွေကို စက်ရုပ်ရဲ့ ကိုယ်ပိုင် frame ဖြစ်တဲ့ {frame} မှာ ပေးထားပါတယ်။",
+  "back": "They follow instructions on topic {topic}; velocities are given in the robot's own frame, {frame}."
  },
  "l0/findit:list": {
   "status": "pass-alt",
@@ -8904,5 +8896,107 @@
   "en": "The laser sweeps a flat plane {h} m above the floor; that is why its frame base_scan sits above base_link.",
   "my": "လေဆာက ကြမ်းပြင်အထက် {h} m အမြင့်မှာ ရေပြင်ညီအတိုင်း လှည့်ပြီး တိုင်းပါတယ်- ဒါကြောင့် သူ့ frame base_scan က base_link ထက် မြင့်နေတာပါ။",
   "back": "The laser rotates and measures horizontally at a height of {h} m above the floor - that is why its frame base_scan is higher than base_link."
+ },
+ "core:course.chapters": {
+  "status": "pass-alt",
+  "en": "chapters",
+  "my": "အခန်းများ",
+  "back": "Chapters"
+ },
+ "core:course.heading": {
+  "status": "lint-only",
+  "en": "The course",
+  "my": "သင်တန်း",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
+ },
+ "core:course.languages": {
+  "status": "pass-alt",
+  "en": "languages",
+  "my": "ဘာသာစကားများ",
+  "back": "Languages"
+ },
+ "core:course.runs": {
+  "status": "pass-alt",
+  "en": "What runs here",
+  "my": "ဒီမှာ အလုပ်လုပ်တဲ့အရာများ",
+  "back": "What runs here"
+ },
+ "core:course.runsNote": {
+  "status": "pass-alt",
+  "en": "The figures are small simulations written for these pages, and your browser runs them. Gazebo does not run here. The robot, the arena and the settings come from the files of a separate ROS 2 and Gazebo project, which you can install and run yourself:",
+  "my": "ပုံတွေဟာ ဒီစာမျက်နှာတွေအတွက် ရေးထားတဲ့ သေးငယ်တဲ့ ဆင်မျူလေးရှင်းတွေ ဖြစ်ပြီး သင့် browser က အလုပ်လုပ်ပေးတာ ဖြစ်ပါတယ်။ Gazebo ကတော့ ဒီမှာ အလုပ်မလုပ်ပါဘူး။ စက်ရုပ်၊ ကွင်းနဲ့ ဆက်တင်တွေဟာ သီးခြား ROS 2 နဲ့ Gazebo ပရောဂျက်ရဲ့ ဖိုင်တွေကနေ လာတာဖြစ်ပြီး သင့်ဘာသာ ထည့်သွင်းပြီး မောင်းနှင်ကြည့်နိုင်ပါတယ်။",
+  "back": "The diagrams are small simulations written for these pages and run by your browser. Gazebo does not run here. The robot, arena, and settings come from the files of a separate ROS 2 and Gazebo project, which you can install and run yourself."
+ },
+ "core:course.topics": {
+  "status": "lint-only",
+  "en": "What you learn",
+  "my": "သင်ယူရမယ့်အရာတွေ",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
+ },
+ "core:intro": {
+  "status": "lint-only",
+  "en": "A free course for beginners. It runs in your browser: no robot, no installation, no experience needed. One idea per chapter, most with a figure you can drive.",
+  "my": "အစပျိုးသူတွေအတွက် အခမဲ့ သင်တန်း ဖြစ်ပါတယ်။ သင့် browser ထဲမှာတင် အလုပ်လုပ်တာမို့လို့ စက်ရုပ်၊ ဆော့ဖ်ဝဲ ထည့်သွင်းမှုနဲ့ အတွေ့အကြုံတွေ မလိုပါဘူး။ အခန်းတစ်ခန်းမှာ သဘောတရားတစ်မျိုးစီ ပါဝင်ပြီး အများစုမှာ ကိုယ်တိုင် မောင်းကြည့်လို့ရတဲ့ ပုံတွေ ပါပါတယ်။",
+  "note": "2026-12-17: model draft or edit of the checked string; mechanical checks only, no blind back-translation yet"
+ },
+ "core:made.by": {
+  "status": "pass-alt",
+  "en": "Made by",
+  "my": "ပြုလုပ်သူ",
+  "back": "Created by"
+ },
+ "core:made.code": {
+  "status": "pass-alt",
+  "en": "Source code",
+  "my": "ရင်းမြစ် ကုဒ်",
+  "back": "Source Code"
+ },
+ "core:made.free": {
+  "status": "pass-alt",
+  "en": "Independent project, not affiliated with the makers of TurtleBot3, ROS or Gazebo.",
+  "my": "TurtleBot3၊ ROS သို့မဟုတ် Gazebo ထုတ်လုပ်သူတွေနဲ့ သက်ဆိုင်မှုမရှိတဲ့ သီးခြား ပရောဂျက် ဖြစ်ပါတယ်။",
+  "back": "It is an independent project not affiliated with the creators of TurtleBot3, ROS, or Gazebo."
+ },
+ "core:made.licence": {
+  "status": "pass-alt",
+  "en": "MIT License",
+  "my": "MIT License",
+  "back": "MIT License"
+ },
+ "core:made.portfolio": {
+  "status": "pass-alt",
+  "en": "Portfolio",
+  "my": "ပို့ဖိုလီယို",
+  "back": "Portfolio"
+ },
+ "core:pitch": {
+  "status": "pass-alt",
+  "en": "Learn robotics without owning a robot.",
+  "my": "စက်ရုပ် မရှိဘဲနဲ့ Robotics ကို လေ့လာပါ။",
+  "back": "Learn Robotics without a robot."
+ },
+ "l0/simpick:runs.2.1": {
+  "status": "pass-alt",
+  "en": "ROS 2 has no official ready packages for macOS: use a virtual machine, or Webots.",
+  "my": "ROS 2 မှာ macOS အတွက် အသင့်သုံး တရားဝင် package တွေ မရှိပါဘူး - virtual machine သို့မဟုတ် Webots ကို သုံးပါ။",
+  "back": "ROS 2 does not have ready-to-use official packages for macOS - use a virtual machine or Webots."
+ },
+ "l4loc/amcl:lines.1": {
+  "status": "pass-alt",
+  "en": "In this figure the robot does not know where it starts, so the guesses are spread over every free cell. (nav2_amcl normally starts around the first guess you give it.)",
+  "my": "ဒီပုံမှာ စက်ရုပ်က စတင်တဲ့နေရာကို မသိတာမို့ ခန့်မှန်းချက်တွေဟာ လွတ်လပ်တဲ့ cell တိုင်းပေါ်မှာ ပျံ့နှံ့နေပါတယ်။ (nav2_amcl ကတော့ ပုံမှန်အားဖြင့် သင်ပေးထားတဲ့ ပထမဆုံး ခန့်မှန်းချက် ပတ်ဝန်းကျင်ကနေ စတင်ပါတယ်)။",
+  "back": "In this figure, since the robot does not know the starting location, estimates are spread over every free cell. (nav2_amcl normally starts from the environment of the first estimate given)."
+ },
+ "l4loc/calib:question": {
+  "status": "pass-alt",
+  "en": "After the camera was bumped, the laser dots sit 10 cm left of every object in the image. Straight lines still look straight. Intrinsic or extrinsic problem?",
+  "my": "ကင်မရာကို တိုက်မိပြီးတဲ့နောက် လေဆာအစက်တွေက ပုံထဲက အရာဝတ္ထုတိုင်းရဲ့ ဘယ်ဘက် 10 cm မှာ ရောက်နေပါတယ်။ မျဉ်းဖြောင့်တွေကတော့ ဖြောင့်နေတုန်းပါပဲ။ Intrinsic လား၊ extrinsic အမှားလား။",
+  "back": "After bumping the camera, the laser dots are located 10 cm to the left of every object in the image. Straight lines are still straight. Intrinsic or extrinsic error?"
+ },
+ "l4loc/calib:wrong": {
+  "status": "pass-alt",
+  "en": "Not quite: lens distortion would bend the dots, not shift all of them by the same amount.",
+  "my": "မဟုတ်သေးပါဘူး။ lens distortion ဆိုရင် အစက်တွေကို ကွေးသွားစေမှာဖြစ်ပြီး အားလုံးကို ပမာဏတူ ရွှေ့သွားမှာ မဟုတ်ပါဘူး။",
+  "back": "Not quite. If it were lens distortion, it would cause the dots to curve and would not shift all of them by the same amount."
  }
 }

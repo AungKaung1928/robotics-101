@@ -2,7 +2,7 @@
 export const LOOP_STRINGS = {
   en: {
     title: 'What a robot does: sense, think, act',
-    learn: 'You will learn: every robot runs one loop, again and again: look, decide, move.',
+    learn: 'You will learn: autonomous robots run one loop, again and again: look, decide, move.',
     lines: [
       'Sense: a sensor measures the world. Here a LiDAR measures how far the wall in front is.',
       'Think: a program turns that number into a choice. Closer than 0.5 m: stop. Otherwise: go.',
@@ -39,7 +39,7 @@ export const LOOP_STRINGS = {
   },
   ja: {
     title: 'ロボットがすること：見る・考える・動く',
-    learn: '学ぶこと：どのロボットも同じループを繰り返す。見る、決める、動く。',
+    learn: '学ぶこと：自律ロボットは同じループを繰り返す。見る、決める、動く。',
     lines: [
       '見る（センス）：センサーが世界を測る。ここでは LiDAR が前の壁までの距離を測る。',
       '考える（シンク）：プログラムがその数値を選択に変える。0.5 m より近ければ止まる。それ以外は進む。',

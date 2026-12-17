@@ -6,7 +6,7 @@ export const SIMWHAT_STRINGS = {
     everyday: 'Everyday: pilots train in a flight simulator, a pretend cockpit with pretend weather, long before they fly a real plane.',
     steps: [
       'A simulator is a pretend world on your computer: a pretend robot, pretend walls and pretend sensor numbers. The program that drives the pretend robot can later drive the real one.',
-      'Why people start there: it is free, nothing breaks, the same test runs the same way every time, and one click puts everything back. This site has been a tiny 2D simulator all along.',
+      'Why people start there: it is free, nothing breaks, you can repeat the same test, and one click puts everything back. This site has been a tiny 2D simulator all along.',
       '2D means a flat top view, like these pages. 3D adds height, weight and friction: things can tip over and fall.',
       'The common mix-up: RViz is not a simulator. It is a window that shows what the robot believes: its sensor dots, its map, where it thinks it is. It works the same with a simulator or with a real robot.',
       'Move the wall on the left: the dots on the right follow. Then switch the sensor off.',
@@ -38,7 +38,7 @@ export const SIMWHAT_STRINGS = {
     everyday: '身近な例：パイロットは本物の飛行機に乗る前に、作りものの操縦席と天気があるフライトシミュレーターで練習する。',
     steps: [
       'シミュレーターはコンピューターの中の作りものの世界：作りもののロボット、作りものの壁、作りもののセンサーの数字。作りもののロボットを動かすプログラムは、あとで本物も動かせる。',
-      'そこから始める理由：お金がかからず、何も壊れず、同じテストが毎回同じように動き、ワンクリックで全部元にもどる。このサイトもずっと小さな 2D シミュレーターだった。',
+      'そこから始める理由：お金がかからず、何も壊れず、同じテストを何度でも繰り返せ、ワンクリックで全部元にもどる。このサイトもずっと小さな 2D シミュレーターだった。',
       '2D は平らな上からの見た目で、このページと同じ。3D は高さ、重さ、摩擦が加わる：物が倒れたり落ちたりする。',
       'よくある勘違い：RViz はシミュレーターではない。ロボットが信じていること（センサーの点、地図、自分がいると思う場所）を映す窓。シミュレーターでも本物のロボットでも同じように使える。',
       '左の壁を動かしてみよう：右の点がついてくる。次にセンサーを切ってみよう。',

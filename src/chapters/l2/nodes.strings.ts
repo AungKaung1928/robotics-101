@@ -30,7 +30,7 @@ export const NODES_STRINGS = {
     left: 'Left out to keep it simple: spawn_burger (puts the robot in the world once), tf_monitor_node, frame_broadcaster_node.',
     words: 'Words',
     glossary: [
-      ['node', 'one running program with one job, for example slam_toolbox'],
+      ['node', 'one unit with one job, here its own program, for example slam_toolbox'],
       ['launch file', 'a script that starts many nodes at once, with settings and start delays'],
       ['ROS 2 graph', 'all nodes running now and how their data connects'],
     ] as [string, string][],
@@ -38,7 +38,7 @@ export const NODES_STRINGS = {
     tap: 'Click a node to stop or start it',
   },
   ja: {
-    srcGloss: { delays: '起動の遅れ' },
+    srcGloss: { delays: '起動の遅延' },
     title: 'ROS 2：ノード',
     learn: '学ぶこと：ROS 2 のロボットは1つのプログラムではなく、ノードと呼ばれる小さなプログラムの集まりで、それぞれ1つの仕事を持つ。',
     lines: [
@@ -65,8 +65,8 @@ export const NODES_STRINGS = {
     left: '簡単にするため省略：spawn_burger（ロボットを一度だけ置く）、tf_monitor_node、frame_broadcaster_node。',
     words: '用語',
     glossary: [
-      ['ノード', '1つの仕事を持つ実行中のプログラム。例：slam_toolbox'],
-      ['launch ファイル', '設定と起動の遅れ付きで、多くのノードを一度に起動するスクリプト'],
+      ['ノード', '1つの仕事を持つ単位。ここでは1つが1プログラム。例：slam_toolbox'],
+      ['launch ファイル', '設定と起動の遅延付きで、多くのノードを一度に起動するスクリプト'],
       ['ROS 2 グラフ', '今動いている全ノードと、そのデータのつながり'],
     ] as [string, string][],
     caption: (t: string, n: number) => `t = ${t} s · 7 ノード中 ${n} 個が動作中`,

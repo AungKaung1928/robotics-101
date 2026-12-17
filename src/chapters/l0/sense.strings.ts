@@ -28,7 +28,7 @@ export const SENSE_STRINGS = {
     glossary: [
       ['distance sensor', 'a part that measures how far away something is'],
       ['beam', 'a thin line of light sent out to measure one distance'],
-      ['LiDAR', 'a distance sensor that spins and measures all around'],
+      ['LiDAR', 'a sensor that measures distance with laser light; this robot\'s spins to measure all around'],
     ] as [string, string][],
     mascot: 'the robot',
   },
@@ -60,7 +60,7 @@ export const SENSE_STRINGS = {
     glossary: [
       ['距離センサー', '物までの距離を測る部品'],
       ['光の線（ビーム）', '1つの距離を測るために出す細い光'],
-      ['LiDAR（ライダー）', '回りながら、まわり全部を測る距離センサー'],
+      ['LiDAR（ライダー）', 'レーザー光で距離を測るセンサー。このロボットのものは回って、まわり全部を測る'],
     ] as [string, string][],
     mascot: 'ロボット',
   },

@@ -257,7 +257,7 @@ a:focus-visible .wp circle { stroke: var(--robot); stroke-width: 0.1; }
   .console .home + .crumbs { margin-left: 0; } /* crumbs wrap to their own row here: line up with r101 */
   .steps { flex-direction: column; }
   /* The plan shrinks to ~350 px: larger label units keep them near 12 px. */
-  .wp .wp-title { font-size: 0.4px; }
+  .wp .wp-title { font-size: 0.35px; }
   .wp .wp-value { font-size: 0.3px; }
   .wp .wp-kind { display: none; }
   .peek { display: none; }
@@ -272,25 +272,39 @@ a:focus-visible .wp circle { stroke: var(--robot); stroke-width: 0.1; }
 .icon { vertical-align: -0.15em; flex: none; }
 h1 .icon { width: 0.8em; height: 0.8em; }
 
+/* Home: counts, topics and what runs in the browser; below it the level map. Footer: author links, every page. */
+.pitch { font-weight: 600; font-size: 1.25rem; line-height: 1.35; margin: 0 0 var(--s2); }
+.facts { max-width: 1280px; margin: 0 auto; padding: 0 var(--s5) var(--s5); }
+.facts h2 { font: 600 var(--t-small) var(--mono); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 var(--s2); }
+.facts-row { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4) var(--s5); border-top: 2px solid var(--ink); padding-top: var(--s3); }
+.facts h3, .facts dt { font: 600 var(--t-small) var(--font); color: var(--ink-2); margin: 0 0 var(--s1); }
+.facts dl, .facts p, .facts dd { margin: 0; }
+.facts dl { display: grid; gap: var(--s3); align-content: start; }
+.facts dd b { font: 600 2rem/1 var(--mono); }
+.facts dd .note { display: block; }
+.facts ul { list-style: none; margin: 0; padding: 0; }
+.foot { max-width: 1280px; margin: 0 auto; padding: var(--s3) var(--s5) var(--s4); display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-size: var(--t-small); color: var(--ink-2); }
+.foot span:last-child { flex-basis: 100%; }
+
 /* Level map: one row per level, chapter chips with their icon; ticks from localStorage. */
 .levelmap { max-width: 1280px; margin: 0 auto; padding: 0 var(--s5) var(--s5); }
 .levelmap h2 { font: 600 var(--t-small) var(--mono); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 var(--s2); }
 .levelmap ol { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
 .levelmap li { display: grid; grid-template-columns: 2rem minmax(0, 14rem) minmax(0, 1fr); gap: var(--s3); align-items: center; padding: var(--s2) 0; border-bottom: 1px solid var(--rule); }
 .lv-n { font: 600 1.25rem var(--mono); color: var(--free); }
-.is-soon .lv-n, .is-soon .lv-name { color: var(--ink-2); }
 .lv-name { font-weight: 600; }
 .lv-chs { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .lv-chs a { display: inline-flex; align-items: center; gap: var(--s1); padding: var(--s1) var(--s2); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); color: var(--ink); text-decoration: none; font-size: var(--t-small); }
 .lv-chs a:hover { border-color: var(--ink); }
 .lv-chs a.is-done { border-color: var(--free); }
 .tick { color: var(--free); font-weight: 700; }
-.new-mark { font: 600 10px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--surface); background: var(--robot); border-radius: 999px; padding: 2px 6px; margin-left: 4px; vertical-align: middle; }
 .lv-groups { display: grid; gap: var(--s2); min-width: 0; }
 .lv-group { display: grid; gap: var(--s1); }
 .lv-gname { font: 600 var(--t-small) var(--mono); color: var(--ink-2); }
 @media (max-width: 700px) {
-  .levelmap { padding: 0 var(--s3) var(--s4); }
+  .levelmap, .facts { padding: 0 var(--s3) var(--s4); }
+  .facts-row { grid-template-columns: minmax(0, 1fr); }
+  .foot { padding: var(--s3); }
   .levelmap li { grid-template-columns: 2rem minmax(0, 1fr); }
   .lv-chs, .lv-groups { grid-column: 1 / -1; }
 }

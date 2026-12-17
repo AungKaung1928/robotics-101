@@ -7,10 +7,10 @@ import { ROS_STRINGS } from './ros.strings'
 const html = (t = STRINGS.en) => renderToStaticMarkup(<RosChapter t={t} />)
 
 describe('0.4 ros page (review: open at today, not at 2020 with "0 supported")', () => {
-  it('first view = today: the 4 distros getting fixes, counted out of the ones drawn', () => {
+  it('first view = today: the 3 distros getting fixes, counted out of the ones drawn', () => {
     const h = html()
-    expect(h).toMatch(/data-k="live">Humble · Jazzy · Kilted · Lyrical</)
-    expect(h).toContain('2026-11: 4 of the 6 shown get fixes')
+    expect(h).toMatch(/data-k="live">Humble · Jazzy · Lyrical</)
+    expect(h).toContain('2026-12: 3 of the 6 shown get fixes')
     expect(h).not.toContain('2020-01')
   })
   it('every bar shows its Ubuntu version; the install table lists Jazzy, Lyrical, Humble with Gazebo pair and end month', () => {
@@ -26,7 +26,7 @@ describe('0.4 ros page (review: open at today, not at 2020 with "0 supported")',
     const h = html()
     expect(h).not.toContain('This app uses Humble')
     expect(h).not.toContain('stops everything')
-    expect(html(STRINGS.ja)).toContain('2026年11月')
+    expect(html(STRINGS.ja)).toContain('2026年12月')
   })
   it('JA: the same install rows with JA end months; fix-it names Jazzy in both languages', () => {
     const ja = html(STRINGS.ja)

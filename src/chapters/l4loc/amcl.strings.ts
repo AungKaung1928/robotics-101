@@ -5,7 +5,7 @@ export const AMCL_STRINGS = {
     learn: 'You will learn: how a robot finds itself on a known map with many guesses, and how that removes odometry drift.',
     lines: [
       'AMCL = Adaptive Monte Carlo Localization. Each dot is one guess of where the robot is (a particle).',
-      'At the start the robot does not know, so the guesses are spread over every free cell.',
+      'In this figure the robot does not know where it starts, so the guesses are spread over every free cell. (nav2_amcl normally starts around the first guess you give it.)',
       'After each move the robot takes a laser scan. A guess whose own expected scan matches the real one scores high; the others score low.',
       'Resampling keeps the high scorers and drops the rest, so the cloud shrinks onto the robot. In this figure a few random guesses are added every step, so a robot that is picked up and moved is found again. In nav2_amcl the same recovery is set by recovery_alpha_slow and recovery_alpha_fast; both default to 0.0, which turns it off.',
       'In ROS 2, nav2_amcl publishes the map → odom transform: it corrects the drift of the odometry from chapter 4.2. Nav2 needs a first guess (RViz "2D Pose Estimate").',
@@ -25,7 +25,7 @@ export const AMCL_STRINGS = {
     learn: '学ぶこと:たくさんの推測で既知の地図上の自分の位置を見つける方法と、それがオドメトリのずれを消す仕組み。',
     lines: [
       'AMCL = 適応的モンテカルロ自己位置推定。一つひとつの点が、ロボットの位置の推測(パーティクル)。',
-      '最初はロボットにも分からないので、推測は空いているマス全体に散らばる。',
+      'この図ではロボットは最初の位置を知らないので、推測は空いているマス全体に散らばる（nav2_amcl は普通、与えた最初の推測のまわりから始める）。',
       '動くたびにロボットはレーザーで周りを測る。その推測の場所で見えるはずの距離が実際の測定と合えば点数が高く、合わなければ低い。',
       'リサンプリングで点数の高い推測を残し、残りを捨てるので、雲はロボットの上に縮む。この図では毎回少しだけランダムな推測を加えるので、持ち上げて動かされたロボットも再び見つかる。nav2_amcl では同じ回復を recovery_alpha_slow と recovery_alpha_fast で設定し、どちらも既定値は 0.0(回復しない)。',
       'ROS 2 では nav2_amcl が map → odom の変換を配信し、4.2章のオドメトリのずれを補正する。Nav2 には最初の推測が必要(RViz の「2D Pose Estimate」)。',
