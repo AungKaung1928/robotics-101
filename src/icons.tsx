@@ -72,9 +72,17 @@ function Miniature({ name, id }: { name: IconName; id: string }) {
       <circle cx="29" cy="32" r="5" fill={mint} />
     </>
     case 'arm': return <>{base}<path d="M26 36 14 17 39 11 49 24" stroke={ink} strokeWidth="13" /><path d="M26 36 14 17 39 11 49 24" stroke={blue} strokeWidth="9" /><circle cx="14" cy="17" r="7" fill={mint} /><path d="m40 30 3-7 11-3 5 6" strokeWidth="4" /></>
-    case 'nodes':
-    case 'path': return <>{base}<path d={name==='nodes'?'M15 36 32 12 49 36Z':'m14 36 9-12 9-12 9 13 9 11'} strokeWidth="5" />
-      {[[15,36],[32,12],[49,36]].map(([cx,cy],i)=><circle key={cx} cx={cx} cy={cy} r="9" fill={i===1?mint:blue} />)}</>
+    case 'nodes': return <>{base}
+      <path d="M15 36 32 12 49 36Z" strokeWidth="5" />
+      {[[15,36],[32,12],[49,36]].map(([cx,cy],i) => <circle key={cx} cx={cx} cy={cy} r="9" fill={i === 1 ? mint : blue} />)}
+    </>
+    case 'path': return <>
+      <rect x="5" y="10" width="54" height="46" rx="10" fill={blue} />
+      <rect x="5" y="6" width="54" height="44" rx="10" fill={shell} />
+      <path d="M16 38h20a5 5 0 0 0 0-10h-9a5 5 0 0 1 0-10h20" strokeWidth="5" />
+      <circle cx="16" cy="38" r="6" fill={mint} />
+      <path d="m43 11 9 7-9 7Z" fill={ink} />
+    </>
     case 'message': return <><rect x="10" y="10" width="49" height="38" rx="6" fill={blue} /><rect x="5" y="16" width="49" height="38" rx="6" fill={shell} /><path d="M7 20 30 39 53 20" fill={mint} /></>
     case 'settings': return <><rect x="9" y="6" width="48" height="50" rx="8" fill={blue} /><rect x="6" y="9" width="47" height="49" rx="8" fill={shell} />{[21,33,45].map((y,i)=><g key={y}><path d={`M14 ${y}h31`} strokeWidth="3" /><circle cx={i===1?37:23} cy={y} r="5" fill={mint} /></g>)}</>
     case 'chip': return <><path d="M20 4v56M32 4v56M44 4v56M4 20h56M4 32h56M4 44h56" strokeWidth="4" /><rect x="11" y="11" width="42" height="42" rx="7" fill={blue} /><rect x="20" y="20" width="24" height="24" rx="5" fill={mint} /></>
