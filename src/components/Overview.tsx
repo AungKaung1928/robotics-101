@@ -30,8 +30,9 @@ export default function Overview({ t }: { t: Strings }) {
   const pose = tourPose(time, TOUR.map((c) => stopXY(c, WAYPOINTS)))
   const at = TOUR[pose.stop]
   const robot = floorPoint(pose.x, pose.y)
-  const origin = stopXY(at, WAYPOINTS)
-  const rolled = Math.hypot(pose.x - origin.x, pose.y - origin.y)
+  // Match wheel rotation to horizontal travel in the projected view, including reversals.
+  const botSize = 1.22
+  const rolled = robot.x * 64 / botSize
   useEffect(() => { if (!held && !still) setPeek(at) }, [at, held, still])
   const [done] = useState(() => readProgress(store).completed)
   const VALUE = waypointValues(t.wv)
@@ -175,13 +176,12 @@ export default function Overview({ t }: { t: Strings }) {
         <p className="note">{t.lede} {t.pathNote}</p>
       </div>
       <svg className="arena tour" viewBox="-6 -5.35 12 10.7" role="group" aria-label={t.open}>
-        <TourFloor />
+        <TourFloor path={path} />
         <g transform={floorProjection}>
-        <path className="patrol" d={path} />
-        {TOUR.filter((c) => !isMapStop(c)).map((c) => { const { x, y } = stopXY(c, WAYPOINTS); return <circle key={c} className="tour-stop" cx={x} cy={y} r="0.14" aria-hidden="true" /> })}
-        <g className="patrol-bot" transform={`translate(${pose.x} ${pose.y})`} aria-hidden="true">
-          {pose.dwell && <StopSkill id={at} />}
-        </g>
+          {TOUR.filter((c) => !isMapStop(c)).map((c) => { const { x, y } = stopXY(c, WAYPOINTS); return <circle key={c} className="tour-stop" cx={x} cy={y} r="0.14" aria-hidden="true" /> })}
+          <g className="patrol-bot" transform={`translate(${pose.x} ${pose.y})`} aria-hidden="true">
+            {pose.dwell && <StopSkill id={at} />}
+          </g>
         </g>
         {CHAPTERS.map((c,i) => {
           const stop = floorPoint(WAYPOINTS[i].x, WAYPOINTS[i].y)
@@ -189,8 +189,8 @@ export default function Overview({ t }: { t: Strings }) {
           return <path key={c} className={c === peek ? 'tour-leader current' : 'tour-leader'} d={`M${stop.x} ${stop.y}L${x} ${y}`} />
         })}
         {labels}
-        <g className="tour-guide" transform={`translate(${robot.x-.61} ${robot.y-1.106})`} pointerEvents="none">
-          <MascotFigure label="" size={1.22} pose={REST} mood={pose.dwell ? 'happy' : 'idle'} roll={rolled * 32} />
+        <g className="tour-guide" transform={`translate(${robot.x-botSize/2} ${robot.y-1.106})`} pointerEvents="none">
+          <MascotFigure label="" size={botSize} pose={REST} mood={pose.dwell ? 'happy' : 'idle'} roll={rolled} />
         </g>
         <g className="scalebar" transform="translate(4.15 -4.8)">
           <path d="M0 0H.736" /><text x=".85" y=".09">1 m</text>

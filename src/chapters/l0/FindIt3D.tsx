@@ -27,6 +27,31 @@ function mesh(s: Shape3D, mat: THREE.Material): THREE.Mesh {
   if (s.kind === 'cylinder' && s.axis === 'y') m.rotation.x = Math.PI / 2
   // robot frame (x fwd, y left, z up) -> three (x right, y up, z toward viewer)
   m.position.set(s.at[0], s.at[2], -s.at[1])
+  // Surface details follow the moving part. Only the original collision solids are pickable.
+  const navy = 0x102748, mint = 0x62ffcb, blue = 0x326bea
+  const detail = (geometry: THREE.BufferGeometry, color: number, x: number, y: number, z: number) => {
+    const trim = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color }))
+    trim.position.set(x, y, z)
+    m.add(trim)
+  }
+  if (s.kind === 'box') {
+    const [depth, width, height] = s.size
+    const front = depth / 2
+    detail(new THREE.BoxGeometry(.001, .05, width * .86), navy, front, height * .23, 0)
+    for (const side of [-1, 1]) {
+      detail(new THREE.BoxGeometry(.001, .023, .012), mint, front + .001, height * .23, side * .025)
+      detail(new THREE.BoxGeometry(depth * .8, .012, .001), blue, 0, height * .23, side * width / 2)
+    }
+    detail(new THREE.BoxGeometry(depth * 1.006, .009, width * 1.006), navy, 0, -.005, 0)
+  } else if (s.axis === 'y') {
+    const outside = -Math.sign(s.at[1]) * s.length / 2
+    detail(new THREE.CylinderGeometry(s.radius * .72, s.radius * .72, .001, 32), blue, 0, outside, 0)
+    detail(new THREE.CylinderGeometry(s.radius * .34, s.radius * .34, .002, 24), 0xcbeaff, 0, outside, 0)
+  } else {
+    const r = s.radius + .0005
+    detail(new THREE.CylinderGeometry(r, r, s.length * .4, 32), navy, 0, 0, 0)
+    detail(new THREE.BoxGeometry(.002, .008, .013), mint, r, 0, 0)
+  }
   return m
 }
 
@@ -174,7 +199,7 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
       if (wasDrag) return
       const r = cv.getBoundingClientRect()
       ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera)
-      const hit = ray.intersectObjects(pickables)[0]
+      const hit = ray.intersectObjects(pickables, false)[0]
       if (hit) props.current.onPick(hit.object.userData.id as PartId)
     }
     const lost = (e: Event) => { e.preventDefault(); props.current.onFail() }

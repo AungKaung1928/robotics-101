@@ -32,7 +32,7 @@ function Block({ shape }: { shape: Shape }) {
   </g>
 }
 
-export default function TourFloor() {
+export default function TourFloor({ path }: { path: string }) {
   return <g aria-hidden="true">
     <defs>
       <linearGradient id="tour-drum"><stop stopColor="#7b9fdb" /><stop offset=".4" stopColor="#e2efff" /><stop offset="1" stopColor="#7296d3" /></linearGradient>
@@ -47,6 +47,7 @@ export default function TourFloor() {
       <rect x="-5" y="-5" width="10" height="10" fill="url(#tour-grid)" />
       {WALLS.map(s => <rect key={s.name} x={-s.w/2} y={-s.h/2} width={s.w} height={s.h}
         transform={`translate(${s.x} ${s.y}) rotate(${s.yaw*180/Math.PI})`} fill="var(--rim)" />)}
+      <path className="patrol" d={path} />
     </g>
     {OBSTACLES.map(shape => <Block key={shape.name} shape={shape} />)}
   </g>
