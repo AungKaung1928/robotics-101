@@ -1,3 +1,4 @@
+import MapRobot from './MapRobot'
 import { useState } from 'react'
 import { LIDAR, MEASURED, NAV2, SOURCE_REPO, WORLD } from '../content/world'
 import type { Strings } from '../i18n'
@@ -25,7 +26,8 @@ export default function ScanChapter({ t }: { t: Strings }) {
   const [hz, setHz] = useState(L.hz)
   const pose = { x, y, yaw: (yaw * Math.PI) / 180 }
   const sp = sensorPose(pose) // rays start at base_scan, 3.2 cm behind the centre
-  const hits = ANGLES.map((rel, i) => ({ i, rel, a: pose.yaw + rel, d: castRay(sp, rel, WORLD, L.minRange, L.maxRange) })).filter((h) => h.d < Infinity)
+  const beams = ANGLES.map((rel, i) => ({ i, rel, a: pose.yaw + rel, d: castRay(sp, rel, WORLD, L.minRange, L.maxRange) }))
+  const hits = beams.filter((h) => h.d < Infinity)
   const [hover, setHover] = useState<number | null>(null)
   // Shown beam: the hovered one, else the return closest to straight ahead.
   const ahead = hits.reduce((b, h, i) => (b < 0 || Math.abs(h.rel) < Math.abs(hits[b].rel) ? i : b), -1)
@@ -36,20 +38,29 @@ export default function ScanChapter({ t }: { t: Strings }) {
   const [time, setTime] = useState(() => (deep ? routeParam(location.hash, 't', SCAN_S, 0, SCAN_S) : still() ? SCAN_S : 0))
   const sw = sweep(L.samples, time, SCAN_S)
   const shown = hits.filter((h) => h.i < sw.fired)
-  const sweepA = pose.yaw + (ANGLES[Math.max(0, sw.fired - 1)] ?? 0)
+  // Reuse the distances that produced the return dots. A missed ray ends at
+  // maximum range. The sweep never continues through a hit.
+  const beamEnd = (i: number) => {
+    const { a, d: distance } = beams[i]
+    const d = Math.min(L.maxRange, distance)
+    return `${sp.x + d * Math.cos(a)} ${sp.y + d * Math.sin(a)}`
+  }
+  const last = Math.max(0, sw.fired - 1)
+  const fan = beams.slice(Math.max(0, sw.fired - 24), sw.fired).map(b => beamEnd(b.i))
   return (
     <>
       <div className="figure">
         <Arena label={t.chapters.scan}>
           <circle className="range" cx={sp.x} cy={sp.y} r={L.maxRange} />
           <circle className="inspect" cx={sp.x} cy={sp.y} r={r} />
+          {sw.fired > 1 && sw.fired < L.samples && <polygon className="scan-fan" points={`${sp.x} ${sp.y} ${fan.join(' ')}`} />}
           <path className="rays" d={shown.map((h) => `M${sp.x} ${sp.y}L${sp.x + h.d * Math.cos(h.a)} ${sp.y + h.d * Math.sin(h.a)}`).join('')} />
           {shown.map((h) => <circle key={h.i} className="hit" style={{ opacity: Math.max(0.35, 1 - sw.age(h.i) * 1.5) }} cx={sp.x + h.d * Math.cos(h.a)} cy={sp.y + h.d * Math.sin(h.a)} r="0.035" />)}
-          {sw.fired < L.samples && <path className="sweep" d={`M${sp.x} ${sp.y}L${sp.x + L.maxRange * Math.cos(sweepA)} ${sp.y + L.maxRange * Math.sin(sweepA)}`} />}
+          {sw.fired < L.samples && <path className="sweep" d={`M${sp.x} ${sp.y}L${beamEnd(last)}`} />}
           {sel && <path className="sel-ray" d={`M${sp.x} ${sp.y}L${sp.x + sel.d * Math.cos(sel.a)} ${sp.y + sel.d * Math.sin(sel.a)}`} />}
           {hits.map((h, i) => <circle key={`t${i}`} className="hit-target" cx={sp.x + h.d * Math.cos(h.a)} cy={sp.y + h.d * Math.sin(h.a)} r="0.12"
             onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} />)}
-          <circle className="robot" cx={x} cy={y} r={NAV2.robotRadius} />
+          <MapRobot x={x} y={y} r={NAV2.robotRadius} yaw={pose.yaw} />
           <path className="heading" d={`M${x} ${y}l${0.35 * Math.cos(pose.yaw)} ${0.35 * Math.sin(pose.yaw)}`} />
           <Grab x={x} y={y} onMove={(p) => { setX(p.x); setY(p.y) }} />
         </Arena>

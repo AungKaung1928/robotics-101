@@ -1,3 +1,5 @@
+import { useId } from 'react'
+import { Finishes } from '../icons'
 import TreadWheel from '../anim/TreadWheel'
 import './robottop.css'
 
@@ -14,15 +16,18 @@ const PITCH = 6 // stripe pitch: minPitch(0.22 m/s, the Burger top speed in the 
 export default function RobotTop({ x, y, deg, rolledL = 0, rolledR = 0, mood = 'idle', t = 0, sensor = true, stretch = 1 }: {
   x: number; y: number; deg: number; rolledL?: number; rolledR?: number; mood?: TopMood; t?: number; sensor?: boolean; stretch?: number
 }) {
+  const id = useId()
   return (
     <g className="rtop" data-mood={mood} transform={`translate(${x} ${y})`}>
       <g transform={`rotate(${deg}) scale(${stretch} ${1 / stretch})`}>{/* stretch along the heading, area kept (squash and stretch) */}
         {/* wheels run along +x (TreadWheel runs along +y: a quarter turn); left wheel on −y (screen up); seen from above the top of a wheel moves forward */}
         <g transform="rotate(-90)"><TreadWheel x={BODY - 2} y={-WH / 2} w={WW} h={WH} rolled={rolledL} pitch={PITCH} /></g>
         <g transform="rotate(-90)"><TreadWheel x={-BODY - WW + 2} y={-WH / 2} w={WW} h={WH} rolled={rolledR} pitch={PITCH} /></g>
-        <circle className="rtop-body" r={BODY} />
+        <Finishes id={id} />
+        <circle className="rtop-body" r={BODY} fill={`url(#${id}-shell)`} />
+        <circle r="16" fill={`url(#${id}-blue)`} />
         {/* the distance sensor's dome is the head, as in the side-view mascot; sensor off = a plain dome */}
-        <circle className={sensor ? 'rtop-lidar' : 'rtop-lidar is-off'} r={13} />
+        <circle className={sensor ? 'rtop-lidar' : 'rtop-lidar is-off'} r={13} fill={`url(#${id}-visor)`} />
         <Face mood={mood} />
       </g>
       {mood === 'dizzy' && <g className="rtop-stars">{[0, 1, 2].map((i) => {

@@ -56,6 +56,14 @@ export default function MoveChapter({ t }: { t: Strings }) {
           <g transform={`translate(${sx(p.x)} ${sy(p.y)}) rotate(${(-p.yaw * 180) / Math.PI})`}>
             <rect className={`move-wheel${slip ? ' is-slip' : ''}`} x="-10" y={-HALF_GAP - 5} width="20" height="8" rx="2" />
             <rect className="move-wheel" x="-10" y={HALF_GAP - 3} width="20" height="8" rx="2" />
+            {[-1, 1].map(side => (
+              <g key={side} transform={`translate(0 ${side * (HALF_GAP + 1)})`}>
+                {[-1,0,1].map(i => {
+                  const x = i*6 + ((now * (side < 0 ? LEFT : right) * PX) % 6 + 6) % 6 - 3
+                  return <path key={i} d={`M${x}-3v6`} stroke="#b9d9ff" strokeWidth="1.5" />
+                })}
+              </g>
+            ))}
             <circle className="move-body" r={R_BODY} />
             <Face mood={mood({ broken: slip, solved: picked === 'curveRight' })} />
             <circle className="move-sensor" cx="-3" r="5" />

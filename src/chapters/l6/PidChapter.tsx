@@ -19,7 +19,9 @@ export default function PidChapter({ t }: { t: Strings }) {
   const clock = useClock(!still)
   const run = useMemo(() => simulate(g, 1, slope ? 0.5 : 0, SEC), [g, slope])
   const shown = still ? SEC : clock % (SEC + 1) // 1 s pause at the end of each loop
-  const pts = run.filter((p, i) => p.t <= shown && i % 20 === 0).map((p) => `${X(p.t).toFixed(1)},${Y(p.speed).toFixed(1)}`).join(' ')
+  const visible = run.filter((p, i) => p.t <= shown && i % 20 === 0)
+  const head = visible.at(-1)
+  const pts = visible.map((p) => `${X(p.t).toFixed(1)},${Y(p.speed).toFixed(1)}`).join(' ')
   const slider = (k: keyof Gains, max: number, step: number) => (
     <label className="pid-gain">{k.toUpperCase()} {g[k].toFixed(2)}
       <input type="range" min={0} max={max} step={step} value={g[k]} data-act={`gain-${k}`} onChange={(e) => setG({ ...g, [k]: Number(e.target.value) })} />
@@ -31,6 +33,10 @@ export default function PidChapter({ t }: { t: Strings }) {
         <svg viewBox={`-4 -4 ${W + 8} ${H + 8}`} role="img" aria-label={s.plot} className="pid-plot">
           <line x1={0} y1={Y(1)} x2={W} y2={Y(1)} className="pid-target" />
           <line x1={0} y1={H} x2={W} y2={H} className="pid-axis" />
+          {head && <g aria-hidden="true">
+            <line className="pid-error" x1={X(head.t)} x2={X(head.t)} y1={Y(1)} y2={Y(head.speed)} />
+            <circle className="pid-head" cx={X(head.t)} cy={Y(head.speed)} r={3} />
+          </g>}
           <polyline points={pts} className="pid-speed" data-k="speed" />
         </svg>
         <p className="note">{s.plot}</p>

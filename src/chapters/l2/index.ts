@@ -9,13 +9,13 @@ import { WS_STRINGS } from './ws.strings'
 
 /** Level 2 chapters, in reading order. Lane app2 fills this on branch 'levels'. */
 export const LEVEL2_CHAPTERS: ChapterMeta[] = [
-  { id: 'nodes', level: 2, titleEn: NODES_STRINGS.en.title, titleJa: NODES_STRINGS.ja.title, icon: 'launch' },
-  { id: 'topics', level: 2, titleEn: TOPICS_STRINGS.en.title, titleJa: TOPICS_STRINGS.ja.title, icon: 'lidar' },
-  { id: 'msgtypes', level: 2, titleEn: MSGTYPES_STRINGS.en.title, titleJa: MSGTYPES_STRINGS.ja.title, icon: 'frame' },
+  { id: 'nodes', level: 2, titleEn: NODES_STRINGS.en.title, titleJa: NODES_STRINGS.ja.title, icon: 'nodes' },
+  { id: 'topics', level: 2, titleEn: TOPICS_STRINGS.en.title, titleJa: TOPICS_STRINGS.ja.title, icon: 'message' },
+  { id: 'msgtypes', level: 2, titleEn: MSGTYPES_STRINGS.en.title, titleJa: MSGTYPES_STRINGS.ja.title, icon: 'message' },
   { id: 'actions', level: 2, titleEn: ACTIONS_STRINGS.en.title, titleJa: ACTIONS_STRINGS.ja.title, icon: 'goal' },
-  { id: 'params', level: 2, titleEn: PARAMS_STRINGS.en.title, titleJa: PARAMS_STRINGS.ja.title, icon: 'launch' },
+  { id: 'params', level: 2, titleEn: PARAMS_STRINGS.en.title, titleJa: PARAMS_STRINGS.ja.title, icon: 'settings' },
   { id: 'ws', level: 2, titleEn: WS_STRINGS.en.title, titleJa: WS_STRINGS.ja.title, icon: 'map' },
-  { id: 'drive', level: 2, titleEn: DRIVE_STRINGS.en.title, titleJa: DRIVE_STRINGS.ja.title, icon: 'robot' },
+  { id: 'drive', level: 2, titleEn: DRIVE_STRINGS.en.title, titleJa: DRIVE_STRINGS.ja.title, icon: 'wheel' },
 ]
 
 /** Chapter bodies by id; same props as the existing chapters ({ t: Strings }). */

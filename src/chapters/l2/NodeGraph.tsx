@@ -26,12 +26,13 @@ export default function NodeGraph({ f, label, legend, stopped, onToggle, stateNa
         const path = `M${x1} ${y1} C${x1 + bend} ${y1 + 40} ${x2 + bend} ${y2 - 40} ${x2} ${y2}`
         // a live link carries messages: a dot travels from the node that provides to the node that needs it (CSS offset-path; reduced motion hides it)
         return [<path key={`${d}-${n.id}`} className={`edge${live ? ' live' : ''}`} d={path} />,
-          live && <circle key={`m-${d}-${n.id}`} className="edge-msg" r="4" aria-hidden="true" style={{ offsetPath: `path('${path}')`, animationDelay: `${-((x1 + y1 + x2) % 7) / 5}s` }} />]
+          live && <circle key={`m-${d}-${n.id}`} className="edge-msg" r="5" aria-hidden="true" style={{ offsetPath: `path('${path}')`, animationDelay: `${-((x1 + y1 + x2) % 7) / 5}s` }} />]
       }))}
       {NODES.map((n) => {
         const box = (
           <>
             <rect x={px(n.x) - BW / 2} y={py(n.y) - BH / 2} width={BW} height={BH} />
+            <circle className="node-status" cx={px(n.x)-BW/2+13} cy={py(n.y)} r="4" aria-hidden="true" />
             <text x={px(n.x)} y={py(n.y) + 6} textAnchor="middle">{n.name.split(' ')[0]}</text>
           </>
         )

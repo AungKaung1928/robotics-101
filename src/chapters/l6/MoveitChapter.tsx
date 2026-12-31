@@ -1,3 +1,4 @@
+import ArmLinks from './ArmLinks'
 import { useMemo, useState } from 'react'
 import { reducedMotion, useClock } from '../../anim/useClock'
 import { stringsFor, type Strings } from '../../i18n'
@@ -37,8 +38,7 @@ export default function MoveitChapter({ t }: { t: Strings }) {
       <div className="figure">
         <svg viewBox="0 0 420 220" role="img" aria-label={s.fig} className="arm-fig mv-fig">
           <rect x={bl.x} y={bl.y} width={(box.x1 - box.x0) * S} height={(box.y1 - box.y0) * S} className="mv-box" />
-          <line x1={o.x} y1={o.y} x2={e.x} y2={e.y} className="arm-link" />
-          <line x1={e.x} y1={e.y} x2={h.x} y2={h.y} className="arm-link" />
+          <ArmLinks base={o} elbow={e} tip={h} />
           <rect x={250} y={30} width={160} height={160} className="mv-panel" />
           {edges(trees[0], nA, 'mv-a')}{edges(trees[1], nB, 'mv-b')}
           {path && done && <polyline points={path.map((p) => `${J(p).x},${J(p).y}`).join(' ')} className="mv-path" data-k="path" />}

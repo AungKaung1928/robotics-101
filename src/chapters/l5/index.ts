@@ -5,7 +5,7 @@ import { PORT_STRINGS } from './port.strings'
 
 /** Level 5 (robotics software engineer), built under l5/. */
 export const LEVEL5_CHAPTERS: ChapterMeta[] = [
-  { id: 'port', level: 5, titleEn: PORT_STRINGS.en.title, titleJa: PORT_STRINGS.ja.title, icon: 'robot' },
+  { id: 'port', level: 5, titleEn: PORT_STRINGS.en.title, titleJa: PORT_STRINGS.ja.title, icon: 'code' },
   { id: 'ci', level: 5, titleEn: CI_STRINGS.en.title, titleJa: CI_STRINGS.ja.title, icon: 'launch' },
   { id: 'debug', level: 5, titleEn: DEBUG_STRINGS.en.title, titleJa: DEBUG_STRINGS.ja.title, icon: 'warning' },
 ]

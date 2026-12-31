@@ -1,3 +1,4 @@
+import MapRobot from './MapRobot'
 import { useState } from 'react'
 import { reducedMotion, useClock } from '../anim/useClock'
 import { MEASURED, NAV2, SOURCE_REPO } from '../content/world'
@@ -30,11 +31,17 @@ export default function GoalChapter({ t }: { t: Strings }) {
     <>
       <div className="figure">
         <Arena label={t.chapters.goal}>
+          <path className="route-ahead" d={`M${sx + at} ${sy}H${sx + d}`} />
+          <g transform={`translate(${sx + d} ${sy + .28}) scale(.014 -.014)`} aria-hidden="true">
+            <path d="M0 0 Q-19-18-19-31a19 19 0 1 1 38 0Q19-18 0 0Z" fill={arrived ? 'var(--free)' : 'url(#body-blue)'} stroke="#173359" strokeWidth="2" />
+            <circle cy="-31" r="9" fill="white" />
+            {arrived && <path d="M-5-31l4 4 7-9" stroke="#056946" strokeWidth="3" fill="none" />}
+          </g>
           <circle className={arrived ? 'tol tol-in' : 'tol'} cx={sx + d} cy={sy} r={TOL} />
-          <path className="goal-x" d={`M${sx + d - 0.1} ${sy - 0.1}l0.2 0.2M${sx + d - 0.1} ${sy + 0.1}l0.2 -0.2`} />
           <path className="track" d={`M${sx} ${sy}H${sx + at}`} />
           {dots.filter((x) => x <= sx + at + 1e-9).map((x) => <circle key={x} className="tickdot" cx={x} cy={sy} r="0.025" />)}
-          <circle className="robot" cx={sx + at} cy={sy} r={NAV2.robotRadius} />
+          <MapRobot x={sx + at} y={sy} r={NAV2.robotRadius} />
+          <path className="goal-x" d={`M${sx + d - 0.1} ${sy - 0.1}l0.2 0.2M${sx + d - 0.1} ${sy + 0.1}l0.2 -0.2`} />
         </Arena>
       </div>
       <div className="panel">

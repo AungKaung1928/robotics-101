@@ -1,3 +1,4 @@
+import MapRobot from './MapRobot'
 import { useState } from 'react'
 import { LIDAR, NAV2, OBSTACLES, SOURCE_REPO, type Box } from '../content/world'
 import type { Strings } from '../i18n'
@@ -41,7 +42,7 @@ export default function CostmapChapter({ t }: { t: Strings }) {
     <>
       <div className="figure">
         <InflationRipple cells={CELLS} res={RES} x0={X0} span={SPAN} front={front} cost={cost} lethal={LETHAL} label={`${t.chapters.costmap}: box1`}>
-          <circle className="robot" cx={BOX1.x - BOX1.w / 2 - d} cy={BOX1.y} r={R} />
+          <MapRobot x={BOX1.x - BOX1.w / 2 - d} y={BOX1.y} r={R} />
           <circle className="probe-dot" cx={BOX1.x - BOX1.w / 2 - d} cy={BOX1.y} r="0.03" />
         </InflationRipple>
         <Player t={tS} setT={setTS} end={END_S} events={EVENTS} speed={1} autoplay={!still()} pauseAtSteps s={t}

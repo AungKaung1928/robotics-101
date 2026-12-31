@@ -1,13 +1,19 @@
 import type { ReactNode } from 'react'
-import { OBSTACLES, WORLD, type Shape } from '../content/world'
+import { OBSTACLES, WALLS, WORLD, type Shape } from '../content/world'
 
 const deg = (r: number) => (r * 180) / Math.PI
 
 function ShapeEl({ s }: { s: Shape }) {
-  if (s.kind === 'disc') return <circle className="occ" cx={s.x} cy={s.y} r={s.r} />
+  if (s.kind === 'disc') return <g className="map-block">
+    <circle className="occ" cx={s.x} cy={s.y} r={s.r} />
+    <circle cx={s.x} cy={s.y} r={s.r-.055} fill="url(#body-shell)" />
+    <circle cx={s.x} cy={s.y} r={s.r-.12} className="inlay" />
+  </g>
   return (
-    <rect className="occ" x={-s.w / 2} y={-s.h / 2} width={s.w} height={s.h}
-      transform={`translate(${s.x} ${s.y}) rotate(${deg(s.yaw)})`} />
+    <g transform={`translate(${s.x} ${s.y}) rotate(${deg(s.yaw)})`}>
+      <rect className="occ" x={-s.w / 2} y={-s.h / 2} width={s.w} height={s.h} />
+      {!WALLS.includes(s) && <rect x={-s.w/2+.05} y={-s.h/2+.05} width={s.w-.1} height={s.h-.1} fill="url(#body-shell)" />}
+    </g>
   )
 }
 

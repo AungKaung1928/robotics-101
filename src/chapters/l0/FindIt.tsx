@@ -1,3 +1,4 @@
+import BurgerDetails from './BurgerDetails'
 import { Component, lazy, Suspense, useState, type ReactNode } from 'react'
 import '../../anim/findit-motion.css'
 import { findChapter } from '../../content/path'
@@ -50,12 +51,13 @@ export default function FindIt({ t }: { t: Strings }) {
   const flat = (
   <svg className="meet findit-fig" viewBox={`0 0 ${FIG.w} ${FIG.h}`} aria-hidden="true">
     {order.map((id) => (
-      <g key={id} className={`findit-part${last?.kind === 'pick' && last.part === id ? (id === q.answer ? ' is-right' : ' is-wrong') : ''}`} onClick={() => pick(id)}>
+      <g key={id} className={`findit-part is-${id}${last?.kind === 'pick' && last.part === id ? (id === q.answer ? ' is-right' : ' is-wrong') : ''}`} onClick={() => pick(id)}>
         {SHAPES[id].map(([x, y, w, h], k) => id === 'wheels'
           ? <circle key={k} cx={x + w / 2} cy={y + h / 2} r={w / 2 - 2} />
           : <rect key={k} x={x} y={y} width={w} height={h} rx="8" />)}
       </g>
     ))}
+    <BurgerDetails />
   </svg>
   )
   return (

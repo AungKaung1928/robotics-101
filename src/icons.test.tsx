@@ -1,27 +1,26 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { ICON_NAMES, Icon } from './icons'
+import { LEVELS } from './content/levels'
+import { EP_CHAPTERS } from './chapters/ep'
 
-describe('icon set', () => {
-  it('has the 9 icons the chapters use', () => {
-    expect(ICON_NAMES.sort()).toEqual(['clock', 'costmap', 'frame', 'goal', 'launch', 'lidar', 'map', 'robot', 'warning'])
+describe('miniature icons', () => {
+  it('covers the curriculum and has no unused artwork', () => {
+    expect(new Set([...LEVELS.flat(), ...EP_CHAPTERS].map(c => c.icon))).toEqual(new Set(ICON_NAMES))
   })
-  for (const name of ICON_NAMES) {
-    it(`${name}: one stroke style, titled when named`, () => {
-      const html = renderToStaticMarkup(<Icon name={name} title={`t-${name}`} />)
-      expect(html).toContain('stroke-width="1.75"')
-      expect(html).toContain('stroke-linecap="round"')
-      expect(html).toContain('fill="none"')
-      expect(html).toContain('role="img"')
-      expect(html).toContain(`<title>t-${name}</title>`)
-      // No per-path overrides of the shared style.
-      expect(html.match(/stroke-width/g)).toHaveLength(1)
-      expect(html).not.toMatch(/<(path|circle|rect)[^>]*\sfill="(?!none)/)
-    })
-  }
-  it('is hidden from screen readers without a title', () => {
-    const html = renderToStaticMarkup(<Icon name="robot" />)
-    expect(html).toContain('aria-hidden="true"')
+  it.each(ICON_NAMES)('%s: named, layered and self-contained at lesson size', name => {
+    const html = renderToStaticMarkup(<Icon name={name} title={name} />)
+    expect(html).toContain('role="img"')
+    expect(html).toContain(`<title>${name}</title>`)
+    expect(html).toContain('viewBox="0 0 64 64"')
+    expect(html).toContain('url(#')
+    for (const [, id] of html.matchAll(/url\(#([^)]+)\)/g)) expect(html).toContain(`id="${id}"`)
+  })
+  it('repeated decorative icons do not share paint IDs or accessible names', () => {
+    const html = renderToStaticMarkup(<><Icon name="robot" /><Icon name="robot" /></>)
+    const ids = [...html.matchAll(/id="([^"]+)"/g)].map(m => m[1])
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(html.match(/aria-hidden="true"/g)).toHaveLength(2)
     expect(html).not.toContain('<title>')
   })
 })

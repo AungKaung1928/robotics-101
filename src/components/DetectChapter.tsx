@@ -1,3 +1,4 @@
+import MapRobot from './MapRobot'
 import { useState } from 'react'
 import { LIDAR, SOURCE_REPO, WALLS, WORLD } from '../content/world'
 import type { Strings } from '../i18n'
@@ -49,7 +50,7 @@ export default function DetectChapter({ t }: { t: Strings }) {
           {pts.map((p, i) => p && (i < done
             ? <circle key={i} className="cl" style={{ '--h': hue(label[i]) } as React.CSSProperties} cx={p[0]} cy={p[1]} r="0.07" />
             : <circle key={i} className="cl-raw" cx={p[0]} cy={p[1]} r="0.05" />))}
-          <circle className="robot" cx={x} cy={y} r="0.22" />
+          <MapRobot x={x} y={y} r={0.22} />
           <Grab x={x} y={y} onMove={(p) => { setX(p.x); setY(p.y) }} />
         </Arena>
         <Player t={time} setT={setTime} end={PASS_S} events={[0, PASS_S / 4, PASS_S / 2, (3 * PASS_S) / 4, PASS_S]} speed={1} autoplay={!deep && !still()} s={t}

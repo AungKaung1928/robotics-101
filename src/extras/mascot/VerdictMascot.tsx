@@ -22,7 +22,8 @@ export default function VerdictMascot({ t }: { t: Strings }) {
     const snap = (vs: (readonly [Element, Verdict])[]) => new Map(vs.map(([el, v]) => [el, `${v.ok}${v.k}`]))
     const timers: ReturnType<typeof setTimeout>[] = []
     let prev = snap(list()) // verdicts already on the page at mount (e.g. "not yet") are the baseline, not a learner answer
-    const hasOwn = () => [...main.querySelectorAll('svg.mascot')].some((el) => !el.closest('.verdict-mascot'))
+    // A vehicle in the distance graph illustrates motion, not the quiz verdict.
+    const hasOwn = () => [...main.querySelectorAll('svg.mascot')].some((el) => !el.closest('.verdict-mascot, .drive-vehicle'))
     setOwn(hasOwn())
     const read = () => {
       setOwn(hasOwn())

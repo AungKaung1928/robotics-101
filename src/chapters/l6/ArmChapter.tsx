@@ -1,3 +1,4 @@
+import ArmLinks from './ArmLinks'
 import { useState } from 'react'
 import { reducedMotion, useClock } from '../../anim/useClock'
 import { stringsFor, type Strings } from '../../i18n'
@@ -29,9 +30,7 @@ export default function ArmChapter({ t }: { t: Strings }) {
       <div className="figure">
         <svg viewBox="0 0 320 240" role="img" aria-label={s.fig} className="arm-fig">
           <circle cx={o.x} cy={o.y} r={2 * L * S} className="arm-reach" />
-          <line x1={o.x} y1={o.y} x2={e.x} y2={e.y} className="arm-link" />
-          <line x1={e.x} y1={e.y} x2={h.x} y2={h.y} className="arm-link" />
-          {[o, e].map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={6} className="arm-joint" />)}
+          <ArmLinks base={o} elbow={e} tip={h} />
           <circle cx={g.x} cy={g.y} r={7} className={j ? 'arm-target' : 'arm-target out'} data-k="target" />
         </svg>
         <p data-k="angles">{s.angles}: q1 = {deg(q.q1)}°, q2 = {deg(q.q2)}°</p>

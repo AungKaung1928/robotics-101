@@ -1,3 +1,4 @@
+import BurgerDetails from './BurgerDetails'
 import { useState } from 'react'
 import Mascot from '../../anim/Mascot'
 import { SOURCE_REPO } from '../../content/world'
@@ -38,6 +39,7 @@ export default function MeetChapter({ t }: { t: Strings }) {
                 : <rect key={i} x={x} y={y} width={w} height={h} rx="6" />)}
             </g>
           ))}
+          <BurgerDetails />
           <g className="meet-idle" aria-hidden="true">{/* idle: the sensor pings, the wheels turn; reduced motion: still frame (meet.css) */}
             <circle className="meet-ping" cx="150" cy="103" r="44" />
             <circle className="meet-ping is-late" cx="150" cy="103" r="44" />

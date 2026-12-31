@@ -1,3 +1,4 @@
+import { Finishes } from '../icons'
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { BOOP_S, HAPPY_S, JOLT_S, OOPS_S, REST, WHEEL_R, boopPose, headLag, brakePose, startPose, eyeShift, wheelAngle, happyPose, oopsPose, sparks, dizzyStars, faceSwap, SWAP_S, STILL_DIZZY, STILL_SPARK, blinkDelay, idlePhase, enterPose, ENTER_S, type Pose } from './mascot'
 import { PRESS_STYLE } from './spring'
@@ -99,22 +100,33 @@ export function MascotFigure({ pose, mood, size = 64, label, spark = 0, dizzy = 
   return (
     <svg className="mascot" data-mood={mood} width={size} height={size} viewBox="0 0 64 64" style={blink}
       {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}>
+      <Finishes id={id} />
       <ellipse className="m-shadow" cx={32 + (pose.x ?? 0)} cy="60" rx={18 * shadow} ry={2.2 * shadow} />
       <g transform={body}>
         <g className="m-breath">
-          <rect className="m-plate" x="11" y="40" width="42" height="16" rx="7" />
-          <rect className="m-plate" x="14" y="31" width="36" height="11" rx="5" />
+          <path className="m-plate" fill={`url(#${id}-shell)`} d="M11 41h42v9c0 8-42 8-42 0Z" />
+          <rect className="m-plate" x="14" y="30" width="36" height="13" rx="5" fill={`url(#${id}-blue)`} />
+          <path d="M19 38h26" stroke="#103264" strokeWidth="4" strokeLinecap="round" />
+          <path d="M21 38h6" stroke="#5cf8ce" strokeWidth="1.8" strokeLinecap="round" />
+          <rect x="24" y="46" width="16" height="5" rx="2" fill="#172f52" />
+          <path d="M26 48.5h10" stroke="#6bffcc" strokeWidth="2" strokeDasharray="2 1" />
           {[14, 50].map((cx) => (
             <g key={cx} transform={`rotate(${wheelAngle(roll + (pose.x ?? 0))} ${cx} 53)`}>
               <circle className="m-wheel" cx={cx} cy="53" r={WHEEL_R} />
+              <circle cx={cx} cy="53" r="3.4" fill="#528dfa" stroke="#dcf5ff" strokeWidth=".9" />
               <path className="m-spoke" d={`M${cx} ${53 - WHEEL_R + 1.5}V${53 + WHEEL_R - 1.5}`} />
             </g>
           ))}
           <g className="m-headgroup" transform={`translate(0 ${head.dy}) rotate(${head.rot} 32 31)`}>
             {stars.filter((p) => !p.front).map(starPath)}
             <g className="m-tilt"><g className="m-sway">
-              <rect className="m-head" x="17" y="12" width="30" height="20" rx="10" />
-              <path className="m-lidar" d="M20 18h24" />
+              <rect className="m-head" x="11" y="12" width="42" height="22" rx="10" fill={`url(#${id}-shell)`} />
+              <rect className="m-visor" x="15" y="16" width="34" height="16" rx="7" fill={`url(#${id}-visor)`} />
+              <path className="m-lidar" d="M22 7v6c0 4 20 4 20 0V7Z" fill={`url(#${id}-visor)`} />
+              <ellipse className="m-lidar" cx="32" cy="7" rx="11" ry="4" fill={`url(#${id}-blue)`} />
+              <ellipse cx="32" cy="6.6" rx="4.8" ry="1.6" fill="#193782" />
+              <path className="m-lens" d="M29 13h5" stroke="#53ffcf" strokeWidth="1.8" strokeLinecap="round" />
+              {mood === 'idle' && <path d="M30 27q2 2.6 4 0" fill="none" stroke="#83ffd2" strokeWidth="1.2" strokeLinecap="round" />}
               <g className="m-look" style={{ transform: `translate(${mood === 'think' ? 1.5 : eyeShift(look)}px, ${mood === 'think' ? -2 : 0}px)` }}>
                 {(eyes?.mood ?? mood) === 'worried' && <path className="m-brow" d="M24 21.6l4 -1.2M40 21.6l-4 -1.2" />}{/* under the LiDAR stripe, outside the blink */}
                 <g transform={`translate(32 24) scale(1 ${eyes?.sy ?? 1}) translate(-32 -24)`}>
@@ -127,7 +139,7 @@ export function MascotFigure({ pose, mood, size = 64, label, spark = 0, dizzy = 
                 )}
                 </g>
               </g>
-              <g className="m-blush"><ellipse cx="22.5" cy="27.5" rx="2.6" ry="1.4" /><ellipse cx="41.5" cy="27.5" rx="2.6" ry="1.4" /></g>
+              <g className="m-blush"><ellipse cx="20" cy="27" rx="2.6" ry="1.4" /><ellipse cx="44" cy="27" rx="2.6" ry="1.4" /></g>
             </g></g>
             {stars.filter((p) => p.front).map(starPath)}
           </g>

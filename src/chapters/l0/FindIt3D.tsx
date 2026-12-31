@@ -56,13 +56,17 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
     sun.position.set(1, 2, 1)
     scene.add(sun)
     const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 10)
-    const base = col('--ink-2', '#4a5552').lerp(col('--surface', '#ffffff'), 0.45) // mid tone that reads on light and dark
+    const finishes = {
+      chassis: new THREE.Color('#bddaff'),
+      lidar: new THREE.Color('#326bea'),
+      wheels: new THREE.Color('#203453'),
+    }
     const mats = new Map<PartId, THREE.MeshStandardMaterial>()
     const pickables: THREE.Mesh[] = []
     // one group per part, pivot at the mean of its shape centres, so the pulse scales in place
     const groups = new Map<PartId, THREE.Group>()
     for (const id of Object.keys(SHAPES) as PartId[]) {
-      const mat = new THREE.MeshStandardMaterial({ color: base, roughness: 0.6 })
+      const mat = new THREE.MeshStandardMaterial({ color: finishes[id], roughness: id === 'wheels' ? 0.8 : 0.38, metalness: 0.1 })
       mats.set(id, mat)
       const g = new THREE.Group()
       const ms = SHAPES[id].map((s) => mesh(s, mat))
@@ -123,7 +127,7 @@ export default function FindIt3D({ mark, showScan, onPick, onFail }: Props) {
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
       for (const id of ids) {
         const m = mk(id)
-        mats.get(id)!.color = m === 'right' ? col('--ok', '#2e7d32') : m === 'wrong' ? col('--no', '#c62828') : base
+        mats.get(id)!.color = m === 'right' ? col('--ok', '#2e7d32') : m === 'wrong' ? col('--no', '#c62828') : finishes[id]
         const g = groups.get(id)!
         g.scale.setScalar(m === 'right' ? pulseScale(t, reduced) : 1)
         g.rotation.y = m === 'wrong' ? wobbleYaw(t, reduced) : 0

@@ -11,7 +11,7 @@ import { LOOP_STRINGS } from './loop.strings'
 import './l0.css'
 
 const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
-const STAGES: [Stage, IconName, number][] = [['sense', 'lidar', 100], ['think', 'clock', 300], ['act', 'robot', 500]]
+const STAGES: [Stage, IconName, number][] = [['sense', 'lidar', 100], ['think', 'chip', 300], ['act', 'robot', 500]]
 const X0 = 40, X1 = 560 // track: robot start → wall, in svg units
 const xAt = (front: number) => X1 - (front / START_M) * (X1 - X0)
 
@@ -52,9 +52,11 @@ export default function LoopChapter({ t }: { t: Strings }) {
               <text className="say" y="58" textAnchor="middle">{f.stage === id ? say[id] : ''}</text>
             </g>
           ))}
+          <path className="track-base" d={`M${X0-20} 250H${X1}l16 13H${X0-4}Z`} />
           <line className="track" x1={X0 - 20} x2={X1} y1="250" y2="250" />
           <line className="stopline" x1={xAt(STOP_AT)} x2={xAt(STOP_AT)} y1="200" y2="250" />
           <text className="say" x={xAt(STOP_AT)} y="195" textAnchor="middle">0.5 m</text>
+          <path className="wall-side" d={`M${X1+12} 180l10 7v70l-10-7Z`} />
           <rect className="wall" x={X1} y="180" width="12" height="70" />
           <LoopActor x={xAt(f.front)} y={249} stage={f.stage} driven={xAt(f.front) - xAt(START_M)} ended={now >= sc.durationMs / 1000}
             crashed={r.crashed || late} run={runs} />

@@ -11,15 +11,27 @@ import { LEVELS, TOPICS, courseStats } from '../content/levels'
 import { stopXY, TOUR, tourPose } from '../content/homeTour'
 import { reducedMotion, useClock } from '../anim/useClock'
 import { readProgress } from '../lib/progress'
-import Arena from './Arena'
+import TourFloor, { floorPoint, floorProjection } from './TourFloor'
+import { MascotFigure } from '../anim/Mascot'
+import { REST } from '../anim/mascot'
 import { store } from '../lib/store'
+
+// Left/right caption lanes keep the course names clear of the moving robot.
+const captions: Record<ChapterId, [number, number]> = {
+  bringup: [-5.34, 2.45], tf: [-5.34, 4.37], scan: [5.34, 4.37], detect: [5.34, 2.45],
+  grid: [5.34, -3.51], costmap: [-5.34, -4.46], goal: [-5.34, -2.75],
+}
 
 export default function Overview({ t }: { t: Strings }) {
   const [peek, setPeek] = useState<string>(TOUR[0])
   const [held, setHeld] = useState(false) // the reader points at / focuses a stop: the card is theirs, the robot waits
   const [still] = useState(reducedMotion)
-  const pose = tourPose(useClock(!held && !still), TOUR.map((c) => stopXY(c, WAYPOINTS)))
+  const time = useClock(!held && !still)
+  const pose = tourPose(time, TOUR.map((c) => stopXY(c, WAYPOINTS)))
   const at = TOUR[pose.stop]
+  const robot = floorPoint(pose.x, pose.y)
+  const origin = stopXY(at, WAYPOINTS)
+  const rolled = Math.hypot(pose.x - origin.x, pose.y - origin.y)
   useEffect(() => { if (!held && !still) setPeek(at) }, [at, held, still])
   const [done] = useState(() => readProgress(store).completed)
   const VALUE = waypointValues(t.wv)
@@ -27,11 +39,8 @@ export default function Overview({ t }: { t: Strings }) {
     const fit = () => document.querySelectorAll<SVGGElement>('.arena .wp-label').forEach((g) => {
       const base = g.dataset.base ?? ''
       g.setAttribute('transform', base)
-      const svg = g.ownerSVGElement?.getBoundingClientRect(), r = g.getBoundingClientRect()
-      if (!svg || !r.width) return
-      const pad = svg.width * 0.01
-      const room = g.getAttribute('text-anchor') === 'end' ? r.right - svg.left - pad : svg.right - pad - r.left
-      if (room < r.width) g.setAttribute('transform', `${base} scale(${(room / r.width).toFixed(3)})`)
+      const w = g.getBBox().width
+      if (w > 4.58) g.setAttribute('transform', `${base} scale(${4.58 / w})`)
     })
     fit()
     document.fonts?.ready.then(fit)
@@ -51,10 +60,14 @@ export default function Overview({ t }: { t: Strings }) {
   }, [])
   const path = TOUR.map((c) => stopXY(c, WAYPOINTS)).map(({ x, y }, i) => `${i ? 'L' : 'M'}${x} ${y}`).join('') + 'Z'
   const labels = CHAPTERS.map((c, i) => {
-    const { x, y, side } = WAYPOINTS[i]
-    const left = side === 'left'
+    const [x, y] = captions[c]
+    const stop = floorPoint(WAYPOINTS[i].x, WAYPOINTS[i].y)
+    const left = x > 0
     const body = (
-      <g className="wp" transform={`translate(${x} ${-y})`}>
+      <>
+
+      <circle className="tour-pin" cx={stop.x} cy={stop.y} r=".135" />
+      <g className="wp" transform={`translate(${x} ${y})`}>
         <circle r="0.32" />
         <text className={(courseNum(c)?.num.length ?? 0) > 3 ? "wp-n wp-n-long" : "wp-n"} y="0.1">{courseNum(c)?.num}</text>
         <g className="wp-label" data-base={`translate(${left ? -0.5 : 0.5} 0)`} transform={`translate(${left ? -0.5 : 0.5} 0)`} textAnchor={left ? 'end' : 'start'}>
@@ -65,6 +78,7 @@ export default function Overview({ t }: { t: Strings }) {
           </text>
         </g>
       </g>
+      </>
     )
     return (
       <a key={c} href={`#/${c}`} aria-label={`${courseNum(c)?.num}. ${t.chapters[c]}`} className={c === peek ? 'is-peek' : undefined}
@@ -160,14 +174,28 @@ export default function Overview({ t }: { t: Strings }) {
         })()}
         <p className="note">{t.lede} {t.pathNote}</p>
       </div>
-      <Arena label={t.open} overlay={labels} role="group" names={false}>
+      <svg className="arena tour" viewBox="-6 -5.35 12 10.7" role="group" aria-label={t.open}>
+        <TourFloor />
+        <g transform={floorProjection}>
         <path className="patrol" d={path} />
         {TOUR.filter((c) => !isMapStop(c)).map((c) => { const { x, y } = stopXY(c, WAYPOINTS); return <circle key={c} className="tour-stop" cx={x} cy={y} r="0.14" aria-hidden="true" /> })}
         <g className="patrol-bot" transform={`translate(${pose.x} ${pose.y})`} aria-hidden="true">
           {pose.dwell && <StopSkill id={at} />}
-          <circle r="0.22" />
         </g>
-      </Arena>
+        </g>
+        {CHAPTERS.map((c,i) => {
+          const stop = floorPoint(WAYPOINTS[i].x, WAYPOINTS[i].y)
+          const [x,y] = captions[c]
+          return <path key={c} className={c === peek ? 'tour-leader current' : 'tour-leader'} d={`M${stop.x} ${stop.y}L${x} ${y}`} />
+        })}
+        {labels}
+        <g className="tour-guide" transform={`translate(${robot.x-.61} ${robot.y-1.106})`} pointerEvents="none">
+          <MascotFigure label="" size={1.22} pose={REST} mood={pose.dwell ? 'happy' : 'idle'} roll={rolled * 32} />
+        </g>
+        <g className="scalebar" transform="translate(4.15 -4.8)">
+          <path d="M0 0H.736" /><text x=".85" y=".09">1 m</text>
+        </g>
+      </svg>
     </main>
     {facts}
     {map}

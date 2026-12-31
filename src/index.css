@@ -8,14 +8,24 @@
 
 /* Design tokens: the floor plan. One file; components use only these. */
 :root {
-  --paper: #f6f8f7;
+  --shell-edge: #19345b;
+  --tire: #101e3a;
+  --chrome: #e3faff;
+  --eyes: #69ffdc;
+  --alarm: #ffc58e;
+  --cheek: #ffad84;
+  --sky: #e1ecfd;
+  --mist: #f2f7ff;
+  --rim: #6382b4;
+  --trace: #3266aa;
+  --paper: #f6f8fa;
   --surface: #ffffff;
-  --ink: #15191a;
-  --ink-2: #4a5552;
-  --rule: #c9d1ce;
-  --grid: #dfe5e2;
-  --occ: #15191a; /* occupied: the map's own black */
-  --free: #1d7a4a; /* free / reachable */
+  --ink: #142337;
+  --ink-2: #465970;
+  --rule: #cbd7e4;
+  --grid: #dce7f6;
+  --occ: #142337; /* occupied: the map's own black */
+  --free: #007451; /* free / reachable */
   --robot: #1f4fd1; /* the robot (footprint, heading, probe, cursor); controls are ink */
   --ray: #c4410c; /* sensor returns */
   --cost: #8a2a9e; /* costmap */
@@ -24,14 +34,19 @@
   --font: system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px;
-  --radius: 2px;
+  --radius: 7px;
   --t-small: 0.8125rem; --t-body: 1rem; --t-h1: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
   --motion: 160ms ease-out;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0e1212; --surface: #141a19; --ink: #e5ebe8; --ink-2: #a3b0ab; --rule: #34403c; --grid: #1d2624;
+    --shell-edge: #91b9fe;
+    --sky: #172941;
+    --mist: #213858;
+    --rim: #97b8ea;
+    --trace: #a2c8ff;
+    --paper: #0e1726; --surface: #152236; --ink: #e5ebe8; --ink-2: #b1c3d8; --rule: #354967; --grid: #283b55;
     --occ: #d7dfdb; --free: #4cc487; --robot: #7d9cff; --ray: #ff8a4c; --cost: #d68cf0; --axis-x: #ff6b6b; --axis-y: #66d17a;
   }
 }
@@ -89,7 +104,7 @@ input[type='range']:active, [data-drag]:active { cursor: grabbing; }
   a, button, .pick { transition: transform 90ms ease-out, filter 120ms; }
   button:active:not(:disabled), .pick:active, .btn:active, .levelmap a:active, .steps a:active { transform: scale(0.97); }
 }
-.peek { display: grid; gap: var(--s1); padding: var(--s3); margin-bottom: var(--s3); border: 1px solid var(--rule); border-left: 4px solid var(--free); background: var(--surface); color: var(--ink); text-decoration: none; font-size: var(--t-small); }
+.peek { display: grid; gap: var(--s1); padding: var(--s3); margin-bottom: var(--s3); border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); color: var(--ink); text-decoration: none; font-size: var(--t-small); }
 .peek-n { font-family: var(--mono); color: var(--ink-2); }
 .peek strong { font-size: 1rem; }
 a.is-peek .wp circle { r: 0.4; }
@@ -97,18 +112,18 @@ a.is-peek .wp circle { r: 0.4; }
 
 .arena { width: 100%; height: auto; display: block; background: var(--surface); border: 1px solid var(--rule); }
 .arena .grid { fill: none; stroke: var(--grid); stroke-width: 0.012; }
-.arena .occ { fill: var(--occ); }
+.arena .occ { fill: var(--rim); }
 .arena .obs-name { font-size: 0.22px; fill: var(--ink-2); }
 .scalebar path { stroke: var(--ink); stroke-width: 0.04; }
 .scalebar text, .arena text { font-family: var(--mono); font-size: 0.26px; fill: var(--ink); }
 .patrol { fill: none; stroke: var(--free); stroke-width: 0.05; stroke-dasharray: 0.2 0.12; }
-.patrol-bot circle { fill: var(--robot); fill-opacity: 0.85; }
+
 .skill { fill: none; stroke-width: 0.05; animation: skill-in 0.4s ease-out both; }
 .skill-scan line { stroke: var(--robot); stroke-opacity: 0.7; }
 .skill-tf .ax-x { stroke: #dc2626; stroke-width: 0.08; } .skill-tf .ax-y { stroke: #16a34a; stroke-width: 0.08; }
-.skill-goal line { stroke: var(--accent); stroke-width: 0.08; }
+.skill-goal line { stroke: var(--free); stroke-width: 0.08; }
 .skill-grid { stroke: var(--ink-2); stroke-dasharray: 0.1 0.1; } .skill-costmap { fill: var(--occ); fill-opacity: 0.25; stroke: var(--occ); }
-.skill-ring { stroke: var(--accent); }
+.skill-ring { stroke: var(--free); }
 .tour-stop { fill: var(--surface); stroke: var(--free); stroke-width: 0.05; }
 .skill-keepout { fill: #dc2626; fill-opacity: 0.25; stroke: #dc2626; stroke-dasharray: 0.08 0.06; }
 .skill-path polyline { fill: none; stroke: #f97316; stroke-width: 0.1; stroke-linecap: round; stroke-linejoin: round; }
@@ -117,7 +132,7 @@ a.is-peek .wp circle { r: 0.4; }
 .wp circle { fill: var(--surface); stroke: var(--free); stroke-width: 0.06; }
 .wp .wp-n { text-anchor: middle; font-weight: 700; font-size: 0.3px; }
 .wp .wp-n-long { font-size: 0.25px; } /* "4.10" fits its dot */
-.wp .wp-title { font-family: var(--font); font-weight: 600; font-size: 0.3px; paint-order: stroke; stroke: var(--surface); stroke-width: 0.08px; }
+.wp .wp-title { font-family: var(--font); font-weight: 600; font-size: 0.28px; paint-order: stroke; stroke: var(--surface); stroke-width: 0.08px; }
 .wp .wp-value { font-size: 0.24px; fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 0.08px; }
 a .wp circle { fill: var(--free); transition: r var(--motion); }
 a .wp .wp-n { fill: var(--surface); }
@@ -312,3 +327,110 @@ h1 .icon { width: 0.8em; height: 0.8em; }
 
 /* the level row opened by key 0–5 / → (Overview hashchange) */
 .is-here-lv { outline: 3px solid var(--free); outline-offset: 4px; border-radius: 8px; }
+
+/* Course artwork. The map geometry, data colours and labels are shared in both themes. */
+.paint-bank { position: absolute; pointer-events: none; }
+.console .home { display: inline-flex; gap: 6px; align-items: center; font: 750 17px var(--font); }
+.console button { padding-inline: 7px; border-radius: 6px; }
+.console button[aria-pressed='true'] { color: var(--free); background: color-mix(in srgb, var(--free) 10%, var(--surface)); text-decoration: none; }
+.overview .btn:first-child { background: var(--free); }
+.overview .btn:first-child:hover { background: var(--ink); }
+.peek .icon, .lv-chs .icon { width: 29px; height: 29px; vertical-align: middle; }
+.lv-chs a { gap: 7px; }
+.lv-chs a:hover { border-color: var(--free); background: var(--mist); }
+.chead h1 .icon { width: 1.14em; height: 1.14em; vertical-align: -.22em; }
+.arena { border-radius: 13px; background-color: var(--mist); }
+.arena .inlay { fill: none; stroke: #759acf; stroke-width: .012; }
+.arena .obs-name { paint-order: stroke; stroke: var(--mist); stroke-width: .05; }
+.arena .track { stroke: var(--free); stroke-width: .046; }
+.arena .route-ahead { stroke: var(--robot); stroke-width: .04; stroke-dasharray: .12 .08; }
+.arena .scan-fan { fill: var(--free); opacity: .17; pointer-events: none; }
+.arena .sweep { stroke: var(--free); stroke-width: .043; }
+.arena .rays { stroke: var(--free); }
+.arena .hit { stroke: var(--surface); stroke-width: .009; }
+.arena .inspect { stroke-dasharray: .09 .05; }
+.arena .heading { stroke-width: .035; stroke-linecap: round; }
+.arena.tour { background: radial-gradient(circle, var(--grid) .8px, transparent 1px) 0 0 / 17px 17px, radial-gradient(ellipse at 46% 30%, var(--mist), var(--sky)); }
+.tour-block { stroke: #355989; stroke-width: .019; stroke-linejoin: round; }
+.tour-block polygon, .tour-block ellipse { fill: #f4faff; }
+.tour .patrol { stroke-width: .084; stroke-dasharray: .19 .16; stroke-linecap: round; }
+.tour .tour-leader { fill: none; stroke: var(--trace); stroke-width: .015; stroke-dasharray: .05 .055; pointer-events: none; }
+.tour .tour-pin { fill: var(--surface); stroke: var(--free); stroke-width: .053; }
+.tour .tour-leader.current { stroke: var(--robot); stroke-dasharray: none; stroke-width: .023; }
+.tour .is-peek :is(.tour-pin,.wp circle) { fill: var(--robot); stroke: var(--robot); }
+.tour .wp .wp-title, .tour .wp .wp-value { stroke: var(--mist); }
+.tour .wp .wp-value { font-size: .209px; }
+.tour .wp .wp-title { font-weight: 700; }
+.tour .skill-scan line { stroke: var(--free); stroke-width: .075; }
+.tour .skill { pointer-events: none; }
+@media (max-width:760px) {
+  .console .home .icon { width: 24px; height: 24px; }
+  .console .langs button { padding-inline: 4px; }
+  .tour .wp .wp-value { font-size: .295px; }
+}
+
+/* Figure surfaces follow the preview, keeping the axes, labels and hit areas in
+   their native SVG coordinates. Use inset edges so no new border changes a scale. */
+.chapter .figure > svg:not(.arena):not(.icon):not(.mascot):not(.ci-bar),
+.chapter .pathfollow .figure svg, .chapter .arm-fig, .chapter .pid-plot {
+  background: radial-gradient(circle, color-mix(in srgb, var(--rim) 23%, transparent) .7px, transparent 1px) 0 0 / 17px 17px,
+              linear-gradient(155deg, var(--surface), var(--mist));
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+.chapter .figure > svg:is(.side,.loop,.pipe,.stack,.move,.sense,.distros,.meet) { display: block; }
+.chapter .figure > svg:is(.meet,.move,.sense,.loop) {
+  background: radial-gradient(circle, color-mix(in srgb, var(--rim) 29%, transparent) .8px, transparent 1px) 0 0 / 18px 18px,
+              radial-gradient(ellipse at 50% 30%, var(--mist), var(--sky));
+}
+.chapter :is(.move-body,.sense-body) { fill: url(#body-visor); stroke: #498fff; stroke-width: 3; }
+.chapter :is(.move-sensor,.sense-top) { fill: url(#body-blue); stroke: #d3efff; }
+.chapter .face circle { fill: #57ffcc; }
+.chapter .face :is(path,line) { stroke: #57ffcc; }
+.chapter .face.is-dizzy line { stroke: #ffac76; }
+.chapter .move-wheel:not(.is-slip) { fill: #142d52; }
+.chapter .move-path { stroke-dasharray: 7 6; }
+.chapter .sense-room, .chapter .sense-wall { stroke: var(--rim); }
+.chapter .sense-wall { fill: url(#body-shell); }
+.chapter .sense-beam:not(.is-none) { stroke: var(--free); }
+.chapter .track-base { fill: color-mix(in srgb, var(--rim) 20%, var(--surface)); }
+.chapter .wall-side { fill: var(--rim); }
+.chapter .loop rect.wall, .chapter .side rect.wall { fill: url(#body-shell); stroke: var(--trace); stroke-width: 1.5; }
+.chapter .loop .beam, .chapter .side .beam { stroke: var(--free); stroke-linecap: round; }
+.chapter .loop .stage.is-on > rect, .chapter .pipe .stage.is-on rect,
+.chapter .graph .nd.ok rect { fill: color-mix(in srgb, var(--free) 8%, var(--surface)); }
+.chapter .stack .layer:not(.is-off,.is-gone) rect, .chapter .loop .stage > rect, .chapter .pipe .stage rect,
+.chapter .graph .nd rect, .chapter .btbox rect { filter: drop-shadow(0 2px 0 color-mix(in srgb,var(--rim) 38%,transparent)); }
+.chapter .graph .nd rect { rx: 8; }
+.chapter .graph .nd .node-status { r: 3.5; }
+.chapter .graph .edge.live { stroke: var(--free); }
+.chapter .graph .edge-msg, .chapter .pipe .packet { fill: url(#body-blue); stroke: var(--surface); stroke-width: 1.5; }
+.chapter .graph .dot, .chapter .ci-token, .chapter .ep-late .msg circle, .chapter .lc-token circle {
+  stroke: var(--surface); stroke-width: 1.3;
+  filter: drop-shadow(0 1.5px 1px color-mix(in srgb, var(--ink) 27%, transparent));
+}
+.chapter .graph .bot, .chapter .graph circle.body, .chapter .drive-graph .body,
+.chapter .pathfollow .robot, .chapter .port-ring .body, .chapter .side circle.body {
+  fill: url(#body-blue); stroke: #143467; stroke-width: 1.5;
+}
+.chapter .graph .bot { stroke: var(--ink); stroke-width: 1; }
+.chapter .wallfig .wall-beam { stroke: var(--free); }
+.chapter .pathfollow .box { fill: url(#body-shell); stroke: var(--rim); }
+.chapter .ep-bfs .c.wall { fill: url(#body-visor); }
+.chapter .ep-bfs .c.path { fill: url(#body-blue); }
+.chapter .ep-bfs .c.cur { stroke: var(--ink); stroke-dasharray: 5 2; }
+.chapter .ci-pipe .ci-step { border-radius: 7px; }
+.chapter .stepper { gap: 8px; margin-block: 13px; }
+.chapter .stepper > button { min-height: 34px; padding-inline: 11px; }
+.chapter .stepper > button[aria-pressed]:not(:disabled) { color: var(--surface); background: var(--free); border-color: var(--free); box-shadow: none; }
+.chapter .stepper > button[aria-pressed] .pp { fill: currentColor; }
+.chapter input[type='range'], .chapter input[type='radio'], .chapter input[type='checkbox'] { accent-color: var(--free); }
+.chapter .stepper .rail [aria-current] .dot { background: var(--free); border-color: var(--free); }
+.chapter .stepper .rail [data-done] .dot { border-color: var(--free); }
+.chapter .stepper .rail li + li::before { background-image: linear-gradient(var(--free),var(--free)); }
+.chapter .break { background: color-mix(in srgb, var(--ray) 6%, var(--surface)); }
+.chapter .verdict.ok { color: var(--free); }
+@media (prefers-reduced-motion: no-preference) {
+  .chapter .verdict.ok { animation: confirm 400ms ease-out; }
+  @keyframes confirm { from { background-color: color-mix(in srgb, var(--free) 18%, transparent); } }
+}

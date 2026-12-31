@@ -1,16 +1,20 @@
-/* Guide robot (lane anim). Ink line, surface fill, robot blue only on the LiDAR; idle = breath + blink. */
+/* A small independent visor keeps expressions readable on busy diagrams. */
 .mascot { overflow: visible; display: inline-block; vertical-align: middle; }
 .mascot .m-spark { fill: var(--robot); }
 .mascot .m-spark[data-i='1'] { fill: var(--free); }
 .mascot .m-star { fill: var(--cost); }
-.mascot .m-shadow { fill: var(--ink); opacity: 0.12; }
-.mascot .m-wheel, .mascot .m-plate, .mascot .m-head { fill: var(--surface); stroke: var(--ink); stroke-width: 2.2; }
-.mascot .m-wheel { fill: var(--ink); }
-.mascot .m-spoke { stroke: var(--surface); stroke-width: 1.4; stroke-linecap: round; }
-.mascot .m-lidar { stroke: var(--robot); stroke-width: 3; stroke-linecap: round; }
-.mascot .m-face circle { fill: var(--ink); }
-.mascot .m-face .m-mouth { fill: none; stroke: var(--ink); stroke-width: 1.6; }
-.mascot .m-face path { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+.mascot .m-shadow { fill: var(--ink); opacity: 0.14; }
+.mascot .m-plate, .mascot .m-head { stroke: var(--shell-edge); stroke-width: 1.8; }
+.mascot .m-lidar { stroke: var(--shell-edge); stroke-width: 1.2; }
+.mascot .m-visor { stroke: var(--chrome); stroke-width: 1; }
+.mascot .m-wheel { fill: var(--tire); stroke: var(--shell-edge); stroke-width: 1.7; }
+.mascot .m-spoke { stroke: var(--chrome); stroke-width: 1.2; stroke-linecap: round; }
+.mascot .m-face circle { fill: var(--eyes); }
+.mascot .m-face .m-mouth { fill: none; stroke: var(--alarm); stroke-width: 1.6; }
+.mascot .m-face path { fill: none; stroke: var(--eyes); stroke-width: 2.2; stroke-linecap: round; }
+.mascot[data-mood='oops'] .m-eyes circle:not(.m-mouth), .mascot[data-mood='worried'] .m-eyes circle { fill: var(--alarm); }
+.mascot .m-lens { animation: m-scan 1.8s ease-in-out infinite alternate; }
+@keyframes m-scan { from { transform: translateX(-4px); } to { transform: translateX(5px); } }
 .mascot .m-breath { transform-box: view-box; transform-origin: 32px 58px; animation: m-breath 3.2s ease-in-out infinite; animation-delay: var(--breath-delay, 0s); }
 /* Blink: uneven gaps (4.5 s, then a double blink 0.3 s apart) so the loop is not a metronome; per-robot phase from Mascot. */
 .mascot .m-eyes { transform-box: fill-box; transform-origin: center; animation: m-blink 9.4s infinite; animation-delay: var(--blink-delay, 0s); }
@@ -23,10 +27,8 @@
 .mascot .m-sway { transform-box: view-box; transform-origin: 32px 31px; animation: m-sway 5.3s ease-in-out infinite; animation-delay: var(--sway-delay, 0s); }
 @keyframes m-sway { 25% { transform: rotate(1.5deg); } 75% { transform: rotate(-1.5deg); } }
 .mascot-hit { display: inline-block; line-height: 0; }
-/* Blush (decoration, no data): peach from the ray colour, a little deeper when happy. */
-.mascot .m-blush { fill: var(--ray); opacity: 0.22; }
-.mascot[data-mood='happy'] .m-blush { opacity: 0.4; }
-@media (prefers-color-scheme: dark) { .mascot .m-blush { opacity: 0.45; } .mascot[data-mood='happy'] .m-blush { opacity: 0.65; } }
+.mascot .m-blush { fill: var(--cheek); opacity: .85; }
+.mascot[data-mood='happy'] .m-blush { opacity: 1; }
 /* Sleep (no input for a while): closed eyes, slower breath, two small z that drift up and fade; reduced motion: still z. */
 .mascot[data-mood='sleep'] .m-breath { animation-duration: 5.6s; }
 .mascot .m-zz path { fill: none; stroke: var(--ink-2); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; animation: m-zz 2.8s ease-in-out infinite; }
@@ -34,8 +36,8 @@
 @keyframes m-zz { 0% { opacity: 0; transform: translateY(3px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .mascot .m-zz path { animation: none; } }
 /* Worried (e.g. close to an obstacle): brows with the inner ends up, a little shrink of the breath. */
-.mascot .m-brow { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+.mascot .m-brow { fill: none; stroke: var(--alarm); stroke-width: 1.6; stroke-linecap: round; }
 /* Curious: the head tilts while thinking, on the press spring (a little overshoot); reduced motion keeps the tilt, no swing. */
 .mascot .m-tilt { transform-box: view-box; transform-origin: 32px 31px; transition: transform var(--spring-ms, 300ms) var(--spring, ease-out); }
 .mascot[data-mood='think'] .m-tilt { transform: rotate(-8deg); }
-@media (prefers-reduced-motion: reduce) { .mascot .m-breath, .mascot .m-eyes { animation: none; } .mascot .m-look { transition: none; } .mascot .m-think circle { animation: none; } .mascot .m-sway { animation: none; } .mascot .m-tilt { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .mascot .m-lens, .mascot .m-breath, .mascot .m-eyes { animation: none; } .mascot .m-look { transition: none; } .mascot .m-think circle { animation: none; } .mascot .m-sway { animation: none; } .mascot .m-tilt { transition: none; } }

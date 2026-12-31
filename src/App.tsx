@@ -15,7 +15,7 @@ import Overview from './components/Overview'
 import ScanChapter from './components/ScanChapter'
 import TfChapter from './components/TfChapter'
 import { LANG_LABEL, STRINGS, initialLang, titleOf, type Lang, type Strings } from './i18n'
-import { CHAPTER_ICON, Icon } from './icons'
+import { CHAPTER_ICON, Finishes, Icon } from './icons'
 import type { ChapterMeta } from './anim/contract'
 import { LEVEL_BODY, courseNeighbour, courseNum, isTyping, keyPage, levelPage, readingIndex, type LevelPage } from './content/levels'
 import { markCompleted, markVisited } from './lib/progress'
@@ -80,8 +80,9 @@ export default function App() {
   const next = route.page === 'chapter' ? courseNeighbour(route.id, 1) : null
   return (
     <>
+      <svg className="paint-bank" width="0" height="0" aria-hidden="true"><Finishes id="body" /></svg>
       <header className="console">
-        <a href="#/" className="home">r101</a>
+        <a href="#/" className="home"><Icon name="robot" size={30} />r101</a>
         {lvl && (
           <nav className="crumbs" aria-label={t.plan}>
             <span aria-hidden="true">›</span>

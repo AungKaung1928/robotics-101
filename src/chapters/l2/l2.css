@@ -45,3 +45,7 @@
 .real-project p { margin: 4px 0; }
 /* declare_parameter("max_position_jump", 0.5) has no break point: 28 px past a 320 px screen in EN/JA (Burmese already wraps anywhere). */
 .params-line { overflow-wrap: anywhere; }
+
+.graph .node-status { fill: var(--ink-2); }
+.graph .ok .node-status { fill: var(--free); }
+.graph .starved .node-status { fill: var(--ray); }

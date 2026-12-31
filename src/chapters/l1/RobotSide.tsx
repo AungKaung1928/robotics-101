@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { MascotFigure } from '../../anim/Mascot'
+import { REST } from '../../anim/mascot'
 import { SCAN_HZ, type DecideScene } from './decide'
 
 const W = 640, H = 175, WALL = 600, PX = 260 // px per metre: the 2 m start fits left of the wall
@@ -18,9 +20,9 @@ export default function RobotSide({ f, stopAt, tS, label, crashed, children, pla
       <line className="stopline" x1={WALL - stopAt * PX} x2={WALL - stopAt * PX} y1={30} y2={FLOOR} />
       <text x={WALL - stopAt * PX} y={20} textAnchor="middle">{plain ? plain.line : 'stop_at'}</text>
       {!f.crashed && f.distance > 0 && <line className="beam" x1={front} x2={WALL} y1={FLOOR - 26} y2={FLOOR - 26} opacity={1 - ((tS * SCAN_HZ) % 1) * 0.7} />}
-      <g className={f.crashed ? 'is-crash' : ''}>
-        <rect className="body" x={front - LEN} y={FLOOR - 40} width={LEN} height={30} rx={3} />
-        <circle className="wheel" cx={front - LEN / 2} cy={FLOOR - 8} r={8} />
+      <g className="drive-vehicle" transform={`translate(${front - LEN * 55/46} ${FLOOR - LEN * 58/46})`}>
+        <MascotFigure size={LEN * 64/46} pose={REST} label="" mood={f.crashed ? 'oops' : f.decision === 'go' ? 'idle' : 'worried'}
+          look={1} roll={(front - WALL) * 46/LEN} />
       </g>
       <text x={(front + WALL) / 2} y={FLOOR + 30} textAnchor="middle">{plain ? plain.distance(f.distance.toFixed(2)) : `distance = ${f.distance.toFixed(2)} m`}</text>
       <text className={`tag ${f.crashed ? 'stop' : f.decision}`} x={front - LEN / 2} y={FLOOR - 50} textAnchor="middle">{f.crashed ? crashed : plain ? plain[f.decision] : f.decision}</text>

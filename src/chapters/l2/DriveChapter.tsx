@@ -34,11 +34,13 @@ export default function DriveChapter({ t }: { t: Strings }) {
   return (
     <>
       <div className="figure">
-        <svg className="side graph" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={s.title}>
+        <svg className="side graph drive-graph" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={s.title}>
           <circle className="goalc" cx={X(GOAL.x)} cy={Y(GOAL.y)} r={GOAL.r * PX} />
           <path className="edge on" d={`M${f.trail.map((q) => `${X(q.x)} ${Y(q.y)}`).join(' L')}`} />
           <g transform={`translate(${X(p.x)} ${Y(p.y)}) rotate(${(-p.th * 180) / Math.PI})`}>
             <rect className="body" x={-0.069 * PX} y={-0.089 * PX} width={0.138 * PX} height={0.178 * PX} rx={4} />
+            <circle r={.05 * PX} fill="url(#body-visor)" stroke="#def6ff" strokeWidth="1.5" />
+            {[-1,1].map(side => <rect key={side} x={-.05*PX} y={(side*.075-.014)*PX} width={.1*PX} height={.028*PX} rx={1} fill="#13294a" />)}
             <path className="fan pick" d={`M0 0H${0.16 * PX}`} />
           </g>
           <text className="legend" x={10} y={H - 8}>1 m = {PX} px · {p.v === 0 ? s.stopped : `${s.moving} ${p.v.toFixed(2)} m/s`}</text>

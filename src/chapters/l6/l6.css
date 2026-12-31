@@ -15,3 +15,11 @@
 .mv-a { stroke: #2a7de1; stroke-width: 1; opacity: .7; }
 .mv-b { stroke: #e18a2a; stroke-width: 1; opacity: .7; }
 .mv-path { fill: none; stroke: #2a9d55; stroke-width: 2.5; }
+
+.arm-shell, .arm-shine { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.arm-shell { stroke: #183868; stroke-width: 11; }
+.arm-fig .arm-link { stroke: #377ff0; }
+.arm-shine { stroke: #b1e2ff; stroke-width: 2; }
+.arm-fig .arm-joint { fill: url(#body-visor); stroke: #99bff9; stroke-width: 1.4; }
+.pid-head { fill: var(--robot); stroke: var(--surface); stroke-width: 1.5; }
+.pid-error { stroke: var(--ray); stroke-dasharray: 2 2; stroke-width: 1.5; }

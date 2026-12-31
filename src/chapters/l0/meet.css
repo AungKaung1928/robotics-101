@@ -25,7 +25,7 @@
 /* Idle motion (0.1 has no Player): the distance sensor sends a ping ring outward, the wheel spokes turn. Reduced motion: rings hidden, spokes still. */
 .meet-idle { pointer-events: none; }
 .meet-ping { fill: none; stroke: var(--ray); stroke-width: 2; opacity: 0; transform-box: view-box; transform-origin: 150px 103px; }
-.meet-spoke { fill: none; stroke: var(--ink-2); stroke-width: 3; stroke-linecap: round; transform-box: view-box; }
+.meet-spoke { fill: none; stroke: #e1f6ff; stroke-width: 2; stroke-linecap: round; transform-box: view-box; }
 @media (prefers-reduced-motion: no-preference) {
   .meet-ping { animation: meet-ping 2.4s ease-out infinite; }
   .meet-ping.is-late { animation-delay: 1.2s; }
@@ -33,3 +33,19 @@
 }
 @keyframes meet-ping { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(2.4); opacity: 0; } }
 @keyframes meet-spin { to { transform: rotate(360deg); } }
+
+.meet .meet-frame { fill: url(#body-visor); stroke: #1b355e; }
+.meet .meet-part:not(.is-wheels) rect { fill: url(#body-shell); }
+.meet .meet-part.is-sensor rect { fill: url(#body-blue); }
+.meet .meet-part.is-battery rect { fill: url(#body-blue); }
+.findit-part.is-chassis:not(.is-right,.is-wrong) { fill: url(#body-shell); }
+.findit-part.is-lidar:not(.is-right,.is-wrong) { fill: url(#body-blue); }
+.findit-part.is-wheels:not(.is-right,.is-wrong) { fill: #122b4f; }
+.findit-part.is-right { stroke: var(--free); stroke-width: 5; }
+.findit-part.is-wrong { stroke: var(--ray); stroke-width: 5; }
+@media (prefers-reduced-motion: no-preference) {
+  .burger-lens { animation: burger-scan 1.7s ease-in-out infinite alternate; }
+  .burger-eyes { transform-origin: 150px 155px; animation: burger-blink 5s infinite; }
+}
+@keyframes burger-scan { from { transform: translateX(-18px); } to { transform: translateX(18px); } }
+@keyframes burger-blink { 0%, 58%, 63%, 100% { transform: scaleY(1); } 60% { transform: scaleY(.1); } }
