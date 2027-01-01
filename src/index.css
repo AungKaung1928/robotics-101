@@ -25,8 +25,8 @@
   --rule: #cbd7e4;
   --grid: #dce7f6;
   --occ: #142337; /* occupied: the map's own black */
-  --free: #007451; /* free / reachable */
-  --robot: #1f4fd1; /* the robot (footprint, heading, probe, cursor); controls are ink */
+  --free: #6042c4; /* free / reachable */
+  --robot: #007d88; /* the robot (footprint, heading, probe, cursor); controls are ink */
   --ray: #c4410c; /* sensor returns */
   --cost: #8a2a9e; /* costmap */
   --axis-x: #c62828; /* frame x axis (REP 103 colour convention: x red, y green) */
