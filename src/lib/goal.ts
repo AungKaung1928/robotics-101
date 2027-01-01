@@ -15,10 +15,11 @@ export function ticksToGoal(d: number, tolerance: number, speed: number, hz: num
 }
 
 /**
- * Minimum time with equal acceleration and braking limits a (trapezoid speed profile): drive/v + v/a when the
- * robot reaches full speed, else a triangle 2·sqrt(drive/a).
+ * Minimum time with a speed-up limit and a braking limit (trapezoid speed profile; one value = the same limit for both).
+ * With k = 1/accel + 1/brake: drive/v + v·k/2 when the robot reaches full speed, else a triangle sqrt(2·drive·k).
  */
-export function minTimeAccel(d: number, tolerance: number, speed: number, accel: number): number {
+export function minTimeAccel(d: number, tolerance: number, speed: number, accel: number, brake = accel): number {
   const drive = driveDistance(d, tolerance)
-  return drive >= (speed * speed) / accel ? drive / speed + speed / accel : 2 * Math.sqrt(drive / accel)
+  const k = 1 / accel + 1 / brake
+  return drive >= (speed * speed * k) / 2 ? drive / speed + (speed * k) / 2 : Math.sqrt(2 * drive * k)
 }

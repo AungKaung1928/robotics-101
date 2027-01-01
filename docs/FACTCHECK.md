@@ -36,7 +36,7 @@ TF-Transform-Explorer changed on 2026-12-28 to 12-31; the pages now follow its m
 
 | Ch | Was | Now | Source |
 |---|---|---|---|
-| 4.8 | Nav2 speeds up with at most 2.5 m/s², full speed in 0.1 s | 1.0 m/s², 0.26 s | `config/nav2_params.yaml:45` |
+| 4.8 | Nav2 speeds up with at most 2.5 m/s², full speed in 0.1 s; 4 m goal at least 14.5 s | 1.0 m/s², 0.26 s; 14.6 s (braking still 2.5 m/s²) | `config/nav2_params.yaml:45`, `:48` |
 | 0.5 | brake limit 2.5 m/s² cited as lines 45-48 | same value, line 48 only | `config/nav2_params.yaml:48` |
 | 2.5 | `ros2 param set` changes the stored value but not the node | the parameter is read-only, the change is refused | `src/tf_anomaly_detector.cpp:13-16`; run on the real node 2027-01-01: refused, 0.943 m jump flagged against 0.50 m |
 | 2.1 to 2.7, EP2 | line numbers of the cited launch file, build file and nodes | moved with the code, same facts | `npm test` with `TFE_REPO` set |

@@ -52,7 +52,7 @@ export default function GoalChapter({ t }: { t: Strings }) {
           <div><dt>{s.tick}</dt><dd data-k="tick">{(STEP * 100).toFixed(1)} cm</dd></div>
           <div><dt>{s.drive}</dt><dd data-k="drive">{drive.toFixed(2)} m</dd></div>
           <div><dt>{s.time}</dt><dd data-k="time">{minTime(d, TOL, V).toFixed(1)} s</dd></div>
-          <div><dt>{s.timeAccel}</dt><dd data-k="timeaccel">{minTimeAccel(d, TOL, V, NAV2.accLimX).toFixed(1)} s</dd></div>
+          <div><dt>{s.timeAccel}</dt><dd data-k="timeaccel">{minTimeAccel(d, TOL, V, NAV2.accLimX, NAV2.decelLimX).toFixed(1)} s</dd></div>
           <div><dt>{s.ticks}</dt><dd data-k="ticks">{ticks}</dd></div>
           <div><dt>{s.measured} <b className="kind">{t.kind.measured}</b></dt><dd data-k="cmdhz">{MEASURED.cmdVelHz.toFixed(1)} Hz</dd></div>
         </dl>

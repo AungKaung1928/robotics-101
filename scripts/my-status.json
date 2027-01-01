@@ -387,9 +387,9 @@
  },
  "core:goal.timeAccel": {
   "status": "pass",
-  "en": "with the 1.0 m/s² limit",
-  "my": "1.0 m/s² ကန့်သတ်ချက်နဲ့",
-  "back": "With a 1.0 m/s² limit"
+  "en": "with the 1.0 m/s² limit (brake 2.5 m/s²)",
+  "my": "1.0 m/s² ကန့်သတ်ချက်နဲ့ (ဘရိတ် 2.5 m/s²)",
+  "back": "With a 1.0 m/s² limit (brake 2.5 m/s²)"
  },
  "core:goal.yaw": {
   "status": "pass",
