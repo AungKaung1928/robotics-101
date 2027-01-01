@@ -147,6 +147,17 @@ try {
     ...(h0 === '1' && h1 === '0' ? [] : [`hints ${h0} → ${h1}, expected 1 → 0`]),
   ])
 
+  // Same key while an animation frame waits to be drawn (React's render task held back 100 ms, as on a busy laptop):
+  // the first press of a chapter must not be lost (the guide robot's input listener once redrew the old value first).
+  await open('#/scan')
+  const s0 = await js(`(() => { const post = MessagePort.prototype.postMessage
+    MessagePort.prototype.postMessage = function (...a) { setTimeout(() => post.apply(this, a), 100) }
+    ${slider}.focus(); return [document.querySelector('.stepper [aria-pressed]').getAttribute('aria-pressed'), ${slider}.value].join(' ') })()`)
+  await sleep(50) // the next frame is now waiting
+  await press('ArrowRight')
+  const s1 = await settle(`${slider}.value`, (v) => v !== s0.split(' ')[1])
+  report('first arrow in a slider counts while an animation frame waits to be drawn', s0 === 'true 0.5' && s1 === '0.55' ? [] : [`playing and value before: ${s0}, value after: ${s1}, expected true 0.5, then 0.55`])
+
   // Scan and detector: dragging the robot 2 m right in the map moves the x slider from 0.50 to 2.50 and leaves y alone.
   for (const hash of ['#/scan', '#/detect']) {
     await open(hash)

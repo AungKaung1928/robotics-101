@@ -41,12 +41,13 @@ export default function VerdictMascot({ t }: { t: Strings }) {
     }
     const obs = new MutationObserver(read)
     obs.observe(main, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] })
-    const touch = (e: Event) => { if (!(e.target as Element | null)?.closest?.('.verdict-mascot')) setThink(true) }
-    main.addEventListener('input', touch)
+    const touch = (e: Event) => { const el = e.target as Element; if (main.contains(el) && !el.closest('.verdict-mascot')) setThink(true) }
+    // On window, after React's own handler: a state change before it could redraw a slider with its old value and lose the first key press.
+    window.addEventListener('input', touch)
     main.addEventListener('pointerdown', touch)
     const away = () => setThink(false) // a new chapter starts idle
     window.addEventListener('hashchange', away)
-    return () => { timers.forEach(clearTimeout); obs.disconnect(); main.removeEventListener('input', touch); main.removeEventListener('pointerdown', touch); window.removeEventListener('hashchange', away) }
+    return () => { timers.forEach(clearTimeout); obs.disconnect(); window.removeEventListener('input', touch); main.removeEventListener('pointerdown', touch); window.removeEventListener('hashchange', away) }
   }, [])
   const toggle = () => { setMascotHidden(!hidden); setHidden(!hidden) }
   if (own) return <div className="verdict-mascot" ref={ref} hidden />
