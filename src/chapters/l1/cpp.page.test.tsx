@@ -40,5 +40,5 @@ describe.skipIf(!hasGpp)('1.4 C++ as shown on the page compiles and decides like
     expect(cc.stderr).toBe('') // int = 0.5 compiles with no warning even under -Wall
     const out = Number(spawnSync(src + '.bin', { encoding: 'utf8' }).stdout.trim())
     expect(out).toBe(0.4 < want.value! ? 0 : 0.26)
-  })
+  }, 60_000) // the first g++ start took more than the default 5 s on the CI machine (2027-01-01)
 })
