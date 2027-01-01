@@ -20,7 +20,7 @@ describe('occupancy grid', () => {
   })
 })
 
-import { LIDAR, WORLD } from '../content/world'
+import { LIDAR, SLAM_MAX_LASER_RANGE, WORLD } from '../content/world'
 import { addBeam, cellAt, makeGrid } from './grid'
 import { beamAngles, castRay } from './scan'
 
@@ -80,6 +80,7 @@ describe('range ladder of the local costmap', () => {
     expect(ladder).toEqual([3.5, 3.0, 2.5, 1.5])
     for (let i = 1; i < ladder.length; i++) expect(ladder[i]).toBeLessThan(ladder[i - 1])
   })
+  it('SLAM uses beams up to the LiDAR\'s own limit, as the 4.1 note says', () => expect(SLAM_MAX_LASER_RANGE).toBe(LIDAR.maxRange))
 })
 
 import { MEASURED, SLAM } from '../content/world'

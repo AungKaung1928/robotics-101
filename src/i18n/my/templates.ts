@@ -16,7 +16,7 @@ export const MY_TEMPLATES: Record<string, Record<string, Tpl>> = {
     'wv.obstacles': (n: number) => `အတားအဆီး ${n} ခု`,
     'wv.cells': (m: number) => `${m} m cell တွေ`,
     'grid.limit': (slam: number, sensor: number) =>
-      `SLAM က beam တွေကို ${slam} m (max_laser_range) အထိ သုံးနိုင်ပေမဲ့ LiDAR က ${sensor} m ကျော်ရင် ဘာမှ ပြန်မပေးပါဘူး- ကန့်သတ်ချက်ကို ဆင်ဆာက သတ်မှတ်ပါတယ်။`,
+      `SLAM က ${slam} m အထိ beam တွေကို သုံးပါတယ် (max_laser_range)၊ ဒါဟာ LiDAR ရဲ့ ကိုယ်ပိုင် အကန့်အသတ် ${sensor} m နဲ့ အတူတူပါပဲ။`,
   },
   'ep.bfs.BFS_STRINGS': {
     caption: (k: number, n: number, q: number) => `အဆင့် ${n} ခုထဲက ${k} · queue ထဲမှာ ${q} ခု`,

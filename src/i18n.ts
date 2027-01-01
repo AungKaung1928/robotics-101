@@ -135,7 +135,7 @@ const en = {
   },
   bringup: {
     lines: [
-      'One launch file starts everything. Most stages wait on fixed timers chosen so their inputs should exist first. Only patrol checks: it waits up to 5 s for Nav2’s action server (the node that accepts navigation goals) and retries.',
+      'One launch file starts everything. Most stages wait on fixed timers chosen so their inputs should exist first. Only patrol checks: it asks whether Nav2’s action server (the node that accepts navigation goals) is there and, if not, tries again every 2 s.',
       'Drag SLAM or Nav2 earlier: a stage that starts no later than its input waits on a frame or topic that is not there yet.',
     ],
     slam: 'SLAM starts at (s)',
@@ -159,7 +159,7 @@ const en = {
     cells: 'cells in the page grid (10 × 10 m)',
     scans: 'scans added',
     known: 'cells no longer unknown',
-    limit: (slam: number, sensor: number) => `SLAM may use beams up to ${slam} m (max_laser_range), but the LiDAR returns nothing past ${sensor} m: the sensor sets the limit.`,
+    limit: (slam: number, sensor: number) => `SLAM uses beams up to ${slam} m (max_laser_range), the same as the LiDAR’s own limit of ${sensor} m.`,
     gSlam: 'How this setup’s SLAM uses scans',
     kept: 'one scan joins the map per 0.5 m (or 0.5 rad); at full speed every',
     between: 'LiDAR scans in that time (measured rate)',
@@ -331,7 +331,7 @@ const ja: typeof en = {
   },
   bringup: {
     lines: [
-      '1 つの launch ファイルが全部を起動する。多くの段は固定タイマーで待ち、入力が先に揃っているはずの時刻に起動する。確認するのは巡回だけで、Nav2 のアクションサーバー (ナビゲーションのゴールを受け付けるノード) を最大 5 秒待ち、なければ再試行する。',
+      '1 つの launch ファイルが全部を起動する。多くの段は固定タイマーで待ち、入力が先に揃っているはずの時刻に起動する。確認するのは巡回だけで、Nav2 のアクションサーバー (ナビゲーションのゴールを受け付けるノード) があるかを調べ、なければ 2 秒ごとに再試行する。',
       'SLAM や Nav2 を早めると、入力元と同時か、それより前に始まる段は、まだ存在しないフレームやトピックを待つことになる。',
     ],
     slam: 'SLAM の開始 (秒)',
@@ -355,7 +355,7 @@ const ja: typeof en = {
     cells: 'ページの格子のセル数 (10 × 10 m)',
     scans: '追加したスキャン',
     known: '未知でなくなったセル',
-    limit: (slam: number, sensor: number) => `SLAM は ${slam} m までのビームを使える設定 (max_laser_range) だが、LiDAR は ${sensor} m より先を返さない。限界はセンサの方。`,
+    limit: (slam: number, sensor: number) => `SLAM は ${slam} m までのビームを使う設定 (max_laser_range)。LiDAR 自体の上限 ${sensor} m と同じ。`,
     gSlam: 'SLAM のスキャンの使い方',
     kept: '0.5 m (または 0.5 rad) ごとに 1 スキャンを地図へ。最高速なら',
     between: 'その間に届く LiDAR スキャン (実測レート)',

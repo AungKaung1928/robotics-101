@@ -23,7 +23,7 @@ export const WORLD: Shape[] = [...WALLS, ...OBSTACLES]
 // Measured in the source repo (README 'Measured', two ~2 min runs, RTF ~1).
 export const MEASURED = { scanHz: [4.5, 4.8], odomHz: [25, 27], cmdVelHz: 20.0 }
 
-export const SLAM_MAX_LASER_RANGE = 12.0 // config/slam_params.yaml:12
+export const SLAM_MAX_LASER_RANGE = 3.5 // config/slam_params.yaml:12 (the LiDAR's own maximum; 12.0 before 2026-12-28)
 export const SLAM_RESOLUTION = 0.05 // config/slam_params.yaml:11
 // config/slam_params.yaml:13-14, :49: a scan joins the map only after this much motion; the map is republished every 5 s.
 export const SLAM = { minTravel: 0.5, minHeading: 0.5, mapUpdateS: 5.0, tfPublishS: 0.02 } // tfPublishS: :47

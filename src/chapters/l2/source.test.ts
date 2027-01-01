@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process'
 import { describe, expect, it } from 'vitest'
-import { LIDAR, NAV2 } from '../../content/world'
+import { LIDAR, NAV2, SLAM_MAX_LASER_RANGE } from '../../content/world'
+import { STRINGS } from '../../i18n'
 import { CHECK_MS, DEFAULT } from './params'
 import { MAX_ACC, WHEEL_R, WHEEL_SEP } from './drive'
 import { LIMITS } from './msgtypes'
@@ -28,6 +29,8 @@ const CITES: [string, number, RegExp, number][] = [
   [XACRO, 177, /<max_angle>([-\d.]+)</, LIDAR.maxAngle],
   ['config/nav2_params.yaml', 18, /controller_frequency: ([\d.]+)/, 20],
   ['config/nav2_params.yaml', 39, /max_vel_x: ([\d.]+)/, NAV2.maxVelX],
+  [XACRO, 182, /<max>([\d.]+)</, LIDAR.maxRange],
+  ['config/slam_params.yaml', 12, /max_laser_range: ([\d.]+)/, SLAM_MAX_LASER_RANGE],
 ]
 
 describe.skipIf(!REPO)('Level 1-2 numbers == TF-Transform-Explorer cited lines (origin/main)', () => {
@@ -54,6 +57,14 @@ describe.skipIf(!REPO)('Level 1-2 numbers == TF-Transform-Explorer cited lines (
     const hpp = show('include/tf_explorer/patrol_node.hpp')
     for (const [n, v] of [[83, 'x'], [84, 'y']] as const) expect(hpp[n - 1]).toMatch(new RegExp(`dis_${v}\\(-1\\.0, 1\\.0\\)`))
     expect(NODES_STRINGS.en.jobs.patrol).toContain('2 × 2 m')
+  })
+  it('4.10 patrol asks for the action server without waiting and tries again after retry_delay (patrol_node.hpp:29, :74-77)', () => {
+    const hpp = show('include/tf_explorer/patrol_node.hpp')
+    const retry = Number(hpp[28].match(/declare_parameter\("retry_delay", ([\d.]+)/)?.[1])
+    expect(hpp.slice(73, 77).join('\n')).toMatch(/action_server_is_ready\(\)[^]*schedule_next_goal\(\)/)
+    expect(STRINGS.en.bringup.lines[0]).toContain(`again every ${retry} s`)
+    expect(STRINGS.ja.bringup.lines[0]).toContain(`${retry} 秒ごとに再試行`)
+    expect(STRINGS.my.bringup.lines[0]).toContain(`${retry} s တိုင်း`)
   })
 })
 
