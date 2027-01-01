@@ -3,7 +3,7 @@
 | Route | What the page must show (EN and JA) |
 |---|---|
 | `#/` | h1 "Robotics 101", the level map, links into Levels 0-4 and Engineering Practice, the bring-up peek "1 / 7 · Nav2 @ 10 s" |
-| `#/bringup` | h1, launch timeline, readouts: patrol start (25 s), early starts "none" at his delays |
+| `#/bringup` | h1, launch timeline, readouts: patrol start (24 s), early starts "none" at his delays |
 | `#/bringup/3` | step 3 of 7: time cursor at SLAM, the 4 later stages dimmed |
 | `#/tf` | h1, arena with map/odom/base_link axes, the box1 hit in map and base_scan, detector verdict "healthy" at the start values |
 | `#/tf?jump=0.6` | detector verdict JUMP, ghost drawn red |
