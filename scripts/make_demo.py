@@ -18,8 +18,15 @@ def main() -> None:
     for name in FRAMES:
         im = Image.open(ROOT / "verify-out" / f"{name}-en.png").convert("RGB").crop(CROP)
         im = im.resize((WIDTH, round(im.height * WIDTH / im.width)), Image.LANCZOS)
-        # method 0, dither 0 = median cut, no dither (numeric: Pillow 9 has no Image.Quantize enum)
-        frames.append(im.quantize(colors=128, method=0, dither=0))
+        # Median cut (method 0, no dither) picks colours by area and turned small strong ones grey (warning icon, legend
+        # squares). So 64 colours picked by spread (method 1) get a strip of their own below the page, cut off again.
+        few = im.quantize(colors=64, method=1).getpalette()[:192]
+        strip = Image.new("RGB", (64, 1))
+        strip.putdata([tuple(few[i:i + 3]) for i in range(0, 192, 3)])
+        big = Image.new("RGB", (im.width, im.height + 120))
+        big.paste(im)
+        big.paste(strip.resize((im.width, 120), Image.NEAREST), (0, im.height))
+        frames.append(big.quantize(colors=256, method=0, dither=0).crop((0, 0, im.width, im.height)))
     out = ROOT / "docs" / "media" / "demo.gif"
     frames[0].save(out, save_all=True, append_images=frames[1:],
                    duration=[HOLD_MS.get(n, 1100) for n in FRAMES], loop=0, optimize=True)
