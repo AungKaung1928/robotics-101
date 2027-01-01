@@ -6,27 +6,27 @@ export interface RealBox { cites: RealCite[] } // the sentence: REALPROJECT_STRI
 
 export const REAL: Record<string, RealBox> = {
   nodes: {
-    cites: [{ file: 'launch/tf_explorer.launch.py', line: 111, needle: "for exe in ('tf_monitor_node', 'frame_broadcaster_node'" }],
+    cites: [{ file: 'launch/tf_explorer.launch.py', line: 133, needle: "for exe in ('tf_monitor_node', 'frame_broadcaster_node'" }],
   },
   topics: {
     cites: [{ file: 'config/gz_bridge.yaml', line: 28, needle: 'ros_topic_name: "/scan"' }],
   },
   msgtypes: {
-    cites: [{ file: 'CMakeLists.txt', line: 35, needle: '"msg/TFDiagnostics.msg"' }],
+    cites: [{ file: 'CMakeLists.txt', line: 36, needle: '"msg/TFDiagnostics.msg"' }],
   },
   actions: {
-    cites: [{ file: 'include/tf_explorer/patrol_node.hpp', line: 26, needle: 'create_client<NavigateToPose>(this, "navigate_to_pose")' }],
+    cites: [{ file: 'include/tf_explorer/patrol_node.hpp', line: 34, needle: 'create_client<NavigateToPose>(this, "navigate_to_pose")' }],
   },
   params: {
-    cites: [{ file: 'src/tf_anomaly_detector.cpp', line: 13, needle: 'declare_parameter("max_position_jump", 0.5)' }],
+    cites: [{ file: 'src/tf_anomaly_detector.cpp', line: 16, needle: 'declare_parameter("max_position_jump", 0.5, fixed)' }],
   },
   ws: {
-    cites: [{ file: 'CMakeLists.txt', line: 69, needle: 'add_executable(tf_anomaly_detector src/tf_anomaly_detector.cpp)' }],
+    cites: [{ file: 'CMakeLists.txt', line: 71, needle: 'add_executable(tf_anomaly_detector src/tf_anomaly_detector.cpp)' }],
   },
   drive: {
     cites: [
-      { file: 'src/simple_wiggle_recovery.cpp', line: 24, needle: 'create_publisher<geometry_msgs::msg::Twist>("/cmd_vel", 10)' },
-      { file: 'src/simple_wiggle_recovery.cpp', line: 69, needle: 'cmd.angular.z = wiggle_left_ ? wiggle_speed_ : -wiggle_speed_;' },
+      { file: 'src/simple_wiggle_recovery.cpp', line: 26, needle: 'create_publisher<geometry_msgs::msg::Twist>("/cmd_vel", 10)' },
+      { file: 'src/simple_wiggle_recovery.cpp', line: 89, needle: 'cmd.angular.z = wiggle_left_ ? wiggle_speed_ : -wiggle_speed_;' },
     ],
   },
 }

@@ -17,8 +17,8 @@ const show = (file: string) => spawnSync('git', ['-C', REPO!, 'show', `origin/ma
 const XACRO = 'description/turtlebot3_burger.urdf.xacro', DET = 'src/tf_anomaly_detector.cpp'
 
 const CITES: [string, number, RegExp, number][] = [
-  [DET, 13, /declare_parameter\("max_position_jump", ([\d.]+)\)/, DEFAULT],
-  [DET, 32, /milliseconds\((\d+)\)/, CHECK_MS],
+  [DET, 16, /declare_parameter\("max_position_jump", ([\d.]+), fixed\)/, DEFAULT],
+  [DET, 43, /milliseconds\((\d+)\)/, CHECK_MS],
   [XACRO, 146, /<wheel_separation>([\d.]+)</, WHEEL_SEP],
   [XACRO, 147, /<wheel_radius>([\d.]+)</, WHEEL_R],
   [XACRO, 149, /<max_linear_acceleration>([\d.]+)</, MAX_ACC],
@@ -36,9 +36,11 @@ describe.skipIf(!REPO)('Level 1-2 numbers == TF-Transform-Explorer cited lines (
     expect(m, `${file}:${line} does not match ${re}`).toBeTruthy()
     expect(Number(m![1])).toBe(used)
   })
-  it.each(NODES.map((n) => [n.name, n.lines, n.startS] as const))('2.1 %s (launch:%s) starts at %d s', (_, lines, startS) => {
+  it.each(NODES.map((n) => [n.name, n.lines, n.startS] as const))('2.1 %s (launch:%s) starts at %d s', (name, lines, startS) => {
     const [a, b] = lines.split('-').map(Number)
-    const period = show('launch/tf_explorer.launch.py').slice(a - 1, b).join('\n').match(/period=([\d.]+)/)
+    const cited = show('launch/tf_explorer.launch.py').slice(a - 1, b).join('\n')
+    expect(cited).toContain(name.split(' ')[0]) // the cited lines are this node's own
+    const period = cited.match(/period=([\d.]+)/)
     expect(period ? Number(period[1]) : 0).toBe(startS) // no TimerAction in the range = starts at launch
   })
   it('2.2 nav2 reads /scan on nav2_params.yaml:99 and :129 (local + global costmap)', () => {
@@ -50,7 +52,7 @@ describe.skipIf(!REPO)('Level 1-2 numbers == TF-Transform-Explorer cited lines (
   })
   it('2.1 patrol goals: x and y uniform in [-1.0, 1.0] (the "2 × 2 m area" the page names)', () => {
     const hpp = show('include/tf_explorer/patrol_node.hpp')
-    for (const [n, v] of [[50, 'x'], [51, 'y']] as const) expect(hpp[n - 1]).toMatch(new RegExp(`dis_${v}\\(-1\\.0, 1\\.0\\)`))
+    for (const [n, v] of [[83, 'x'], [84, 'y']] as const) expect(hpp[n - 1]).toMatch(new RegExp(`dis_${v}\\(-1\\.0, 1\\.0\\)`))
     expect(NODES_STRINGS.en.jobs.patrol).toContain('2 × 2 m')
   })
 })

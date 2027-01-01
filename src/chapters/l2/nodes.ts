@@ -11,13 +11,13 @@ export type NodeId = 'bridge' | 'rsp' | 'slam' | 'nav2' | 'patrol' | 'anomaly' |
 export interface RosNode { id: NodeId; name: string; startS: number; needs: NodeId[]; lines: string; x: number; y: number }
 
 export const NODES: RosNode[] = [
-  { id: 'bridge', name: 'ros_gz_bridge', startS: 0, needs: [], lines: '59-65', x: 0, y: 0 },
-  { id: 'rsp', name: 'robot_state_publisher', startS: 0, needs: [], lines: '41-48', x: 1, y: 0 },
-  { id: 'slam', name: 'slam_toolbox', startS: 8, needs: ['bridge', 'rsp'], lines: '68-83', x: 0, y: 1 },
-  { id: 'anomaly', name: 'tf_anomaly_detector', startS: 9, needs: ['bridge', 'rsp'], lines: '101-113', x: 1, y: 1 },
-  { id: 'nav2', name: 'nav2 (a group of nodes)', startS: 10, needs: ['bridge', 'rsp', 'slam'], lines: '85-99', x: 0, y: 2 },
-  { id: 'patrol', name: 'patrol_node', startS: 9, needs: ['nav2'], lines: '101-113', x: 0, y: 3 },
-  { id: 'rviz', name: 'rviz2', startS: 12, needs: ['bridge', 'rsp', 'slam'], lines: '117-126', x: 1, y: 2 },
+  { id: 'bridge', name: 'ros_gz_bridge', startS: 0, needs: [], lines: '67-73', x: 0, y: 0 },
+  { id: 'rsp', name: 'robot_state_publisher', startS: 0, needs: [], lines: '49-56', x: 1, y: 0 },
+  { id: 'slam', name: 'slam_toolbox', startS: 8, needs: ['bridge', 'rsp'], lines: '76-90', x: 0, y: 1 },
+  { id: 'anomaly', name: 'tf_anomaly_detector', startS: 9, needs: ['bridge', 'rsp'], lines: '123-136', x: 1, y: 1 },
+  { id: 'nav2', name: 'nav2 (a group of nodes)', startS: 10, needs: ['bridge', 'rsp', 'slam'], lines: '104-120', x: 0, y: 2 },
+  { id: 'patrol', name: 'patrol_node', startS: 9, needs: ['nav2'], lines: '123-136', x: 0, y: 3 },
+  { id: 'rviz', name: 'rviz2', startS: 12, needs: ['bridge', 'rsp', 'slam'], lines: '139-152', x: 1, y: 2 },
 ]
 export const byId = Object.fromEntries(NODES.map((n) => [n.id, n])) as Record<NodeId, RosNode>
 export const END_S = 14

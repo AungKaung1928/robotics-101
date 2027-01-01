@@ -47,6 +47,6 @@ describe('act page', () => {
     const html = renderToStaticMarkup(<ActChapter t={STRINGS[l]} />)
     expect(html).toContain('data-k="left">0.11 m/s<')
     expect(html).toContain('data-k="right">0.19 m/s<')
-    expect(html).toContain('nav2_params.yaml#L45-L48')
+    expect(html).toContain('nav2_params.yaml#L48"')
   })
 })

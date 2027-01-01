@@ -30,6 +30,17 @@ Status: **every chapter's English text read once, 2026-12-17.** Doubtful claims 
 
 Not re-measured: timings quoted from the source repos' own logs (patrol runs, `/cmd_vel` rate, 0.93 m jump), the Python and C++ benchmark, ISO 8373 itself (taken from the IFR quotation). Burmese has no independent native review.
 
+## Source project changes taken over on 2027-01-01
+
+TF-Transform-Explorer changed on 2026-12-28 to 12-31; the pages now follow its main branch at 6c7e1fb (English, Japanese and Burmese).
+
+| Ch | Was | Now | Source |
+|---|---|---|---|
+| 4.8 | Nav2 speeds up with at most 2.5 m/s², full speed in 0.1 s | 1.0 m/s², 0.26 s | `config/nav2_params.yaml:45` |
+| 0.5 | brake limit 2.5 m/s² cited as lines 45-48 | same value, line 48 only | `config/nav2_params.yaml:48` |
+| 2.5 | `ros2 param set` changes the stored value but not the node | the parameter is read-only, the change is refused | `src/tf_anomaly_detector.cpp:13-16`; run on the real node 2027-01-01: refused, 0.943 m jump flagged against 0.50 m |
+| 2.1 to 2.7, EP2 | line numbers of the cited launch file, build file and nodes | moved with the code, same facts | `npm test` with `TFE_REPO` set |
+
 ## Claims confirmed on 2026-12-06 (Nav2 and ROS 2 `humble` source)
 
 | Ch | Claim | Source | Status |

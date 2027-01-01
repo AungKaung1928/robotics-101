@@ -3,7 +3,7 @@ import { NAV2 } from '../../content/world'
 import { SCAN_HZ } from '../l1/decide'
 import { TOP_SPEED, WHEEL_GAP_M } from './move'
 
-export const BRAKE = Math.abs(NAV2.accLimX) // 2.5 m/s², TF-Transform-Explorer config/nav2_params.yaml:45 and decel_lim_x -2.5 at :48
+export const BRAKE = NAV2.decelLimX // 2.5 m/s², TF-Transform-Explorer config/nav2_params.yaml:48 decel_lim_x -2.5
 export const TURN_MAX = 1.5 // slider end, rad/s (page choice)
 
 /** Forward speed v (m/s) and turn speed w (rad/s, + = left) -> left and right wheel speeds (m/s); inverse of move.body. */

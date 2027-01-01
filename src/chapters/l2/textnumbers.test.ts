@@ -29,9 +29,9 @@ const CASES: Case[] = [
   ['2.7 drive', DRIVE_STRINGS.en, [`at most ${MAX_ACC} m/s²`], []],
   ['2.7 drive', DRIVE_STRINGS.ja, [], [`最大 ${MAX_ACC} m/s²`]],
   ['2.5 params', PARAMS_STRINGS.en,
-    [`every ${CHECK_MS / 1000} s`, `"max_position_jump", ${DEFAULT})`, `${NAV2.maxVelX} m/s`, `moves ${PARAMS_STEP_M} m`], []],
+    [`every ${CHECK_MS / 1000} s`, `"max_position_jump", ${DEFAULT}, fixed)`, `${NAV2.maxVelX} m/s`, `moves ${PARAMS_STEP_M} m`], []],
   ['2.5 params', PARAMS_STRINGS.ja, [],
-    [`${CHECK_MS / 1000} 秒ごと`, `"max_position_jump", ${DEFAULT})`, `${NAV2.maxVelX} m/s`, `${PARAMS_STEP_M} m 動く`]],
+    [`${CHECK_MS / 1000} 秒ごと`, `"max_position_jump", ${DEFAULT}, fixed)`, `${NAV2.maxVelX} m/s`, `${PARAMS_STEP_M} m 動く`]],
   ['2.2 topics', TOPICS_STRINGS.en, [`/scan, ${hz('/scan')} times a second`, `${hz('/cmd_vel')} times a second`], []],
   ['2.2 topics', TOPICS_STRINGS.ja, [], [`1秒${hz('/scan')}回`, `1秒${hz('/cmd_vel')}回`]],
 ]

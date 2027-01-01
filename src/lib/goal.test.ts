@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { NAV2 } from '../content/world'
+import { STRINGS } from '../i18n'
 import { driveDistance, minTime, minTimeAccel, ticksToGoal } from './goal'
 
 const { goalTolerance: tol, maxVelX: v, controllerHz: hz } = NAV2
@@ -20,14 +21,20 @@ describe('reaching a goal (0.26 m/s, 20 Hz, 0.25 m tolerance)', () => {
   })
 })
 
-describe('with his acceleration limit (2.5 m/s²)', () => {
+describe('with his acceleration limit (1.0 m/s²)', () => {
   const a = NAV2.accLimX
-  it('full speed after 0.104 s, so 2.6 m takes 10.104 s (0.104 s over the no-acceleration bound)', () => {
-    expect(NAV2.maxVelX / a).toBeCloseTo(0.104, 12)
-    expect(minTimeAccel(2.85, tol, v, a)).toBeCloseTo(10.104, 9)
+  it('full speed after 0.26 s, so 2.6 m takes 10.26 s (0.26 s over the no-acceleration bound)', () => {
+    expect(NAV2.maxVelX / a).toBeCloseTo(0.26, 12)
+    expect(minTimeAccel(2.85, tol, v, a)).toBeCloseTo(10.26, 9)
+  })
+  it('the page text states this limit and the time to full speed, in each language', () => {
+    for (const s of Object.values(STRINGS)) {
+      expect(s.goal.timeAccel).toContain(`${a.toFixed(1)} m/s²`)
+      expect(s.goal.lines.join(' ')).toMatch(new RegExp(`Nav2\\D*${a.toFixed(1)} m/s²\\D*${(NAV2.maxVelX / a).toFixed(2)}`))
+    }
   })
   it('a short move never reaches full speed: triangle profile', () => {
-    // drive 0.02 m < v²/a = 0.027 m
+    // drive 0.02 m < v²/a = 0.068 m
     expect(minTimeAccel(0.27, tol, v, a)).toBeCloseTo(2 * Math.sqrt(0.02 / a), 9)
   })
   it('heading tolerance 0.25 rad is 14.3°', () => {

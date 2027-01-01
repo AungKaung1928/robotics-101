@@ -32,10 +32,10 @@ describe('driveProfile', () => {
     expect(p.at(p.T).s).toBeCloseTo(0.05, 9)
     expect(p.T).toBeCloseTo(minTimeAccel(0.3, 0.25, 0.26, 0.5), 12)
   })
-  it('his Nav2 numbers (0.26 m/s, 2.5 m/s², 0.25 m tolerance), 4 m goal: 0.104 s to full speed out of 14.53 s', () => {
+  it('his Nav2 numbers (0.26 m/s, 1.0 m/s², 0.25 m tolerance), 4 m goal: 0.26 s to full speed out of 14.68 s', () => {
     const p = driveProfile(4, NAV2.goalTolerance, NAV2.maxVelX, NAV2.accLimX)
-    expect(p.events[1]).toBeCloseTo(0.26 / 2.5, 12)
-    expect(p.T).toBeCloseTo(3.75 / 0.26 + 0.26 / 2.5, 9)
-    expect(p.T).toBeCloseTo(14.527, 3)
+    expect(p.events[1]).toBeCloseTo(0.26 / 1.0, 12)
+    expect(p.T).toBeCloseTo(3.75 / 0.26 + 0.26 / 1.0, 9)
+    expect(p.T).toBeCloseTo(14.683, 3)
   })
 })

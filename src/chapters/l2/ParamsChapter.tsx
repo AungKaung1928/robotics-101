@@ -28,7 +28,7 @@ export default function ParamsChapter({ t }: { t: Strings }) {
   const ok = src !== 'default' && challengeOk(max) // the task is to override the default
   const v = value.toFixed(2)
   const code = {
-    default: `this->declare_parameter("max_position_jump", ${DEFAULT});`,
+    default: `this->declare_parameter("max_position_jump", ${DEFAULT}, fixed);`,
     launch: `Node(package='tf_explorer', executable='tf_anomaly_detector',\n     parameters=[{'use_sim_time': True,\n                  'max_position_jump': ${v}}])`,
     cli: `ros2 run tf_explorer tf_anomaly_detector \\\n  --ros-args -p max_position_jump:=${v}`,
   }[src]
@@ -72,7 +72,7 @@ export default function ParamsChapter({ t }: { t: Strings }) {
         <p className="group-h">{s.words}</p>
         <Gloss items={s.glossary} />
         <RealProject id="params" t={t} />
-        <p className="src">{t.source}: <a href={`${SRC}#L12-L16`}>tf_anomaly_detector.cpp:12-16</a>, <a href={`${SRC}#L31-L32`}>:31-32</a> (500 ms), <a href={`${SRC}#L80-L83`}>:80-83</a> (jump {'>'} max), <a href={`${SOURCE_REPO}/blob/main/launch/tf_explorer.launch.py#L101-L113`}>tf_explorer.launch.py:101-113</a> ({s.srcGloss.simTime}) · <a href="https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html">Humble: Understanding parameters</a>, <a href="https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Creating-Launch-Files.html">Creating launch files</a></p>
+        <p className="src">{t.source}: <a href={`${SRC}#L15-L19`}>tf_anomaly_detector.cpp:15-19</a>, <a href={`${SRC}#L42-L43`}>:42-43</a> (500 ms), <a href={`${SRC}#L146-L149`}>:146-149</a> (jump {'>'} max), <a href={`${SOURCE_REPO}/blob/main/launch/tf_explorer.launch.py#L123-L136`}>tf_explorer.launch.py:123-136</a> ({s.srcGloss.simTime}) · <a href="https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html">Humble: Understanding parameters</a>, <a href="https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Creating-Launch-Files.html">Creating launch files</a></p>
       </div>
     </>
   )

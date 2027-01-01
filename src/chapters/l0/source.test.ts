@@ -1,5 +1,6 @@
 import { spawnSync } from 'node:child_process'
 import { describe, expect, it } from 'vitest'
+import { NAV2 } from '../../content/world'
 import { BRAKE } from './act'
 import { TOP_SPEED, WHEEL_GAP_M, WHEEL_RADIUS_M } from './move'
 import { BEAMS, MAX_M, MIN_M, TURNS_PER_S } from './sense'
@@ -21,7 +22,7 @@ const NUMBERS: [string, number, RegExp, number, string][] = [
   [X, 182, /<max>([\d.]+)</, MAX_M, 'sense: 3.5 m maximum'],
   [X, 16, /<origin xyz="0\.0 0\.0 ([\d.]+)"/, 0.01, 'meet: body 1 cm above the floor'],
   [X, 118, /<origin xyz="[-\d.]+ 0 ([\d.]+)"/, 0.172, 'meet: sensor 0.172 m above the body'],
-  [N, 45, /acc_lim_x: ([\d.]+)/, BRAKE, 'act: speed-up limit'],
+  [N, 45, /acc_lim_x: ([\d.]+)/, NAV2.accLimX, '4.8 goal: speed-up limit'],
   [N, 48, /decel_lim_x: (-[\d.]+)/, -BRAKE, 'act: brake limit'],
 ]
 const PARTS: [string, number, string, string][] = [

@@ -333,10 +333,9 @@
  },
  "core:goal.lines.2": {
   "status": "pass",
-  "en": "Minimum time first ignores acceleration. Nav2’s 2.5 m/s² limit reaches full speed in 0.1 s, the simulated drive’s 1.0 m/s² in 0.26 s: either way it barely matters here.",
-  "my": "အနည်းဆုံး အချိန်ကို တွက်တဲ့အခါ အရှိန်တင်ချိန်ကို အရင် ထည့်မတွက်ပါဘူး။ Nav2 ရဲ့ 2.5 m/s² ကန့်သတ်ချက်နဲ့ဆို 0.1 s မှာ အမြန်နှုန်း အပြည့် ရောက်ပြီး ဆင်မျူလေတာ မောင်းစနစ်ရဲ့ 1.0 m/s² နဲ့ဆို 0.26 s မှာ ရောက်ပါတယ်- ဘယ်လိုပဲဖြစ်ဖြစ် ဒီမှာ သိပ်မထူးပါဘူး။",
-  "back": "When calculating the minimum time, the acceleration time is not counted in first. With Nav2's 2.5 m/s² limit it reaches full speed at 0.1 s, and with the simulator drive system's 1.0 m/s² it reaches it at 0.26 s: either way it makes little difference here.",
-  "gemini_back": "When calculating minimum time, acceleration time is not considered first. With Nav2's 2.5 m/s² limit it reaches max speed in 0.1 s and with the simulator drive system's 1.0 m/s² it reaches in 0.26 s—either way it doesn't make much difference here."
+  "en": "Minimum time first ignores acceleration. Nav2’s 1.0 m/s² limit reaches full speed in 0.26 s, the simulated drive’s 1.0 m/s² in 0.26 s: either way it barely matters here.",
+  "my": "အနည်းဆုံး အချိန်ကို တွက်တဲ့အခါ အရှိန်တင်ချိန်ကို အရင် ထည့်မတွက်ပါဘူး။ Nav2 ရဲ့ 1.0 m/s² ကန့်သတ်ချက်နဲ့ဆို 0.26 s မှာ အမြန်နှုန်း အပြည့် ရောက်ပြီး ဆင်မျူလေတာ မောင်းစနစ်ရဲ့ 1.0 m/s² နဲ့ဆို 0.26 s မှာ ရောက်ပါတယ်- ဘယ်လိုပဲဖြစ်ဖြစ် ဒီမှာ သိပ်မထူးပါဘူး။",
+  "back": "When calculating the minimum time, acceleration time is not factored in initially. With Nav2's 1.0 m/s² limit, full speed is reached in 0.26 s, and with the simulator drive system's 1.0 m/s², it is reached in 0.26 s - either way, it does not make much difference here."
  },
  "core:goal.lines.3": {
   "status": "pass",
@@ -388,9 +387,9 @@
  },
  "core:goal.timeAccel": {
   "status": "pass",
-  "en": "with the 2.5 m/s² limit",
-  "my": "2.5 m/s² ကန့်သတ်ချက်နဲ့",
-  "back": "With 2.5 m/s² limit"
+  "en": "with the 1.0 m/s² limit",
+  "my": "1.0 m/s² ကန့်သတ်ချက်နဲ့",
+  "back": "With a 1.0 m/s² limit"
  },
  "core:goal.yaw": {
   "status": "pass",
@@ -5931,10 +5930,10 @@
   "back": "tf_anomaly_detector (a node from the sample project TF-Transform-Explorer) checks the robot's position every 0.5 s and warns if it has moved more than max_position_jump since the last check."
  },
  "l2/params:lines.1": {
-  "status": "pass-alt",
-  "en": "The code says declare_parameter(\"max_position_jump\", 0.5): 0.5 m unless someone overrides it from a launch file or the command line.",
-  "my": "ကုဒ်ထဲမှာ declare_parameter(\"max_position_jump\", 0.5) လို့ ရေးထားပါတယ်၊ launch file ဒါမှမဟုတ် command line ကနေ တစ်ယောက်ယောက်က အစားထိုး မသတ်မှတ်ရင် 0.5 m ဖြစ်ပါတယ်။",
-  "back": "In the code it is written as declare_parameter(\"max_position_jump\", 0.5); if nobody overrides it from a launch file or the command line, it is 0.5 m."
+  "status": "pass",
+  "en": "The code says declare_parameter(\"max_position_jump\", 0.5, fixed): 0.5 m unless someone overrides it from a launch file or the command line.",
+  "my": "ကုဒ်ထဲမှာ declare_parameter(\"max_position_jump\", 0.5, fixed) လို့ ရေးထားပါတယ်၊ launch file ဒါမှမဟုတ် command line ကနေ တစ်ယောက်ယောက်က အစားထိုး မသတ်မှတ်ရင် 0.5 m ဖြစ်ပါတယ်။",
+  "back": "In the code, declare_parameter(\"max_position_jump\", 0.5, fixed) is written, which is 0.5 m unless someone overrides it from a launch file or command line."
  },
  "l2/params:lines.2": {
   "status": "pass-alt",
@@ -5956,10 +5955,10 @@
   "note": "consistency: copied from l1/callback:notYet"
  },
  "l2/params:runtimeNote": {
-  "status": "pass-alt",
-  "en": "Trap: this node reads the parameter once, at start-up (tf_anomaly_detector.cpp:12-16). ros2 param set at runtime changes the stored value but not what the node does. Restart it, or the node needs a parameter callback. Checked on the real node: after ros2 param set to 1.0 it still flags a 0.93 m jump against 0.50 m.",
-  "my": "ထောင်ချောက်: ဒီ node က parameter ကို စတင်ချိန်မှာ တစ်ကြိမ်ပဲ ဖတ်ပါတယ် (tf_anomaly_detector.cpp:12-16)။ အလုပ်လုပ်နေချိန်မှာ ros2 param set လုပ်ရင် သိမ်းထားတဲ့ တန်ဖိုးကို ပြောင်းပေမယ့် node လုပ်ပုံကို မပြောင်းပါဘူး။ node ကို ပြန်စပါ၊ ဒါမှမဟုတ် node မှာ parameter callback တစ်ခု လိုပါတယ်။ တကယ့် node ပေါ်မှာ စစ်ပြီးပါပြီ၊ ros2 param set နဲ့ 1.0 ပြောင်းပြီးနောက်မှာတောင် 0.50 m နဲ့ နှိုင်းယှဉ်ပြီး 0.93 m ခုန်တာကို သတိပေးနေဆဲ ဖြစ်ပါတယ်။",
-  "back": "Trap: this node reads the parameter only once, at start-up (tf_anomaly_detector.cpp:13-14). If you run ros2 param set while it is running, the stored value changes but the node's behavior does not change. Restart the node, or the node needs a parameter callback. Checked on the real node: even after changing to 1.0 with ros2 param set, it still warns about a 0.93 m jump, comparing against 0.50 m."
+  "status": "pass",
+  "en": "Trap: this node reads the parameter once, at start-up (tf_anomaly_detector.cpp:15-19). The word fixed in that line makes it read-only, so ros2 param set at runtime is refused. Without it, the stored value would change but not what the node does. Restart the node with the new value, or write a parameter callback. Checked on the real node: ros2 param set to 1.0 is refused, and a 0.94 m jump is still flagged against 0.50 m.",
+  "my": "သတိထားရမယ့်အချက် - ဒီ node က parameter ကို စတင်ချိန် (tf_anomaly_detector.cpp:15-19) မှာ တစ်ကြိမ်ပဲ ဖတ်ပါတယ်။ အဲဒီစာကြောင်းမှာပါတဲ့ fixed ဆိုတဲ့ စကားလုံးက သူ့ကို ဖတ်ရုံပဲ ရအောင် လုပ်ထားတာကြောင့် runtime မှာ ros2 param set လုပ်တာကို လက်မခံပါဘူး။ အဲဒါ မပါရင် သိမ်းထားတဲ့ တန်ဖိုး ပြောင်းသွားမှာ ဖြစ်ပေမဲ့ node ရဲ့ လုပ်ဆောင်ချက် ပြောင်းမှာ မဟုတ်ပါဘူး။ node ကို တန်ဖိုးသစ်နဲ့ ပြန်စပါ သို့မဟုတ် parameter callback ရေးပါ။ အစစ်အမှန် node မှာ စစ်ဆေးထားပါတယ် - ros2 param set ကို 1.0 အဖြစ် ပြောင်းတာကို လက်မခံဘဲ 0.94 m ခုန်သွားတာကို 0.50 m နဲ့ ယှဉ်ပြီး သတိပေးနေတုန်းပါပဲ။",
+  "back": "Note - This node reads the parameter only once at startup (tf_anomaly_detector.cpp:15-19). Because the word fixed in that line makes it read-only, doing ros2 param set at runtime is not accepted. Without that, the stored value would change, but the node's behavior would not change. Restart the node with the new value or write a parameter callback. Verified on the actual node - changing ros2 param set to 1.0 is rejected, and it is still warning about a 0.94 m jump compared against 0.50 m."
  },
  "l2/params:solved": {
   "status": "pass-alt",
