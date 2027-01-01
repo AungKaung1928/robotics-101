@@ -40,11 +40,12 @@ export default function ClosestChapter({ t }: { t: Strings }) {
           {rs.map((d, i) => {
             const [x, y] = end(i, d)
             const cls = i === f.best ? 'best' : i === f.pass && !f.done ? 'now' : i < f.pass || f.done ? 'seen' : 'todo'
+            // beam 0's number stands a little left: beams 0 and 1 end close together and their numbers touched
             return (
               <g key={i} className={`ray ${cls}`}>
                 <line x1={CX} y1={CY} x2={x} y2={y} />
                 <circle cx={x} cy={y} r={i === f.best ? 7 : 4} />
-                <text x={i === boxAt ? x + 30 : x} y={i === boxAt ? y + 6 : y - 12} textAnchor="middle">{m(d)}</text>
+                <text x={i === boxAt ? x + 30 : i === 0 ? x - 10 : x} y={i === boxAt ? y + 6 : y - 12} textAnchor="middle">{m(d)}</text>
               </g>
             )
           })}
