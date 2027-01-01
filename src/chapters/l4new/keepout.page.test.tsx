@@ -21,7 +21,7 @@ describe('keepout page', () => {
       const html = renderToStaticMarkup(<KeepoutChapter t={STRINGS[lang]} />)
       expect(html).toContain('tabindex="0"')
       expect((html.match(/class="kocell lethal"/g) ?? []).length).toBe(EXAMPLE.length)
-      expect(html).toContain('keepout_layer.cpp:56-87')
+      expect(html).toContain('keepout_layer.cpp:63-97')
       expect(html).toContain(KEEPOUT_STRINGS[lang].challenge)
     }
   })

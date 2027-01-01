@@ -1,8 +1,8 @@
 import { LAUNCH_NAV2_S, LAUNCH_NODES_S, PATROL_WAIT_S } from '../content/world'
 
 /**
- * Launch stages of TF-Transform-Explorer (launch/tf_explorer.launch.py:68-137, README "Quick start"). At 0 s the launch
- * starts Gazebo, robot_state_publisher and ros_gz_bridge together (:131-137; bridged topics: config/gz_bridge.yaml:4-40).
+ * Launch stages of TF-Transform-Explorer (launch/tf_explorer.launch.py:76-169, README "Quick start"). At 0 s the launch
+ * starts Gazebo, robot_state_publisher and ros_gz_bridge together (:154-169; bridged topics: config/gz_bridge.yaml:4-40).
  */
 export type StageId = 'gazebo' | 'spawn' | 'slam' | 'detector' | 'nav2' | 'rviz' | 'patrol'
 export type Stage = { id: StageId; t: number; needs: StageId[]; gives: string }

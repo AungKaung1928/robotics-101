@@ -8,13 +8,13 @@ import { HOME, HUMBLE_HINT, JAZZY_SETUP, resolve, short, type Line } from '../l1
  */
 export const WS = `${HOME}/tf_explorer_ws`
 const ROS_SETUP = '/opt/ros/humble/setup.bash'
-export const EXECUTABLES = ['tf_monitor_node', 'frame_broadcaster_node', 'tf_anomaly_detector', 'simple_wiggle_recovery', 'patrol_node'] // CMakeLists.txt:108-112
+export const EXECUTABLES = ['tf_monitor_node', 'frame_broadcaster_node', 'tf_anomaly_detector', 'simple_wiggle_recovery', 'patrol_node'] // CMakeLists.txt:110-114
 
 export interface Ws { cwd: string; dirs: string[]; ros: boolean; overlay: string | null; builtIn: string | null }
 export const fresh = (): Ws => ({ cwd: HOME, dirs: [HOME, '/opt/ros/humble'], ros: false, overlay: null, builtIn: null })
 
 export const NO_AMENT = 'CMake Error: ... asked CMake to find a package configuration file provided by "ament_cmake", but CMake did not find one.'
-export const STARTED = '[INFO] [...] [tf_anomaly_detector]: TF Anomaly Detector started (max_age=1.00s, max_jump=0.50m)' // tf_anomaly_detector.cpp:35-37
+export const STARTED = '[INFO] [...] [tf_anomaly_detector]: TF Anomaly Detector started (max_age=1.00s, max_jump=0.50m)' // tf_anomaly_detector.cpp:46-48
 
 export function exec(w: Ws, cmd: string): { w: Ws; line: Line } {
   const [name, ...rest] = cmd.trim().split(/\s+/)

@@ -15,7 +15,7 @@ export const GOAL: Cell = { x: 9, y: 2 }
 export const EXAMPLE = ['4,1', '4,2', '4,3', '5,1', '5,2', '5,3']
 const FLOOR: Grid = { w: W, h: H, blocked: () => false }
 const ANSWER = 0 // around the box
-const SRC = 'https://github.com/AungKaung1928/TF-Transform-Explorer/blob/main/src/keepout_layer.cpp#L56-L87'
+const SRC = 'https://github.com/AungKaung1928/TF-Transform-Explorer/blob/main/src/keepout_layer.cpp#L63-L97'
 const NAV2 = 'https://docs.nav2.org/jazzy/tutorials/general_tutorials/navigation2_with_keepout_filter/navigation2_with_keepout_filter/'
 
 /** Painted cells (as "x,y") -> the planned path on the masked grid. */
@@ -87,7 +87,7 @@ export default function KeepoutChapter({ t }: { t: Strings }) {
         <p className={`verdict ${ok ? 'ok' : 'no'}`} data-k="challenge">{ok ? '✓ ' + s.solved : s.notYet} {pick === null ? '?' : s.choices[pick]}</p>
         {ok && <p className="note">{s.why}</p>}
         <p className="note">{s.modelNote}</p>
-        <p className="src">{t.source}: <a href={SRC}>keepout_layer.cpp:56-87</a>, <a href={NAV2}>Nav2: Navigating with Keepout Zones</a></p>
+        <p className="src">{t.source}: <a href={SRC}>keepout_layer.cpp:63-97</a>, <a href={NAV2}>Nav2: Navigating with Keepout Zones</a></p>
       </div>
     </>
   )

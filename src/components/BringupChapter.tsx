@@ -70,7 +70,7 @@ export default function BringupChapter({ t }: { t: Strings }) {
           <div><dt>{s.patrol}</dt><dd data-k="patrol">{times.patrol} s</dd></div>
           <div><dt>{s.early}</dt><dd data-k="early" className={early.length ? 'early' : ''}>{early.length ? early.map(([a, b]) => `${a} ${s.waits} ${b}`).join(', ') : s.ok}{early.length > 0 && <> <Icon name="warning" /></>}</dd></div>
         </dl>
-        <p className="src">{t.source}: <a href={`${SOURCE_REPO}/blob/main/launch/tf_explorer.launch.py#L68-L137`}>tf_explorer.launch.py:68-137</a>, <a href={`${SOURCE_REPO}/blob/main/README.md#quick-start`}>README "Quick start"</a></p>
+        <p className="src">{t.source}: <a href={`${SOURCE_REPO}/blob/main/launch/tf_explorer.launch.py#L76-L169`}>tf_explorer.launch.py:76-169</a>, <a href={`${SOURCE_REPO}/blob/main/README.md#quick-start`}>README "Quick start"</a></p>
       </div>
     </>
   )
